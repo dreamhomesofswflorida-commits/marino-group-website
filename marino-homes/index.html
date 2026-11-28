@@ -168,7 +168,8 @@ details p{color:var(--muted);margin-top:8px}
       <div class="sec"><h2>Searches</h2><div id="savedSearches"></div></div>
       <div class="sec rule" style="padding-top:28px"><h2>Get new matches by email</h2>
         <form id="alertForm"><div class="two"><label class="f">Name<input name="name" required autocomplete="name"></label><label class="f">Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
-          <label class="f">Email<input name="email" type="email" required autocomplete="email"></label><button class="btn go">Send me new listings</button><p class="ok" id="alertOk" hidden></p></form></div>
+          <label class="f">Email<input name="email" type="email" required autocomplete="email"></label>
+          <label class="f">How often<select name="frequency"><option value="daily">As soon as they list (daily)</option><option value="weekly">Once a week</option></select></label><button class="btn go">Send me new listings and price drops</button><p class="ok" id="alertOk" hidden></p></form></div>
     </div></section>
 
     <section class="view page" id="v-build" hidden><div class="in" style="max-width:1040px">
@@ -464,7 +465,7 @@ function wire(form,okEl,subject,toLead,okText){
 const TOPIC_TYPE = {"Buy a home":"buyer","Sell my home":"seller","Build a new home":"buyer","Rent":"renter","Invest":"investor","Something else":"buyer"};
 wire($("#contactForm"),$("#contactOk"),"New message – Marino Homes",d=>({lead_type:TOPIC_TYPE[d.topic]||"buyer",name:d.name,phone:d.phone,email:d.email,reason:`${d.topic}: ${d.message||""}`}),"Thanks! A Marino Group agent will contact you shortly.");
 wire($("#alertForm"),$("#alertOk"),"Listing alerts request – Marino Homes",d=>({lead_type:"buyer",name:d.name,phone:d.phone,email:d.email,
-  reason:"Wants new-listing alerts", details:{searches:(S.searches.length?S.searches.map(s=>describe(s.f)):[describe(S.f)]), saved_homes:S.all.filter(l=>S.saved.includes(l.id)).map(l=>`${l.addr}, ${l.city}`)}}),"Done. We'll email you new listings that match.");
+  reason:"Wants new-listing alerts", details:{searches:(S.searches.length?S.searches.map(s=>describe(s.f)):[describe(S.f)]), criteria:(S.searches.length?S.searches.map(s=>s.f):[S.f]), frequency:d.frequency||"daily", saved_homes:S.all.filter(l=>S.saved.includes(l.id)).map(l=>`${l.addr}, ${l.city}`)}}),"Done. New matches and price drops will come to your email.");
 
 /* ---------- address lookup (county + MLS records) ---------- */
 const SUF={STREET:"ST",AVENUE:"AVE",DRIVE:"DR",COURT:"CT",LANE:"LN",BOULEVARD:"BLVD",ROAD:"RD",CIRCLE:"CIR",TERRACE:"TER",PLACE:"PL",PARKWAY:"PKWY",HIGHWAY:"HWY",TRAIL:"TRL",POINT:"PT",SOUTHWEST:"SW",SOUTHEAST:"SE",NORTHWEST:"NW",NORTHEAST:"NE",NORTH:"N",SOUTH:"S",EAST:"E",WEST:"W"};
