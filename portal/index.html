@@ -294,7 +294,7 @@ function render(){
 function renderAgent(){
   const newLeads = S.data.leads.filter(l=>l.status==="New").length;
   const pendingShows = S.data.showings.filter(s=>s.status==="Requested").length;
-  const tabs = [["board","Transaction board"],["leads",`Leads${newLeads?` (${newLeads})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["homes","Homeowners"],["new","+ New deal"]];
+  const tabs = [["board","Transaction board"],["leads",`Leads${newLeads?` (${newLeads})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -343,6 +343,14 @@ function renderAgent(){
       <ul class="list">${rs.map(r=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600;color:var(--gold)">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</b> ${esc(r.name)} <span class="small muted">${esc(r.role||"")} ${esc(r.city||"")} · ${esc(r.email||"")}</span><br>${esc(r.body)}</span>
         <span style="white-space:nowrap">${r.approved?`<span class="tag">On website</span> <button class="btn sm" data-rv="${r.id}" data-on="0">Hide</button>`:`<button class="btn sm gold" data-rv="${r.id}" data-on="1">Approve</button>`} <button class="btn sm" data-rvdel="${r.id}">Delete</button></span></li>`).join("") || "<li class='muted small'>No reviews yet. Send happy clients the link above.</li>"}</ul>
       <button class="btn sm" id="copyRv" style="margin-top:10px">Copy review request text</button></div>`;
+  }
+  if(S.tab==="activity"){
+    if(!S.activity && sb){ S.activity="loading"; sb.rpc("listing_activity",{p_days:30}).then(({data,error})=>{ S.activity=error?{error:error.message}:(data||[]); render(); }); }
+    const A = Array.isArray(S.activity) ? S.activity : [];
+    body = `<div class="card"><h2 style="font-size:22px">Listing activity · last 30 days</h2>
+      <p class="small muted">Views, saves, tour requests and offering-memorandum requests on Marino Homes. Share these numbers in your weekly seller report.</p>
+      ${S.activity==="loading"?"<p class='muted'>Loading…</p>":S.activity?.error?`<p class="muted">Could not load: ${esc(S.activity.error)}</p>`:`<table><tr><th>Listing</th><th>Views</th><th>Last 7 days</th><th>Saves</th><th>Tours</th><th>OM requests</th><th>Last activity</th></tr>
+      ${A.map(a=>`<tr><td><a href="/marino-homes/#home=${esc(a.listing_id)}" target="_blank">${esc(a.listing_id)}</a></td><td>${a.views}</td><td>${a.views_7d}</td><td>${a.saves}</td><td>${a.tours}</td><td>${a.oms}</td><td class="small">${dt(a.last_at)}</td></tr>`).join("") || "<tr><td colspan=7 class='muted'>No activity yet. It starts counting as people browse Marino Homes.</td></tr>"}</table>`}</div>`;
   }
   if(S.tab==="alerts"){
     const ob = S.data.outbox, sent = ob.filter(o=>o.status==="sent").length, q = ob.filter(o=>o.status==="queued").length, f = ob.filter(o=>o.status==="failed").length;

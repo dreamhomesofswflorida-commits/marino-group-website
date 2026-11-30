@@ -102,6 +102,9 @@ details p{color:var(--muted);margin-top:8px}
 .when{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.when:last-child{border:0}
 .when .d{font-weight:600;font-size:13px;color:var(--green-ink);text-transform:uppercase;letter-spacing:.04em}.when small{display:block;color:var(--muted);font-size:13px}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:520px){.three{grid-template-columns:1fr 1fr}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}.seg button{border:0;background:none;border-radius:999px;padding:7px 14px;font:500 14px var(--body);cursor:pointer;color:inherit}.seg button.on{background:var(--ink,#1e1d1c);color:var(--bg)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.kv div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.kv span{color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted)}
 .tabs{height:var(--tabs);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--bg);position:relative;z-index:1200}
 .tabs button{border:0;background:none;display:grid;justify-items:center;align-content:center;gap:1px;font-size:11px;color:var(--muted);cursor:pointer}
 .tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -200,6 +203,7 @@ details p{color:var(--muted);margin-top:8px}
     </div></section>
 
     <section class="view page" id="v-invest" hidden><div class="in">
+      <a class="row" href="#commercial" data-go="commercial" style="border:1px solid var(--line);border-radius:14px;padding:12px 16px"><div class="g"><b>Commercial properties</b><small>Retail, office, industrial, multifamily 5+, land · for sale and lease</small></div><span class="go">›</span></a>
       <div><div class="eyebrow">Invest</div><h1 class="title">Run the numbers before you make an offer.</h1><p class="sub">Cash flow, cap rate and cash-on-cash return for any Southwest Florida property, with Florida taxes and insurance built in.</p></div>
       <div class="ac"><label class="f">Property address (optional)<input id="iAddr" autocomplete="off" placeholder="Look up a duplex, condo or house" aria-controls="iList"></label><ul class="aclist" id="iList" role="listbox" hidden></ul></div>
       <div id="iFound" class="verdict" hidden></div>
@@ -229,6 +233,41 @@ details p{color:var(--muted);margin-top:8px}
 
       <a class="row" href="/course/"><div class="g"><b>Foreclosure &amp; tax deed course</b><small>How Collier County auctions work, step by step, in English and Spanish</small></div><span class="go">›</span></a>
       <p class="fine">Marino Homes by Marino Group · Brokered by Waterfront Realty Group, Inc.</p>
+    </div></section>
+
+    <section class="view page" id="v-commercial" hidden><div class="in">
+      <div><div class="eyebrow">Commercial</div><h1 class="title">Commercial property in Southwest Florida.</h1><p class="sub">Retail, office, industrial, multifamily 5+, land and businesses, for sale and for lease. Numbers up front: NOI, cap rate and price per sq ft.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><div class="seg" id="cDeal"><button data-deal="sale" class="on">For sale</button><button data-deal="lease">For lease</button></div></div>
+      <div class="chips" id="cTypes"></div>
+      <div class="three"><label class="f">Max price<select id="cMax"><option value="">Any</option></select></label><label class="f">Min cap rate<select id="cCap"><option value="">Any</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label><label class="f">Min size<select id="cSize"><option value="">Any</option><option value="1000">1,000+ sq ft</option><option value="5000">5,000+ sq ft</option><option value="10000">10,000+ sq ft</option><option value="25000">25,000+ sq ft</option></select></label></div>
+      <div id="cList"></div>
+
+      <div class="sec rule" style="padding-top:28px"><h2>Run a commercial deal</h2><p class="sub" style="margin:-4px 0 12px">Cap rate, cash flow, DSCR and debt yield, the way lenders look at it.</p>
+        <form id="cCalc" onsubmit="return false">
+          <div class="three"><label class="f">Price<input id="c-price" type="number" min="0" step="10000" value="2000000"></label><label class="f">Gross rent / yr<input id="c-rent" type="number" min="0" step="1000" value="190000"></label><label class="f">Vacancy %<input id="c-vac" type="number" min="0" max="60" value="7"></label></div>
+          <div class="three"><label class="f">Operating expenses / yr<input id="c-opex" type="number" min="0" step="1000" value="38000"></label><label class="f">Expenses tenants repay (NNN) / yr<input id="c-reimb" type="number" min="0" step="1000" value="0"></label><label class="f">Closing + reserves $<input id="c-close" type="number" min="0" step="1000" value="40000"></label></div>
+          <div class="three"><label class="f">Loan to value %<input id="c-ltv" type="number" min="0" max="90" value="65"></label><label class="f">Rate %<input id="c-rate" type="number" min="0" step="0.125" value="7.25"></label><label class="f">Amortization (yrs)<input id="c-amort" type="number" min="1" max="40" value="25"></label></div>
+        </form><div id="cOut"></div></div>
+
+      <div class="sec rule" style="padding-top:28px"><h2>What would this space cost per month?</h2>
+        <div class="three"><label class="f">Square feet<input id="l-sf" type="number" min="0" step="100" value="2000"></label><label class="f">Base rent $/sf/yr<input id="l-rate" type="number" min="0" step="0.5" value="24"></label><label class="f">NNN / CAM $/sf/yr<input id="l-nnn" type="number" min="0" step="0.5" value="9"></label></div>
+        <div id="lOut"></div></div>
+
+      <div class="sec rule" style="padding-top:28px" id="cAlertBox"><h2>Get commercial deals first</h2><p class="sub" style="margin:-4px 0 14px">New listings and price drops that fit, by email, plus off-market opportunities we hear about.</p>
+        <form id="cAlertForm"><div class="chips" id="cAlertTypes"></div>
+          <div class="three"><label class="f">For<select name="deal"><option value="sale">Buying</option><option value="lease">Leasing space</option></select></label><label class="f">Max price<select name="max"><option value="">Any</option><option value="1000000">Up to $1M</option><option value="2500000">Up to $2.5M</option><option value="5000000">Up to $5M</option><option value="10000000">Up to $10M</option></select></label><label class="f">Min cap rate<select name="cap"><option value="">Any</option><option>6</option><option>7</option><option>8</option></select></label></div>
+          <label class="f">Areas<input name="area" placeholder="e.g. Naples, Fort Myers, Cape Coral"></label>
+          <div class="two"><label class="f">Name<input name="name" required autocomplete="name"></label><label class="f">Company (optional)<input name="company" autocomplete="organization"></label></div>
+          <div class="two"><label class="f">Phone<input name="phone" type="tel" required autocomplete="tel"></label><label class="f">Email<input name="email" type="email" required autocomplete="email"></label></div>
+          <button class="btn go">Send me commercial deals</button><p class="ok" id="cAlertOk" hidden></p></form></div>
+
+      <div class="sec rule" style="padding-top:28px"><h2>Selling or leasing a commercial property?</h2><p class="sub" style="margin:-4px 0 14px">We prepare the offering memorandum, market it to investors and track every view and request for you.</p>
+        <form id="cListForm"><div class="two"><label class="f">Property address<input name="address" required></label><label class="f">Type<select name="type"><option>Retail</option><option>Office</option><option>Industrial</option><option>Multifamily 5+</option><option>Land</option><option>Mixed use</option><option>Hospitality</option><option>Self storage</option><option>Business for sale</option><option>Other</option></select></label></div>
+          <div class="two"><label class="f">I want to<select name="goal"><option>Sell</option><option>Lease it out</option><option>Get a value first</option></select></label><label class="f">Timeline<select name="timeline"><option>In 0-3 months</option><option>In 3-6 months</option><option>In 6-12 months</option><option>Just exploring</option></select></label></div>
+          <div class="two"><label class="f">Name<input name="name" required autocomplete="name"></label><label class="f">Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
+          <label class="f">Email<input name="email" type="email" autocomplete="email"></label>
+          <button class="btn go">Talk to our commercial team</button><p class="ok" id="cListOk" hidden></p></form></div>
+      <p class="fine">Marino Homes by Marino Group · Brokered by Waterfront Realty Group, Inc. Figures are estimates, not financial advice.</p>
     </div></section>
 
     <section class="view page" id="v-more" hidden><div class="in">
@@ -302,14 +341,14 @@ const FAQ = [["How do I list my home with Marino Group?","Call, text, or fill ou
   ["Can you help me get a mortgage?","Yes. We connect you with local lenders who can pre-approve you, so your offers are taken seriously."],
   ["Can I build a new home with you?","Yes. Choose a model, and we'll help you with the lot, the financing, and the build through our licensed builder partner."],
   ["What languages do you speak?","Our team speaks English, Spanish, and Russian, so you can work with us in the language you are most comfortable with."]];
-const LINKS = [["New home models","Pick a model; we help with the lot, financing and build","#build"],["Client portal","Track your purchase or sale","/portal/"],["Marino Showings","For agents: get showings and open houses covered","/showings/"],["Agent Store","Signs, posts and open-house gear, installed for you","/#store"],
+const LINKS = [["Commercial properties","Retail, office, industrial, multifamily 5+ and land","#commercial"],["New home models","Pick a model; we help with the lot, financing and build","#build"],["Client portal","Track your purchase or sale","/portal/"],["Marino Showings","For agents: get showings and open houses covered","/showings/"],["Agent Store","Signs, posts and open-house gear, installed for you","/#store"],
   ["Wooden Concept","Custom kitchens, closets and renovations","/woodenconcept/"],["Marino Design","AI virtual staging","/marinodesign/"],["Area guides","Nine Southwest Florida towns","/areas/"],["Facebook","Follow Marino Group","https://www.facebook.com/DreamhomeRealty239/"]];
 $("#team").innerHTML = TEAM.map(([n,r,i])=>`<div class="row"><img src="/img/t-${i}.jpg" alt="" loading="lazy"><div class="g"><b>${n}</b><small>Realtor® · ${r}</small></div><button class="btn sm" data-agent="${n}">Message</button></div>`).join("");
 $("#areas").innerHTML = AREAS.map(a=>`<button class="chip" data-area="${a}">${a}</button>`).join("");
 $("#steps").innerHTML = STEPS.map(([t,d],i)=>`<div class="row"><span class="num">${i+1}</span><div class="g"><b>${t}</b><small>${d}</small></div></div>`).join("");
 $("#reviews").innerHTML = REVIEWS.map(([q,c])=>`<div class="quote">"${esc(q)}"<cite>${esc(c)}</cite></div>`).join("");
 $("#faq").innerHTML = FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
-$("#links").innerHTML = LINKS.map(([t,d,u])=>`<a class="row" href="${u}"${u==="#build"?' data-go="build"':""}${u.startsWith("http")?' target="_blank" rel="noopener"':""}><div class="g"><b>${t}</b><small>${d}</small></div><span class="go">›</span></a>`).join("");
+$("#links").innerHTML = LINKS.map(([t,d,u])=>`<a class="row" href="${u}"${/^#(build|commercial)$/.test(u)?` data-go="${u.slice(1)}"`:""}${u.startsWith("http")?' target="_blank" rel="noopener"':""}><div class="g"><b>${t}</b><small>${d}</small></div><span class="go">›</span></a>`).join("");
 
 /* ---------- search ---------- */
 const FEATS = ["Waterfront","Gulf access","No bridges to Gulf","Pool","No HOA","New construction","1+ acre lot","Impact windows"];
@@ -378,7 +417,7 @@ document.addEventListener("click",e=>{
   const mo=e.target.closest("[data-model]"); if(mo){ go("more"); $("#c-topic").value="Build a new home"; $("#c-msg").value=`Hi, I'm interested in the ${mo.dataset.model} home model.`; setTimeout(()=>$("#contact").scrollIntoView(),50); }
 });
 function toggleSave(id){
-  const i=S.saved.indexOf(id); i<0 ? S.saved.push(id) : S.saved.splice(i,1); store.set("mh_saved",S.saved);
+  const i=S.saved.indexOf(id); i<0 ? S.saved.push(id) : S.saved.splice(i,1); store.set("mh_saved",S.saved); if(i<0) logEvent(id,"save");
   toast(i<0?"Saved":"Removed");
   $$(`[data-heart="${id}"]`).forEach(b=>b.classList.toggle("on",i<0));
   document.querySelector(`[data-pin="${id}"]`)?.classList.toggle("saved",i<0);
@@ -411,12 +450,12 @@ $("#saveSearch").onclick=()=>{ S.searches.unshift({id:Date.now(),f:JSON.parse(JS
 $("#mapToggle").onclick=()=>{ const sp=$("#split"), on=!sp.classList.contains("showmap"); sp.classList.toggle("showmap",on); $("#mapToggle").textContent=on?"List":"Map"; if(on) setTimeout(()=>{S.map.invalidateSize(); if(S.list.length) S.map.fitBounds(L.latLngBounds(S.list.map(l=>[l.lat,l.lng])).pad(.15),{maxZoom:14});},50); };
 
 /* ---------- tabs ---------- */
-const TABS=["search","saved","build","home","invest","more"];
+const TABS=["search","saved","build","home","invest","commercial","more"];
 function go(tab){
   TABS.forEach(t=>{ const v=$("#v-"+t); if(t==="search") v.style.display = tab==="search"?"flex":"none"; else v.hidden = t!==tab; });
-  $$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===(tab==="build"?"more":tab)));
-  if(tab==="saved") renderSaved(); if(tab==="build") loadModels(); if(tab==="invest") dealCalc(); if(tab==="home") drawCal();
-  if(!["search"].includes(tab)) history.replaceState(null,"","#"+tab); else if(/^#(home|invest|saved|more|build)$/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search);
+  $$(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===({build:"more",commercial:"invest"}[tab]||tab)));
+  if(tab==="saved") renderSaved(); if(tab==="build") loadModels(); if(tab==="invest") dealCalc(); if(tab==="home") drawCal(); if(tab==="commercial") loadCom();
+  if(!["search"].includes(tab)) history.replaceState(null,"","#"+tab); else if(/^#(home|invest|saved|more|build|commercial)$/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search);
   if(tab==="search") setTimeout(()=>S.map&&S.map.invalidateSize(),50);
 }
 $$(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
@@ -591,9 +630,95 @@ wire($("#boxForm"),$("#boxOk"),"Investor buy box – Marino Homes",d=>({lead_typ
   last_deal_run:{price:DI("price"),rent:DI("rent")}}}),"Done. We'll send you deals that fit, first.");
 { const f=$("#boxForm"); f.addEventListener("submit",()=>setTimeout(()=>$$("#boxForm .chip.on").forEach(c=>c.classList.remove("on")),50)); }
 
+/* ---------- listing activity (views, saves, tours, OM requests) for seller reports ---------- */
+const logged = new Set();
+function logEvent(id, event){ if(!sb||!id) return; const k=id+"|"+event; if(event==="view"&&logged.has(k)) return; logged.add(k);
+  sb.from("listing_events").insert({listing_id:String(id).slice(0,40), event}).then(()=>{},()=>{}); }
+
+/* ---------- commercial ---------- */
+const C_TYPES=["Retail","Office","Industrial","Multifamily 5+","Land","Mixed use","Hospitality","Self storage","Business for sale"];
+const CS={all:null, deal:"sale", types:[], max:"", cap:"", size:""};
+const C_PRICES=[500000,1000000,2500000,5000000,10000000,25000000];
+$("#cMax").innerHTML='<option value="">Any</option>'+C_PRICES.map(p=>`<option value="${p}">Up to ${money(p)}</option>`).join("");
+$("#cTypes").innerHTML=C_TYPES.map(t=>`<button type="button" class="chip" data-ct="${t}">${t}</button>`).join("");
+$("#cAlertTypes").innerHTML=C_TYPES.map(t=>`<button type="button" class="chip" data-cat="${t}">${t}</button>`).join("");
+$("#cTypes").addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(!c) return; c.classList.toggle("on"); CS.types=$$("#cTypes .chip.on").map(x=>x.dataset.ct); drawCom(); });
+$("#cAlertTypes").addEventListener("click",e=>{ const c=e.target.closest(".chip"); if(c) c.classList.toggle("on"); });
+$("#cDeal").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; CS.deal=b.dataset.deal; $$("#cDeal button").forEach(x=>x.classList.toggle("on",x===b)); drawCom(); });
+["cMax","cCap","cSize"].forEach(id=>$("#"+id).addEventListener("change",e=>{ CS[{cMax:"max",cCap:"cap",cSize:"size"}[id]]=e.target.value; drawCom(); }));
+async function loadCom(){ if(!CS.all){ try{ CS.all=await (await fetch("/marino-homes/commercial.json?t="+Date.now())).json(); }catch(e){ CS.all=[]; } CS.all=(CS.all||[]).filter(x=>x&&x.id&&!x._note); } drawCom(); cCalc(); lCalc(); }
+const cPrice = l => l.deal==="lease" ? (l.lease_rate ? `$${l.lease_rate}/${l.lease_unit||"sf/yr"}${l.lease_type?" "+esc(l.lease_type):""}` : "Call for rate") : (l.price ? money(l.price) : "Call for price");
+function drawCom(){
+  const L=(CS.all||[]).filter(l=>(l.deal||"sale")===CS.deal && (!CS.types.length||CS.types.includes(l.type)) && (!CS.max||!l.price||l.price<=+CS.max) && (!CS.cap||(l.cap||0)>=+CS.cap) && (!CS.size||(l.sqft||0)>=+CS.size));
+  if(!L.length){ $("#cList").innerHTML=`<div class="empty"><b style="color:var(--ink,#1e1d1c)">No public ${CS.deal==="lease"?"lease":"sale"} listings match right now.</b><br>Many commercial deals trade before they reach the market. Tell us what you're after and we'll send matches first, including off-market.<div style="margin-top:12px"><a class="btn sm" href="#cAlertBox" id="cToAlert">Get commercial deals first</a></div></div>`;
+    $("#cToAlert").onclick=e=>{ e.preventDefault(); $("#cAlertBox").scrollIntoView({behavior:"smooth"}); }; return; }
+  $("#cList").innerHTML=`<div class="cards">${L.map(l=>`<article class="card" data-cid="${esc(l.id)}"><figure>${l.photos?.[0]?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:""}<span class="badge">${esc(l.type)}</span></figure>
+    <div class="body"><div class="price">${cPrice(l)}</div><div class="facts">${[l.sqft&&`${Number(l.sqft).toLocaleString()} sq ft`, l.cap&&`${l.cap}% cap`, l.noi&&`NOI ${money(l.noi)}`].filter(Boolean).join(" · ")}</div>
+    <div class="addr">${esc(l.title||l.addr)}, ${esc(l.city)}</div><div class="court">Listing courtesy of ${esc(l.broker||"Marino Group")}</div></div></article>`).join("")}</div>`;
+}
+$("#cList").addEventListener("click",e=>{ const c=e.target.closest("[data-cid]"); if(c) openCom(c.dataset.cid); });
+function openCom(id){
+  const l=(CS.all||[]).find(x=>String(x.id)===String(id)); if(!l) return; logEvent(l.id,"view");
+  const kv=[["Price",cPrice(l)],["Price / sq ft",l.price&&l.sqft?"$"+Math.round(l.price/l.sqft):null],["NOI",l.noi&&money(l.noi)],["Cap rate",l.cap&&l.cap+"%"],["Occupancy",l.occupancy!=null&&l.occupancy+"%"],["Building",l.sqft&&Number(l.sqft).toLocaleString()+" sq ft"],["Lot",l.lot],["Year built",l.year],["Zoning",l.zoning],["Class",l.class],["Tenancy",l.tenancy],["Lease type",l.lease_type]].filter(x=>x[1]);
+  const el=sheet(`<div><div class="eyebrow">${esc(l.type)} · ${l.deal==="lease"?"For lease":"For sale"}</div><h2 style="font:400 24px var(--display);margin:6px 0 2px">${esc(l.title||l.addr)}</h2><div style="color:var(--muted)">${esc(l.addr)}, ${esc(l.city)}, FL ${esc(l.zip)}</div></div>
+    ${l.photos?.[0]?`<img src="${esc(l.photos[0])}" alt="" style="width:100%;border-radius:14px">`:""}
+    <div class="kv">${kv.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
+    ${l.tenants?.length?`<div><b>Tenants</b><div style="color:var(--muted);font-size:14px">${l.tenants.map(esc).join(" · ")}</div></div>`:""}
+    ${l.highlights?.length?`<div><b>Highlights</b><ul style="margin:6px 0 0;padding-left:18px">${l.highlights.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>`:""}
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${l.om_url?`<button class="btn go" id="omBtn">Get the offering memorandum</button>`:""}<button class="btn sm" id="cRun">Run the numbers</button><button class="btn sm" id="cAsk">Ask about this property</button></div>
+    <p class="fine" style="text-align:left">Listing courtesy of ${esc(l.broker||"Marino Group")}. Information deemed reliable but not guaranteed; verify before you buy.</p>`);
+  el.querySelector("#cRun").onclick=()=>{ el.remove(); if(l.price) $("#c-price").value=l.price; if(l.noi){ $("#c-rent").value=Math.round(l.noi*1.25); $("#c-opex").value=Math.round(l.noi*.25); $("#c-vac").value=0; } logEvent(l.id,"calc"); cCalc(); $("#cCalc").scrollIntoView({behavior:"smooth"}); };
+  el.querySelector("#cAsk").onclick=()=>{ el.remove(); go("more"); const f=$("#contactForm"); f.topic.value="Invest"; f.message.value=`About ${l.title||l.addr}, ${l.city} (${l.id})`; f.scrollIntoView({behavior:"smooth"}); };
+  if(l.om_url) el.querySelector("#omBtn").onclick=()=>{ el.remove(); omRequest(l); };
+}
+function omRequest(l){
+  const el=sheet(`<h2 style="font:400 22px var(--display);margin:0">Confidentiality agreement</h2>
+    <div style="font-size:14px;color:var(--muted);max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px">By requesting the offering memorandum for <b>${esc(l.title||l.addr)}</b>, you agree: (1) to keep the memorandum and any information about the property, the owner and its tenants confidential, and use it only to evaluate a purchase or lease; (2) not to contact the owner, tenants or property staff directly; all questions go through Marino Group; (3) not to share it except with your advisors and lenders, who must keep it confidential; (4) that the information is provided as-is, without warranty, and you will verify everything yourself; (5) that you are a principal, or a broker who will register your client with us in writing first.</div>
+    <form id="omForm"><div class="two"><label class="f">Name<input name="name" required autocomplete="name"></label><label class="f">Company (optional)<input name="company" autocomplete="organization"></label></div>
+      <div class="two"><label class="f">Email<input name="email" type="email" required autocomplete="email"></label><label class="f">Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
+      <label class="f">I am<select name="role"><option>A buyer / investor (principal)</option><option>A broker with a client</option><option>A tenant looking for space</option></select></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" name="agree" required style="margin-top:3px"> I agree to the confidentiality terms above.</label>
+      <button class="btn go">Agree and get the memorandum</button><p class="ok" id="omOk" hidden></p></form>`);
+  const f=el.querySelector("#omForm");
+  f.addEventListener("submit",async e=>{ e.preventDefault(); const d=Object.fromEntries(new FormData(f)); const ok=el.querySelector("#omOk"); ok.hidden=false; ok.textContent="One moment…";
+    try{ await saveLead({lead_type:"investor",name:d.name,phone:d.phone,email:d.email,address:`${l.addr}, ${l.city}, FL ${l.zip}`,listing_id:String(l.id),property_type:l.type,
+        reason:`Requested the offering memorandum (${d.role})`, details:{company:d.company||null, role:d.role, nda_accepted_at:new Date().toISOString(), nda_version:"MH-CA-1", listing:l.title||l.addr}},"Offering memorandum request – Marino Homes");
+      logEvent(l.id,"om"); ok.innerHTML=`Thank you. <a href="${esc(l.om_url)}" target="_blank" rel="noopener">Open the offering memorandum</a>. A Marino Group agent will follow up.`; f.querySelector("button").remove(); }
+    catch(_){ ok.textContent="Sorry, that didn't go through. Please call (239) 776-2393."; } });
+}
+const CI=id=>+$("#c-"+id).value||0;
+function cCalc(){
+  const price=CI("price"), gpr=CI("rent"), egi=gpr*(1-CI("vac")/100)+CI("reimb"), noi=egi-CI("opex");
+  const loan=price*CI("ltv")/100, r=CI("rate")/100/12, n=CI("amort")*12, pmt=loan? (r? loan*r/(1-Math.pow(1+r,-n)) : loan/n):0, ds=pmt*12;
+  const cash=price-loan+CI("close"), cf=noi-ds, cap=price?noi/price*100:0, dscr=ds?noi/ds:null, dy=loan?noi/loan*100:null, coc=cash?cf/cash*100:0;
+  const beo = gpr ? Math.min(100,(CI("opex")-CI("reimb")+ds)/gpr*100) : 0;
+  const cls=(v,g,b)=>v>=g?"good":v<b?"bad":"";
+  $("#cOut").innerHTML=`<div class="stats" style="margin-top:12px">
+    <div class="stat ${cls(cap,7,5)}"><small>Cap rate</small><b>${cap.toFixed(2)}%</b></div>
+    <div class="stat"><small>NOI</small><b>${money(Math.round(noi))}</b></div>
+    <div class="stat ${cls(cf,1,0)}"><small>Cash flow / yr</small><b>${money(Math.round(cf))}</b></div>
+    <div class="stat ${cls(coc,8,0)}"><small>Cash-on-cash</small><b>${coc.toFixed(1)}%</b></div>
+    <div class="stat ${dscr==null?"":cls(dscr,1.25,1.15)}"><small>DSCR (banks want 1.25+)</small><b>${dscr==null?"All cash":dscr.toFixed(2)}</b></div>
+    <div class="stat ${dy==null?"":cls(dy,9,7.5)}"><small>Debt yield (banks want 9%+)</small><b>${dy==null?"—":dy.toFixed(1)+"%"}</b></div>
+    <div class="stat"><small>Cash needed</small><b>${money(Math.round(cash))}</b></div>
+    <div class="stat ${cls(100-beo,15,5)}"><small>Break-even occupancy</small><b>${beo.toFixed(0)}%</b></div></div>
+    <p class="fine" style="text-align:left;margin-top:8px">Max loan at 1.25 DSCR: about ${money(Math.max(0,Math.round(noi/1.25/12*(r?(1-Math.pow(1+r,-n))/r:n)/1000)*1000))}. Estimates only; lenders, leases and inspections decide the real numbers.</p>`;
+}
+$("#cCalc").addEventListener("input",cCalc);
+function lCalc(){ const sf=+$("#l-sf").value||0, base=+$("#l-rate").value||0, nnn=+$("#l-nnn").value||0;
+  $("#lOut").innerHTML=`<div class="stats" style="margin-top:12px"><div class="stat"><small>Base rent / month</small><b>${money(Math.round(sf*base/12))}</b></div><div class="stat"><small>NNN / CAM / month</small><b>${money(Math.round(sf*nnn/12))}</b></div><div class="stat"><small>Total / month (before sales tax)</small><b>${money(Math.round(sf*(base+nnn)/12))}</b></div><div class="stat"><small>Total / year</small><b>${money(Math.round(sf*(base+nnn)))}</b></div></div>`; }
+["l-sf","l-rate","l-nnn"].forEach(id=>$("#"+id).addEventListener("input",lCalc));
+wire($("#cAlertForm"),$("#cAlertOk"),"Commercial deal alerts – Marino Homes",d=>{ const types=$$("#cAlertTypes .chip.on").map(c=>c.dataset.cat);
+  return {lead_type:"investor",name:d.name,phone:d.phone,email:d.email,reason:`Commercial ${d.deal==="lease"?"space to lease":"buyer"}: ${types.join(", ")||"any type"}${d.area?" in "+d.area:""}`,
+    details:{company:d.company||null, criteria:[{kind:"commercial", deal:d.deal, ctypes:types, q:d.area||"", max:d.max||"", cap:d.cap||""}], frequency:"daily", types, areas:d.area||null, max_price:d.max?+d.max:null, min_cap:d.cap?+d.cap:null}}; },
+  "Done. We'll send commercial deals that fit, first.");
+$("#cAlertForm").addEventListener("submit",()=>setTimeout(()=>$$("#cAlertTypes .chip.on").forEach(c=>c.classList.remove("on")),50));
+wire($("#cListForm"),$("#cListOk"),"Commercial listing inquiry – Marino Homes",d=>({lead_type:"seller",name:d.name,phone:d.phone,email:d.email,address:d.address,property_type:"Commercial – "+d.type,timeline:d.timeline,reason:`Commercial: wants to ${d.goal.toLowerCase()}`}),
+  "Thanks! A Marino Group agent will call you within one business day.");
+
 /* ---------- listing detail ---------- */
 function monthly(price,downPct,rate,years){ const P=price*(1-downPct/100), r=rate/100/12, n=years*12; return r ? P*r/(1-Math.pow(1+r,-n)) : P/n; }
-function openDetail(id){
+function openDetail(id){ logEvent(id,"view");
   const l=S.all.find(x=>x.id===id); if(!l) return;
   history.replaceState(null,"","#home="+id);
   const d=$("#detail");
@@ -633,6 +758,7 @@ function openDetail(id){
   $("#dShare").onclick=async()=>{ const url=location.href; try{ if(navigator.share) await navigator.share({title:`${l.addr}, ${l.city}`,url}); else { await navigator.clipboard.writeText(url); toast("Link copied"); } }catch(_){} };
   wire($("#tourForm"),$("#tourOk"),"Tour request – Marino Homes",d=>({lead_type:l.kind==="rent"?"renter":"tour",name:d.name,phone:d.phone,email:d.email,listing_id:String(l.id),address:`${l.addr}, ${l.city}, FL ${l.zip}`,
     reason:d.day?`Preferred day: ${d.day}`:null, details:{price:l.price, mls:l.mls||null}}),"Thanks! An agent will confirm your tour shortly.");
+  $("#tourForm").addEventListener("submit",()=>logEvent(l.id,"tour"));
   if($("#dInvest")) $("#dInvest").onclick=()=>{ closeDetail(); dealFrom({price:l.price, hoa:l.hoa||0, address:`${l.addr}, ${l.city}, FL ${l.zip}`, facts:factsOf(l)}); go("invest"); };
 }
 function closeDetail(){ $("#detail").hidden=true; history.replaceState(null,"",location.pathname); }
@@ -645,7 +771,7 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"){ const sh=$("#sheetHost .sc
   S.f.feats=p.getAll("f").filter(x=>FEATS.includes(x));
   await load(); syncControls(); apply();
   const m=location.hash.match(/home=([\w-]+)/); if(m) openDetail(m[1]);
-  else { const t=location.hash.slice(1); if(["home","invest","saved","more","build"].includes(t)) go(t); }
+  else { const t=location.hash.slice(1); if(["home","invest","saved","more","build","commercial"].includes(t)) go(t); }
 })();
 </script>
 <script src="/js/app-back.js" defer></script>

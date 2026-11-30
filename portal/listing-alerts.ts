@@ -10,14 +10,26 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 const SITE = "https://marinogroupswfl.com";
 const FEED = SITE + "/marino-homes/listings.json";
+const CFEED = SITE + "/marino-homes/commercial.json";
 const money = (n: number) => "$" + Math.round(n).toLocaleString("en-US");
 const DAY = 864e5;
 
 type Home = { id: string; addr: string; city: string; zip: string; county?: string; area?: string; kind?: string; price: number; beds?: number | null;
-  baths?: number | null; sqft?: number | null; type?: string; feats?: string[]; broker?: string; mls?: string };
-type Crit = { kind?: string; q?: string; area?: string; min?: string | number; max?: string | number; beds?: string | number; baths?: string | number; type?: string; feats?: string[]; f?: string[] | string };
+  baths?: number | null; sqft?: number | null; type?: string; feats?: string[]; broker?: string; mls?: string; cap?: number | null; noi?: number | null; title?: string };
+type Crit = { deal?: string; ctypes?: string[]; cap?: string | number; kind?: string; q?: string; area?: string; min?: string | number; max?: string | number; beds?: string | number; baths?: string | number; type?: string; feats?: string[]; f?: string[] | string };
 
 function matches(c: Crit, h: Home): boolean {
+  const hk = h.kind || "sale";
+  if (c.kind === "commercial" || hk.startsWith("commercial")) {
+    if (c.kind !== "commercial" || !hk.startsWith("commercial")) return false;
+    if (hk !== "commercial-" + (c.deal || "sale")) return false;
+    if (c.ctypes && c.ctypes.length && !c.ctypes.includes(String(h.type))) return false;
+    if (c.cap && (h.cap || 0) < +c.cap) return false;
+    if (c.max && h.price && h.price > +c.max) return false;
+    const q = String(c.q || "").trim().toLowerCase();
+    if (q && !q.split(/[,;]+/).map((x) => x.trim()).filter(Boolean).some((x) => `${h.addr} ${h.city} ${h.zip} ${h.county || ""}`.toLowerCase().includes(x))) return false;
+    return true;
+  }
   const kind = c.kind || "sale";
   if (((h.kind || "sale") === "rent") !== (kind === "rent")) return false;
   const q = String(c.q || c.area || "").trim().toLowerCase();
@@ -34,6 +46,7 @@ function matches(c: Crit, h: Home): boolean {
 }
 function describe(c: Crit): string {
   const p: string[] = [];
+  if (c.kind === "commercial") { p.push("Commercial " + (c.deal === "lease" ? "for lease" : "for sale")); if (c.ctypes?.length) p.push(c.ctypes.join(", ")); if (c.q) p.push(String(c.q)); if (c.max) p.push("up to " + money(+c.max)); if (c.cap) p.push(c.cap + "%+ cap"); return p.join(" · "); }
   if (c.kind === "rent") p.push("For rent");
   if (c.q || c.area) p.push(String(c.q || c.area));
   if (c.max) p.push("up to " + money(+c.max)); else if (c.min) p.push(money(+c.min) + "+");
@@ -43,6 +56,8 @@ function describe(c: Crit): string {
   return p.join(" · ") || "Southwest Florida homes";
 }
 function line(h: Home, oldPrice?: number): string {
+  if ((h.kind || "").startsWith("commercial"))
+    return `• ${h.type}: ${h.title || h.addr}${h.price ? " · " + money(h.price) : ""}${oldPrice ? ` (was ${money(oldPrice)})` : ""}${h.cap ? ` · ${h.cap}% cap` : ""}${h.sqft ? ` · ${Number(h.sqft).toLocaleString()} sq ft` : ""}\n  ${h.addr}, ${h.city} ${h.zip}\n  ${SITE}/marino-homes/#commercial` + (h.broker ? `\n  Listing courtesy of ${h.broker}` : "");
   const facts = h.beds == null ? (h.type || "Land") : `${h.beds} bd / ${h.baths} ba${h.sqft ? " · " + Number(h.sqft).toLocaleString() + " sq ft" : ""}`;
   return `• ${money(h.price)}${h.kind === "rent" ? "/mo" : ""}${oldPrice ? ` (was ${money(oldPrice)})` : ""} · ${facts}\n  ${h.addr}, ${h.city} ${h.zip}\n  ${SITE}/marino-homes/#home=${h.id}` +
     (h.broker ? `\n  Listing courtesy of ${h.broker}` : "");
@@ -53,6 +68,8 @@ Deno.serve(async () => {
   const now = new Date(), today = now.toISOString().slice(0, 10), monday = now.getUTCDay() === 1;
   let homes: Home[];
   try { homes = await (await fetch(FEED + "?t=" + Date.now())).json(); } catch (e) { return new Response("feed error " + e, { status: 500 }); }
+  try { const com = await (await fetch(CFEED + "?t=" + Date.now())).json();
+    if (Array.isArray(com)) for (const c of com) if (c && c.id && !c._note) homes.push({ ...c, id: String(c.id), kind: "commercial-" + (c.deal || "sale"), price: Number(c.price || 0), feats: [] }); } catch (_) { /* no commercial feed yet */ }
   if (!Array.isArray(homes) || !homes.length) return new Response("empty feed", { status: 200 });
 
   // 1) remember listings: new ones and price cuts
@@ -88,7 +105,7 @@ Deno.serve(async () => {
   const { data: ss } = await db.from("saved_searches").select("*").neq("frequency", "off");
   for (const s of ss || []) if (s.email) people.push({ who: "ss:" + s.id, rel: s.id, email: s.email, name: "", crits: [s.criteria || {}], weekly: s.frequency === "weekly",
     manage: `Change or stop this alert: ${SITE}/homes/ (Saved searches)` });
-  const { data: leads } = await db.from("leads").select("id,name,email,details,token,unsubscribed,status,lead_type").eq("lead_type", "buyer").eq("unsubscribed", false).not("email", "is", null);
+  const { data: leads } = await db.from("leads").select("id,name,email,details,token,unsubscribed,status,lead_type").in("lead_type", ["buyer", "investor"]).eq("unsubscribed", false).not("email", "is", null);
   for (const l of leads || []) {
     const c = l.details?.criteria; if (!Array.isArray(c) || !c.length || ["Lost"].includes(l.status)) continue;
     people.push({ who: "lead:" + l.id, rel: l.id, email: l.email, name: String(l.name || "").split(" ")[0], crits: c, weekly: l.details?.frequency === "weekly",

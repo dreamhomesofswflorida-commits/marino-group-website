@@ -1,0 +1,12 @@
+[
+  {
+    "_note": "Format for commercial.json (this sample file is not shown on the site). One object per listing.",
+    "id": "C-1001", "mls": "", "deal": "sale", "type": "Retail",
+    "title": "Corner retail strip, 3 tenants", "addr": "1234 Example Blvd", "city": "Naples", "zip": "34109", "county": "Collier",
+    "lat": 26.24, "lng": -81.78, "price": 2450000, "lease_rate": null, "lease_unit": "sf/yr", "lease_type": "",
+    "sqft": 9800, "lot": "1.1 acres", "year": 1998, "zoning": "C-3", "noi": 171500, "cap": 7.0, "occupancy": 100,
+    "tenancy": "Multi", "tenants": ["Coffee shop", "Nail salon", "Insurance office"], "class": "B",
+    "highlights": ["Signalized corner", "NNN leases", "Below-market rents"], "photos": ["https://..."],
+    "om_url": "https://.../offering-memorandum.pdf", "broker": "Marino Group | Waterfront Realty Group, Inc.", "agent": "Jorge Marino"
+  }
+]
