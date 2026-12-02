@@ -88,23 +88,6 @@
    "photo": "listings/img/64756569.jpg"
   },
   {
-   "id": "64490361",
-   "price": "$539,000",
-   "priceNum": 539000,
-   "rent": false,
-   "beds": 4,
-   "den": false,
-   "baths": "2",
-   "sqft": "1,711",
-   "acres": null,
-   "type": "Single Family",
-   "built": "2004",
-   "street": "2122 SW 25th ST",
-   "city": "Cape Coral",
-   "zip": "33914",
-   "photo": "listings/img/64490361.jpg"
-  },
-  {
    "id": "65736087",
    "price": "$529,000",
    "priceNum": 529000,
@@ -120,6 +103,23 @@
    "city": "Naples",
    "zip": "34120",
    "photo": "listings/img/65736087.jpg"
+  },
+  {
+   "id": "64490361",
+   "price": "$484,900",
+   "priceNum": 484900,
+   "rent": false,
+   "beds": 4,
+   "den": false,
+   "baths": "2",
+   "sqft": "1,711",
+   "acres": null,
+   "type": "Single Family",
+   "built": "2004",
+   "street": "2122 SW 25th ST",
+   "city": "Cape Coral",
+   "zip": "33914",
+   "photo": "listings/img/64490361.jpg"
   },
   {
    "id": "63889202",
