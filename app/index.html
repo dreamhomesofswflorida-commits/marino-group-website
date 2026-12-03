@@ -160,7 +160,14 @@ input,select,textarea{width:100%;background:var(--surface);border:1px solid var(
 .cm-own{display:flex;gap:14px;align-items:center}
 </style>
 <script>try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){sessionStorage.setItem("mgApp","1");document.documentElement.classList.add("in-app")}}catch(e){}</script>
-<style>.in-app a[href^="/portal"],.in-app a[href^="/showings"],.in-app a[href^="/course"],.in-app #install,.in-app #iosTip{display:none!important}</style>
+<style>.in-app a[href^="/portal"],.in-app a[href^="/showings"],.in-app #install,.in-app #iosTip{display:none!important}</style>
+<script>
+/* In the iPhone/Android app the course opens in Safari (or the phone's browser) and is paid on the website.
+   marino-group-website.onrender.com is not in the app's allowNavigation list, so the app hands it to the browser. */
+document.addEventListener("DOMContentLoaded",function(){if(!document.documentElement.classList.contains("in-app"))return;
+ document.querySelectorAll('a[href^="/course"]').forEach(function(a){a.href="https://marino-group-website.onrender.com/course/?from=app";a.setAttribute("rel","noopener");
+  var sub=a.querySelector(".small,small");if(sub)sub.textContent=sub.textContent+" · opens in your browser";});});
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
