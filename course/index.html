@@ -6,7 +6,6 @@
 <meta name="robots" content="index, follow">
 <meta name="description" content="Step-by-step video course on buying foreclosures and tax deeds in Collier County, FL. English and Spanish. Checklists and maximum bid calculator included.">
 <title>Collier County Foreclosure &amp; Tax Deed Course | Marino Group</title>
-<meta name="description" content="A step-by-step video course on finding, researching and buying foreclosures and tax deeds in Collier County, Florida.">
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600&display=swap">
@@ -45,7 +44,14 @@ summary{cursor:pointer;font:500 19px var(--display);list-style:none}summary::-we
 details p{color:var(--muted);margin-top:10px;max-width:68ch}
 .fine{font-size:14px;color:var(--muted);max-width:80ch}
 footer{background:#141312;color:#bdb3a3;padding-block:40px;font-size:14px}footer p+p{margin-top:8px}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;margin-top:30px;max-width:760px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;font:500 16px var(--body);padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--sunk)}
+.rec{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}.rec p{color:var(--muted);margin-top:8px}.rec .btn{margin-top:16px}
+.tier.pick{outline:3px solid var(--gold);outline-offset:4px}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Collier County Foreclosure & Tax Deed Course", "description": "Step-by-step video course on finding, researching and buying foreclosures and tax deeds in Collier County, Florida. English and Spanish.", "inLanguage": ["en", "es"], "provider": {"@type": "Organization", "name": "Jorge Marino LLC", "url": "https://marinogroupswfl.com"}, "offers": [{"@type": "Offer", "name": "Starter", "price": "37", "priceCurrency": "USD", "category": "Paid"}, {"@type": "Offer", "name": "Pro", "price": "97", "priceCurrency": "USD", "category": "Paid"}], "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT3H"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a real estate license?", "acceptedAnswer": {"@type": "Answer", "text": "No. Court foreclosure and tax deed sales in Florida are open to the public. The course explains what you need to register and bid."}}, {"@type": "Question", "name": "How do I get the lessons?", "acceptedAnswer": {"@type": "Answer", "text": "Right after checkout you get an email with your access link. Keep it, because it is how you log back in."}}, {"@type": "Question", "name": "Is the course in Spanish?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every lesson, caption, checklist and the calculator come in both English and Spanish. Switch languages anytime. / S\u00ed, todo el curso est\u00e1 en ingl\u00e9s y en espa\u00f1ol."}}, {"@type": "Question", "name": "Is this only for Collier County?", "acceptedAnswer": {"@type": "Answer", "text": "The examples are from Collier County. The process is similar in most Florida counties, but each Clerk has its own rules and deadlines."}}, {"@type": "Question", "name": "Do you buy at these sales too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Jorge Marino LLC invests in Collier County foreclosures and tax deeds. We will never bid on a property that a Coaching student brings to us for review."}}, {"@type": "Question", "name": "Do I have to use your real estate team?", "acceptedAnswer": {"@type": "Answer", "text": "No. Marino Group, brokered by Waterfront Realty Group, Inc., may represent students who choose to hire us to buy or sell, but it is never required to take or finish the course."}}, {"@type": "Question", "name": "Can I get a refund?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If the course is not for you, email within 14 days of purchase for a full refund."}}]}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="home" href="/">MARINO GROUP</a><a class="call" href="tel:+12397762393">(239) 776-2393</a></div></header>
@@ -56,7 +62,26 @@ footer{background:#141312;color:#bdb3a3;padding-block:40px;font-size:14px}footer
     <span class="eyebrow">Online video course · Collier County, Florida</span>
     <h1 style="margin-top:14px">Buy foreclosures and tax deeds in Collier County, step by step.</h1>
     <p class="lead">Learn where the court foreclosure and tax deed lists come from, how to research a property before you bid, how to set a maximum bid from real comps, and what happens after you win. Taught by Jorge Marino LLC, a local Naples real estate team lead.</p>
-    <div class="row"><a class="btn btn-gold" href="#enroll">See the options</a><a class="btn btn-ghost" href="#lessons">What you will learn</a></div>
+    <div class="row"><a class="btn btn-gold" href="#start">Find my option</a><a class="btn btn-ghost" href="#lessons">What you will learn</a></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <span class="eyebrow">Find your option</span>
+    <h2 style="margin-top:10px">Where are you right now?</h2>
+    <div class="quiz">
+      <div class="opts" role="group" aria-label="Where are you right now?">
+        <button class="opt" data-a="new" aria-pressed="false">I have never bought at an auction</button>
+        <button class="opt" data-a="research" aria-pressed="false">I am researching properties now</button>
+        <button class="opt" data-a="bought" aria-pressed="false">I have bought before and want a better system</button>
+        <button class="opt" data-a="help" aria-pressed="false">I want help with one specific property</button>
+      </div>
+      <div class="rec" id="rec" hidden aria-live="polite">
+        <h3 id="recT"></h3><p id="recP"></p>
+        <a class="btn btn-gold" id="recB" href="#enroll">See this option</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -81,21 +106,21 @@ footer{background:#141312;color:#bdb3a3;padding-block:40px;font-size:14px}footer
     <h2 style="margin-top:10px">Choose your option</h2>
     <p class="lead" style="margin-top:12px">One-time payment, lifetime access. Secure checkout by Stripe.</p>
     <div class="tiers">
-      <div class="tier">
+      <div class="tier" id="tier-starter">
         <span class="tag">Launch price</span>
         <h3>Starter</h3>
         <div class="price">$37<s>$47</s></div>
         <ul><li>All six video lessons, in English and Spanish</li><li>Research and bidding checklists</li><li>Lifetime access and updates</li></ul>
         <a class="btn btn-gold buy" data-tier="starter" href="#">Get Starter</a>
       </div>
-      <div class="tier best">
+      <div class="tier best" id="tier-pro">
         <span class="tag">Most popular</span>
         <h3>Pro</h3>
         <div class="price">$97</div>
         <ul><li>Everything in Starter</li><li>Maximum-bid calculator spreadsheet</li><li>Property research templates</li><li>Comps and repair estimate worksheets</li></ul>
         <a class="btn btn-gold buy" data-tier="pro" href="#">Get Pro</a>
       </div>
-      <div class="tier">
+      <div class="tier" id="tier-coaching">
         <span class="tag">Limited spots</span>
         <h3>Coaching</h3>
         <div class="price">$297</div>
@@ -143,6 +168,39 @@ document.querySelectorAll(".buy").forEach(a => {
   else { anyMissing = true; a.removeAttribute("href"); a.setAttribute("aria-disabled","true"); a.textContent = "Opens soon"; }
 });
 if (anyMissing) document.getElementById("soon").hidden = false;
+</script>
+<script>
+/* Quiz: suggests an option. Also tags Stripe checkout with where the visitor came from and what they answered, so sales show their source in Stripe. */
+(function(){
+  const q=new URLSearchParams(location.search);
+  const clean=v=>(v||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
+  let src=clean(q.get("utm_source")||q.get("from")||""); const camp=clean(q.get("utm_campaign")||"");
+  try{ if(src) sessionStorage.setItem("mg_src",src+(camp?"_"+camp:"")); src=sessionStorage.getItem("mg_src")||"direct"; }catch(e){ src=src||"direct"; }
+  let answer="none";
+  const R={
+    new:["Start with Starter","All six lessons walk you through how the sales work, where the lists come from and how to research before you ever bid.","starter"],
+    research:["Pro fits you best","You are already looking at properties. Pro adds the maximum-bid calculator and the research and comps worksheets.","pro"],
+    bought:["Pro fits you best","The calculator and templates give you a repeatable process for every property you look at.","pro"],
+    help:["Coaching is for you","A 1-on-1 call and a review of the property you are considering. Coaching opens soon. Call or text (239) 776-2393 to get on the list.","coaching"]
+  };
+  function tagLinks(){
+    document.querySelectorAll(".buy[href^='https://buy.stripe.com']").forEach(a=>{
+      const u=new URL(a.href); u.searchParams.set("client_reference_id",(src+"_"+answer).replace(/[^a-zA-Z0-9_-]/g,"").slice(0,200)); a.href=u.toString();
+    });
+  }
+  document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed","false"));
+    b.setAttribute("aria-pressed","true"); answer=b.dataset.a;
+    const [t,p,tier]=R[answer];
+    document.getElementById("recT").textContent=t; document.getElementById("recP").textContent=p;
+    document.getElementById("recB").href="#tier-"+tier;
+    document.querySelectorAll(".tier").forEach(x=>x.classList.remove("pick"));
+    document.getElementById("tier-"+tier).classList.add("pick");
+    document.getElementById("rec").hidden=false; tagLinks();
+    if(window.gtag) gtag("event","course_quiz",{answer:answer,source:src});
+  }));
+  tagLinks();
+})();
 </script>
 <script src="/js/app-back.js" defer></script>
 </body>
