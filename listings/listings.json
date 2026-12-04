@@ -71,23 +71,6 @@
    "photo": "listings/img/66169205.jpg"
   },
   {
-   "id": "64756569",
-   "price": "$539,000",
-   "priceNum": 539000,
-   "rent": false,
-   "beds": 3,
-   "den": true,
-   "baths": "2",
-   "sqft": "1,610",
-   "acres": null,
-   "type": "Single Family",
-   "built": "2022",
-   "street": "4236 16th AVE SE",
-   "city": "Naples",
-   "zip": "34117",
-   "photo": "listings/img/64756569.jpg"
-  },
-  {
    "id": "65736087",
    "price": "$529,000",
    "priceNum": 529000,
@@ -103,6 +86,23 @@
    "city": "Naples",
    "zip": "34120",
    "photo": "listings/img/65736087.jpg"
+  },
+  {
+   "id": "64756569",
+   "price": "$489,000",
+   "priceNum": 489000,
+   "rent": false,
+   "beds": 3,
+   "den": true,
+   "baths": "2",
+   "sqft": "1,610",
+   "acres": null,
+   "type": "Single Family",
+   "built": "2022",
+   "street": "4236 16th AVE SE",
+   "city": "Naples",
+   "zip": "34117",
+   "photo": "listings/img/64756569.jpg"
   },
   {
    "id": "64490361",
