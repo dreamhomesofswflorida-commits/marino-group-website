@@ -6,7 +6,19 @@
   if(!inApp || location.pathname.indexOf("/app/")===0) return;
   // Sign-in areas (client portal, agent showings) stay on the website, not in the app.
   if(/^\/(portal|showings|course)(\/|$)/.test(location.pathname)){ location.replace("/app/"); return; }
-  try{ var st0=document.createElement("style"); st0.textContent='a[href^="/portal"],a[href^="/showings"],a[href^="/course"]{display:none!important}'; (document.head||document.documentElement).appendChild(st0); }catch(e){}
+  try{ var st0=document.createElement("style"); st0.textContent='a[href^="/portal"],a[href^="/showings"],a[href^="/course"]{display:none!important}html{background:#141312}header.top{top:0!important}'; (document.head||document.documentElement).appendChild(st0); }catch(e){}
+  // Inside the Marino Homes app, website pages show the Marino Homes logo and name.
+  function brand(){
+    try{
+      var t=document.querySelectorAll("symbol text, svg text");
+      for(var i=0;i<t.length;i++){ if(t[i].textContent.trim()==="GROUP") t[i].textContent="HOMES"; }
+      var l=document.querySelectorAll('[aria-label="Marino Group"],[aria-label="Marino Group home"]');
+      for(var j=0;j<l.length;j++){ l[j].setAttribute("aria-label",l[j].getAttribute("aria-label").replace("Marino Group","Marino Homes")); }
+      var e=document.querySelectorAll(".eyebrow");
+      for(var k=0;k<e.length;k++){ if(/^Marino Group\b/.test(e[k].textContent.trim())) e[k].textContent=e[k].textContent.replace("Marino Group","Marino Homes"); }
+    }catch(x){}
+  }
+  if(document.body) brand(); else document.addEventListener("DOMContentLoaded",brand);
   function add(){
     if(document.getElementById("mg-app-back")) return;
     var a=document.createElement("a");
