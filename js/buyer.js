@@ -128,8 +128,20 @@
       <h4 style="margin:16px 0 0">Homes</h4><ul class="saved">${favs.map(h=>`<li><span>${esc(h.street)}, ${esc(h.city)} · ${esc(h.price)}</span><button data-unfav="${esc(h.id)}" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer">Remove</button></li>`).join("") || "<li>No saved homes yet. Tap a heart to save one.</li>"}</ul>
       <h4 style="margin:16px 0 0">Searches</h4><ul class="saved">${S.searches.map(s=>`<li><span>${esc(s.name)}<br><small style="color:var(--muted)">Alerts: ${esc(s.frequency)}</small></span><span style="display:flex;gap:6px"><a href="/homes/?${new URLSearchParams(Object.entries(s.criteria||{}).flatMap(([k,v])=>Array.isArray(v)?v.map(x=>[k,x]):v?[[k,v]]:[]))}" style="border:1px solid var(--line);border-radius:999px;padding:4px 10px;text-decoration:none">Open</a><button data-unsave="${s.id}" style="border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;cursor:pointer">Delete</button></span></li>`).join("") || "<li>No saved searches yet.</li>"}</ul>
       <p style="color:var(--muted);font-size:13px;margin-top:12px">Alerts for every Southwest Florida listing start when our full MLS search goes live. Until then, a Marino Group agent emails you matching homes.</p>
-      <button data-x style="margin-top:10px;font:500 15px inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit">Close</button>`);
+      <button data-x style="margin-top:10px;font:500 15px inherit;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit">Close</button>
+      <p style="margin-top:18px;font-size:13px"><button id="mgDel" style="border:0;background:none;color:#b3261e;text-decoration:underline;cursor:pointer;font:inherit;padding:0">Delete my account</button> · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/terms/" style="color:inherit">Terms</a></p>`);
     d.querySelector("[data-x]").onclick=()=>d.remove();
+    d.querySelector("#mgDel").onclick=async()=>{
+      if(!confirm("Delete your account? Your saved homes and saved searches are deleted now, alerts stop, and your sign-in is removed within 30 days. This cannot be undone.")) return;
+      const email=(S.user&&S.user.email)||"";
+      try{
+        if(S.user) await sb.from("favorites").delete().eq("user_id",S.user.id);
+        if(S.user) await sb.from("saved_searches").delete().eq("user_id",S.user.id);
+        await fetch("https://formsubmit.co/ajax/dhomeswfl@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"Account deletion request (website)",Email:email,Request:"Delete this Marino Group website account and its sign-in. Saved homes and searches were already deleted by the user."})});
+      }catch(e){}
+      await sb.auth.signOut(); S.user=null; d.remove(); refresh();
+      alert("Your saved homes and searches are deleted and alerts are stopped. We will remove your sign-in within 30 days. Questions: dhomeswfl@gmail.com");
+    };
     d.querySelectorAll("[data-unfav]").forEach(b=>b.onclick=async()=>{ await sb.from("favorites").delete().eq("listing_id",b.dataset.unfav); d.remove(); await refresh(); mine(); });
     d.querySelectorAll("[data-unsave]").forEach(b=>b.onclick=async()=>{ await sb.from("saved_searches").delete().eq("id",b.dataset.unsave); d.remove(); await refresh(); mine(); });
   }
