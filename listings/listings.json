@@ -1,6 +1,6 @@
 {
  "source": "https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45",
- "count": 17,
+ "count": 18,
  "homes": [
   {
    "id": "64842809",
@@ -86,6 +86,23 @@
    "city": "Naples",
    "zip": "34120",
    "photo": "listings/img/65736087.jpg"
+  },
+  {
+   "id": "68690710",
+   "price": "$524,900",
+   "priceNum": 524900,
+   "rent": false,
+   "beds": 4,
+   "den": false,
+   "baths": "3",
+   "sqft": "1,871",
+   "acres": null,
+   "type": "Single Family",
+   "built": "2022",
+   "street": "128 SW 31st PL",
+   "city": "Cape Coral",
+   "zip": "33991",
+   "photo": "listings/img/68690710.jpg"
   },
   {
    "id": "64756569",
