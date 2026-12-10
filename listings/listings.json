@@ -1,6 +1,6 @@
 {
  "source": "https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45",
- "count": 18,
+ "count": 19,
  "homes": [
   {
    "id": "64842809",
@@ -123,8 +123,8 @@
   },
   {
    "id": "64490361",
-   "price": "$484,900",
-   "priceNum": 484900,
+   "price": "$479,900",
+   "priceNum": 479900,
    "rent": false,
    "beds": 4,
    "den": false,
@@ -222,6 +222,23 @@
    "city": "Clewiston",
    "zip": "33440",
    "photo": "listings/img/65929885.jpg"
+  },
+  {
+   "id": "73255926",
+   "price": "$34,000",
+   "priceNum": 34000,
+   "rent": false,
+   "beds": null,
+   "den": false,
+   "baths": null,
+   "sqft": null,
+   "acres": "0.296",
+   "type": "1",
+   "built": null,
+   "street": "1042 Eisenhower BLVD",
+   "city": "Lehigh Acres",
+   "zip": "33974",
+   "photo": "listings/img/73255926.jpg"
   },
   {
    "id": "63236999",
