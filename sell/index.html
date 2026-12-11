@@ -163,6 +163,7 @@ footer{background:#141312;color:#bdb3a3;padding-block:36px;font-size:14px}footer
     </div>
   </div>
 </section>
+<section class="appband" style="padding:36px 0"><div class="wrap"><div class="band" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3 style="font-size:24px">Search homes on your phone with the Marino Homes app</h3><p style="margin-top:6px">Search homes, save your favorites and call our team in one tap. Free on the App Store.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="https://apps.apple.com/us/app/marino-homes/id6840201014" rel="noopener">Get the app</a><a class="btn btn-ghost" href="/alerts/">Get new listings first</a></div></div></div></section>
 </main>
 <footer><div class="wrap">
   <p>Marino Group · Brokered by Waterfront Realty Group, Inc. · Equal Housing Opportunity</p>
@@ -205,6 +206,7 @@ f.onsubmit = async e => {
   try{
     if(LIVE){ const {error} = await sb.from("leads").insert(row); if(error) throw error; }
     else console.log("Demo mode, lead not saved:", row);
+    /*MAIL_SELLER*/ fetch("https://formsubmit.co/ajax/dhomeswfl@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"NEW SELLER LEAD: "+row.address,_template:"table",Name:row.name,Phone:row.phone||"",Email:row.email||"",Address:row.address,Type:row.property_type||"",Timeline:row.timeline||"",Language:row.language||"",Reason:row.reason||"",Instant_estimate:est?(money(est.lo)+" - "+money(est.hi)):"",Source:"marinogroupswfl.com/sell"})}).catch(()=>{});
     f.hidden = true; document.getElementById("done").hidden = false;
     if(est){ document.getElementById("instant").hidden=false; document.getElementById("rng").textContent = money(est.lo)+" – "+money(est.hi);
       document.getElementById("rngNote").textContent = `Based on ${est.n.toLocaleString()} ${est.label} sales in ${est.zip} over the last 6 months (SWFL MLS), adjusted for your home's size and condition. Your full report will narrow this down using the closest comparable sales. This is not an appraisal.`; }
