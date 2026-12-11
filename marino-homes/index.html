@@ -361,7 +361,7 @@ priceOptions();
 $("#f-beds").innerHTML = `<option value="">Any beds</option>${[1,2,3,4,5].map(n=>`<option value="${n}">${n}+ beds</option>`).join("")}`;
 
 async function load(){
-  try{ S.all = SOURCE.mode==="idx" ? await loadIdx() : await (await fetch(SOURCE.mode==="own" ? SOURCE.ownUrl : SOURCE.sampleUrl)).json(); }
+  try{ S.all = SOURCE.mode==="idx" ? await loadIdx() : await (await fetch(SOURCE.mode==="own" ? SOURCE.ownUrl : SOURCE.sampleUrl,{cache:"no-cache"})).json(); }
   catch(e){ S.all=[]; $("#cards").innerHTML=`<div class="empty">Listings could not load. Please call (239) 776-2393.</div>`; }
   $("#preview").hidden = SOURCE.mode==="idx";
   $("#preview").textContent = SOURCE.mode==="sample" ? "Private preview. These are sample listings, not real homes for sale." : "Preview. Showing Marino Group's own listings. Every MLS listing is coming soon.";
