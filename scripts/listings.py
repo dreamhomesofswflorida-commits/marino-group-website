@@ -3,7 +3,7 @@
 Reads the Marino Group MLS listings page (SWFL MLS IDX), saves each home's main photo
 into listings/img/, and writes listings/listings.json for the photo cards on the homepage.
 Standard library only. Usage: listings.py [saved_page.html]   (no argument = download the page)"""
-import html, json, os, re, sys, urllib.request
+import html, json, os, re, sys, urllib.parse, urllib.request
 
 IDX_URL = "https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "listings")
@@ -56,6 +56,58 @@ def parse(page):
         })
     return out
 
+MH = os.path.join(ROOT, "..", "marino-homes", "listings.json")
+
+def norm(addr):
+    return re.sub(r"[^a-z0-9]", "", addr.lower())[:12]
+
+def geocode(street, city, zip_):
+    """Free US Census geocoder (no key). Returns (lat, lng) or None."""
+    q = urllib.parse.quote(f"{street}, {city}, FL {zip_}")
+    try:
+        d = json.loads(get(f"https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address={q}&benchmark=Public_AR_Current&format=json"))
+        m = d["result"]["addressMatches"]
+        if m:
+            c = m[0]["coordinates"]; return round(c["y"], 5), round(c["x"], 5)
+    except Exception as e:
+        print("geocode failed", street, e)
+    return None
+
+def sync_marino_homes(homes):
+    """Keep the Marino Homes search (marino-homes/listings.json) in step with today's MLS feed:
+    current prices, the photo saved on our own site (MLS photo links expire), new listings added,
+    sold/expired ones removed. Extra details (map spot, description, features) are kept."""
+    try:
+        old = json.load(open(MH))
+    except Exception:
+        old = []
+    by = {(norm(l["addr"]), l["kind"] == "rent"): l for l in old}
+    out, seen = [], set()
+    for h in homes:
+        k = (norm(h["street"]), h["rent"])
+        if not h.get("photo") or k in seen:
+            continue
+        seen.add(k)
+        l = by.get(k)
+        if l is None:
+            ll = geocode(h["street"], h["city"], h["zip"])
+            if not ll:
+                print("skip (no map spot)", h["street"]); continue
+            kind = "rent" if h["rent"] else ("land" if h["beds"] is None and not h["sqft"] else "sale")
+            l = {"id": h["id"], "mls": "", "addr": h["street"], "city": h["city"], "zip": h["zip"], "county": "", "area": "",
+                 "kind": kind, "lat": ll[0], "lng": ll[1], "approx": False, "beds": h["beds"], "bedLabel": f'{h["beds"]}{"+Den" if h["den"] else ""}' if h["beds"] is not None else None,
+                 "baths": float(h["baths"]) if h["baths"] else None, "sqft": int(h["sqft"].replace(",", "")) if h["sqft"] else None,
+                 "type": h["type"] if not h["type"].isdigit() else ("Residential Lot" if kind == "land" else ""), "year": int(h["built"]) if h["built"] else None, "lot": f'{h["acres"]} acres' if h["acres"] else None,
+                 "hoa": None, "order": 99, "status": "Active", "feats": [], "broker": "Waterfront Realty Group Inc", "desc": ""}
+        elif h["priceNum"] < l["price"]:
+            l["status"] = "Price cut"
+        l["price"] = h["priceNum"]
+        l["photos"] = ["/" + h["photo"]]
+        out.append(l)
+    if out:
+        json.dump(out, open(MH, "w"), indent=1)
+        print(f"{len(out)} Marino Homes listings saved")
+
 def main():
     page = open(sys.argv[1], encoding="utf-8", errors="ignore").read() if len(sys.argv) > 1 else get(IDX_URL).decode("utf-8", "ignore")
     homes = parse(page)
@@ -89,6 +141,7 @@ def main():
     homes.sort(key=lambda h: (h["rent"], -h["priceNum"]))
     json.dump({"source": IDX_URL, "count": len(homes), "homes": homes}, open(os.path.join(ROOT, "listings.json"), "w"), indent=1)
     print(f"{len(homes)} listings saved")
+    sync_marino_homes(homes)
     return 0
 
 if __name__ == "__main__":

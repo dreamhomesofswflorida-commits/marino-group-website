@@ -21,7 +21,7 @@ jobs:
         run: |
           git config user.name "Marino Group listings"
           git config user.email "dhomeswfl@gmail.com"
-          git add listings
+          git add listings marino-homes/listings.json
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git commit -m "Listings: daily update"
           git push
