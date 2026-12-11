@@ -428,7 +428,7 @@ h2{letter-spacing:-.03em;line-height:1}
     <div class="head">
       <span class="eyebrow">Build with us</span>
       <h2 id="build-h">If you can dream it, we can build it.</h2>
-      <p class="lead">Browse more than 340 home models, from ADUs and guest houses to duplexes and family homes. Pick one, and we'll help you find the lot, the financing, and the builder. Our models are popular in Golden Gate Estates, Lehigh Acres, and Cape Coral.</p>
+      <p class="lead">Browse more than 360 home models, from ADUs and guest houses to duplexes and family homes. Pick one, and we'll help you find the lot, the financing, and the builder. Our models are popular in Golden Gate Estates, Lehigh Acres, and Cape Coral.</p>
     </div>
     <div class="catalog" id="catalog">
       <div class="filters" role="search" aria-label="Filter home models">
@@ -676,7 +676,7 @@ $("contact-form").addEventListener("submit",e=>{e.preventDefault();send(e.target
     const q=ctl[0].value.trim().toUpperCase(), b=+ctl[1].value, ba=+ctl[2].value, g=+ctl[3].value, sz=ctl[4].value, ty=ctl[5].value, so=ctl[6].value;
     const [lo,hi]=sz?sz.split("-").map(Number):[0,1e9];
     list=all.filter(m=>(!q||m.n.includes(q))&&(!b||(m.b||0)>=b)&&(!ba||(m.ba||0)>=ba)&&(g<0||(m.g||0)>=g)
-      &&(!sz||(m.l!=null&&m.l>=lo&&m.l<=hi))&&(!ty||(ty==="single"?!m.ty.length:m.ty.includes(ty))));
+      &&(!sz||(m.l!=null&&m.l>=lo&&m.l<=hi))&&(!ty||(ty==="single"?!m.ty.some(t=>t!=="Restrictions Apply"):m.ty.includes(ty))));
     const L=m=>m.l??1e9;
     list.sort(so==="asc"?(a,c)=>L(a)-L(c):so==="desc"?(a,c)=>(c.l??0)-(a.l??0):so==="name"?(a,c)=>a.n.localeCompare(c.n):(a,c)=>(c.f-a.f)||a.n.localeCompare(c.n));
     grid.innerHTML=""; shown=0; page();
