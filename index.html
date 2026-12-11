@@ -138,6 +138,8 @@ input,select,textarea{font:16px var(--body);color:var(--fg);background:var(--sur
 .mbody h3{font-size:22px;letter-spacing:.06em}
 .marea{font:400 17px var(--display);color:var(--fg)}
 .marea small{color:var(--muted);font:14px var(--body)}
+.mprice{font-size:15px;color:var(--fg)}
+.mprice b{font-weight:700}
 .mspecs{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px}
 .mbody .btn{align-self:flex-start;margin-top:auto;padding:10px 18px;font-size:14px}
 .btn-ghost-dark{border-color:var(--fg);color:var(--fg);background:transparent}
@@ -428,7 +430,7 @@ h2{letter-spacing:-.03em;line-height:1}
     <div class="head">
       <span class="eyebrow">Build with us</span>
       <h2 id="build-h">If you can dream it, we can build it.</h2>
-      <p class="lead">Browse more than 360 home models, from ADUs and guest houses to duplexes and family homes. Pick one, and we'll help you find the lot, the financing, and the builder. Our models are popular in Golden Gate Estates, Lehigh Acres, and Cape Coral.</p>
+      <p class="lead">Browse more than 360 home models, from ADUs and guest houses to duplexes and family homes. Every model's plans and permit package is $6,000. Pick one, and we'll help you find the lot, the financing, and the builder. Our models are popular in Golden Gate Estates, Lehigh Acres, and Cape Coral.</p>
     </div>
     <div class="catalog" id="catalog">
       <div class="filters" role="search" aria-label="Filter home models">
@@ -669,7 +671,7 @@ $("contact-form").addEventListener("submit",e=>{e.preventDefault();send(e.target
     if(m.w&&m.d)specs.push(`${m.w} W × ${m.d} D`);
     const area=m.l?`${fmt(m.l)} sq ft living${m.t?` <small>· ${fmt(m.t)} sq ft total</small>`:""}`:"Details on request";
     return `<article class="mcard"><figure><img src="img/models/${m.s}.webp" alt="${esc(m.n)} home model rendering" loading="lazy" decoding="async" width="640" height="${Math.round(640/m.r)}">${tag}</figure>
-<div class="mbody"><h3>${esc(m.n)}</h3><div class="marea">${area}</div><ul class="mspecs">${specs.map(x=>`<li>${x}</li>`).join("")}</ul>
+<div class="mbody"><h3>${esc(m.n)}</h3><div class="marea">${area}</div><div class="mprice">Plans &amp; permits: <b>$6,000</b></div><ul class="mspecs">${specs.map(x=>`<li>${x}</li>`).join("")}</ul>
 <button type="button" class="btn btn-gold" data-model="${esc(m.n)}">Ask about this model</button></div></article>`;
   }
   function apply(){

@@ -478,7 +478,7 @@ async function loadModels(){
 function filterModels(){ mlist=MODELS.filter(m=>!bed||(m.b||0)>=bed); shown=0; $("#models").innerHTML=""; pageModels(); }
 function pageModels(){
   $("#models").insertAdjacentHTML("beforeend",mlist.slice(shown,shown+12).map(m=>`<article class="model"><figure><img src="/img/models/${m.s}.webp" alt="${esc(m.n)}" loading="lazy"></figure>
-    <div class="b"><span><b>${esc(m.n)}</b><small>${[m.b!=null?m.b+" bd":"",m.ba!=null?m.ba+" ba":"",m.l?m.l.toLocaleString()+" sq ft":""].filter(Boolean).join(" · ")}</small></span><button class="btn sm" data-model="${esc(m.n)}">Ask</button></div></article>`).join(""));
+    <div class="b"><span><b>${esc(m.n)}</b><small>${[m.b!=null?m.b+" bd":"",m.ba!=null?m.ba+" ba":"",m.l?m.l.toLocaleString()+" sq ft":"","Plans &amp; permits $6,000"].filter(Boolean).join(" · ")}</small></span><button class="btn sm" data-model="${esc(m.n)}">Ask</button></div></article>`).join(""));
   shown=Math.min(shown+12,mlist.length); $("#moreModels").hidden=shown>=mlist.length;
 }
 $("#moreModels").onclick=pageModels;
