@@ -12,7 +12,7 @@
 --                      Gmail app notification will alert you instead.
 -- STEP 2 - press Run.
 
-insert into settings values ('alert_sms', '2397762393@tmomail.net')   -- CHANGE ME if not T-Mobile
+insert into settings values ('alert_sms', '2397762393@vtext.com')   -- Verizon
 on conflict (key) do update set value = excluded.value;
 
 create or replace function on_new_lead_sms() returns trigger language plpgsql security definer set search_path = public as $$
