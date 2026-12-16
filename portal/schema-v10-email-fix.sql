@@ -4,7 +4,7 @@
 
 create or replace function mg_ascii(t text) returns text language sql immutable as $f$
   select replace(replace(replace(replace(replace(replace(replace(replace(coalesce(t,''),
-    chr(183), '-'), chr(8212), '-'), chr(8211), '-'), chr(8217), ), chr(8216), ), chr(8220), '"'), chr(8221), '"'), chr(8230), '...') $f$;
+    chr(183), '-'), chr(8212), '-'), chr(8211), '-'), chr(8217), ''''), chr(8216), ''''), chr(8220), '"'), chr(8221), '"'), chr(8230), '...') $f$;
 
 create or replace function fmt_phone(p text) returns text language sql immutable as $f$
   select case when length(d) = 10 then '(' || substr(d,1,3) || ') ' || substr(d,4,3) || '-' || substr(d,7)
