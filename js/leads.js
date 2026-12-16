@@ -29,7 +29,7 @@
   window.MG_saveLead = function (row) {
     if (!C.SUPABASE_URL || !C.SUPABASE_ANON_KEY) return Promise.resolve(false);
     row.source = row.source || src();
-    row.details = row.details || {}; row.details.consent_calls = !!window.__mgConsent;
+    if (window.MG_consentStamp) window.MG_consentStamp(row); else { row.details = row.details || {}; row.details.consent_calls = !!window.__mgConsent; }
     return orig(C.SUPABASE_URL + "/rest/v1/leads", {
       method: "POST",
       headers: { "Content-Type": "application/json", apikey: C.SUPABASE_ANON_KEY,
@@ -38,21 +38,7 @@
     }).then(function (r) { return r.ok; }).catch(function () { return false; });
   };
 
-  // Permission line for calls and texts (needed before Marino AI Voice may call a lead).
-  function addConsent() {
-    document.querySelectorAll("form").forEach(function (f) {
-      if (!f.querySelector('input[type=tel]') || f.querySelector(".mg-consent")) return;
-      var l = document.createElement("label"); l.className = "mg-consent";
-      l.style.cssText = "display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;opacity:.85";
-      l.innerHTML = '<input type="checkbox" style="width:auto;margin-top:3px;flex:none"> <span>I agree that Marino Group may call or text me at this number about my request, including automated and AI calls. Message and data rates may apply. Reply STOP to opt out. Agreeing is not required to buy or sell.</span>';
-      var b = f.querySelector("button[type=submit],button:not([type])");
-      if (b) f.insertBefore(l, b); else f.appendChild(l);
-    });
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addConsent); else addConsent();
-  document.addEventListener("submit", function (e) {
-    var c = e.target.querySelector && e.target.querySelector(".mg-consent input"); window.__mgConsent = !!(c && c.checked);
-  }, true);
+  // The permission box itself (and its wording) lives in /js/config.js, so every page gets the same one.
 
   window.fetch = function (url, opts) {
     var p = orig(url, opts);
