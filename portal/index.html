@@ -97,6 +97,13 @@ const {SUPABASE_URL, SUPABASE_ANON_KEY, OFFICE} = window.MG_CONFIG;  // settings
 
 const STAGES = ["Lead","Showing / Listing Prep","Under Contract","Inspection","Financing & Appraisal","Clear to Close","Closed"];
 const MILESTONES = ["Contract signed","Escrow deposit delivered","Inspection period ends","Loan approval","Appraisal complete","Title commitment received","Final walk-through","Closing"];
+/* Deal templates: [name, days after contract (number) or days from closing ("c-N")] */
+const TEMPLATES = {
+  financed:{label:"Buyer - financed purchase", steps:[["Contract signed",0],["Escrow deposit delivered",3],["Loan application submitted",5],["Inspection",7],["Inspection period ends",15],["Appraisal complete",21],["Loan approval",28],["Title commitment received",25],["Homeowners insurance bound","c-10"],["Clear to close","c-3"],["Final walk-through","c-1"],["Closing","c-0"]]},
+  cash:{label:"Buyer - cash purchase", steps:[["Contract signed",0],["Escrow deposit delivered",3],["Proof of funds delivered",3],["Inspection",5],["Due diligence period ends",10],["Title commitment received",15],["Homeowners insurance bound","c-7"],["Final walk-through","c-1"],["Closing","c-0"]]},
+  listing:{label:"Seller - listing", steps:[["Listing agreement signed",0],["Photos & video",5],["Listed on the MLS",7],["First open house",14],["Offer accepted",null],["Buyer inspection",null],["Appraisal",null],["Clear to close","c-3"],["Final walk-through","c-1"],["Closing","c-0"]]},
+  standard:{label:"Standard Florida contract", steps:[["Contract signed",0],["Escrow deposit delivered",3],["Inspection period ends",15],["Loan approval",25],["Appraisal complete",28],["Title commitment received",30],["Final walk-through","c-1"],["Closing","c-0"]]}
+};
 const AGENT_PHOTOS = {"dhomeswfl@gmail.com":"../img/t-jorge.jpg"};
 
 const $ = s => document.querySelector(s);
@@ -401,7 +408,8 @@ function renderAgent(){
         <div class="row"><div style="flex:1"><label>Client name</label><input name="client_name"></div><div style="flex:1"><label>Client email (gives them portal access)</label><input name="client_email" type="email"></div></div>
         <div class="row"><div style="flex:1"><label>Price</label><input name="price" type="number" min="0" step="1000"></div>
         <div style="flex:1"><label>Contract date</label><input name="contract_date" type="date"></div><div style="flex:1"><label>Closing date</label><input name="closing_date" type="date"></div></div>
-        <label class="row" style="color:var(--fg);gap:8px"><input type="checkbox" name="tpl" checked style="width:auto"> Add the standard Florida contract timeline (adjust dates after)</label>
+        <label>Timeline template</label><select name="tpl">${Object.entries(TEMPLATES).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join("")}<option value="">No template</option></select>
+        <label>Lender / title emails (optional, comma separated: they can view this deal's dates and shared documents)</label><input name="partners" placeholder="megan@title239.com, loan.officer@bank.com">
         <button class="btn gold" style="margin-top:14px">Create deal</button>
       </form></div>`;
   }
@@ -448,14 +456,14 @@ async function createDeal(e){
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
   const row = {address:f.address,side:f.side,stage:f.stage,client_name:f.client_name||null,client_email:(f.client_email||"").trim().toLowerCase()||null,
-    agent_email:S.user,price:f.price?+f.price:null,contract_date:f.contract_date||null,closing_date:f.closing_date||null};
+    agent_email:S.user,price:f.price?+f.price:null,contract_date:f.contract_date||null,closing_date:f.closing_date||null,
+    partner_emails:(f.partners||"").split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(x=>x.includes("@"))};
   try{
     const deal = await db.insert("deals",row);
-    if(f.tpl){
+    if(f.tpl && TEMPLATES[f.tpl]){
       const base = f.contract_date || today();
-      const offs = [0,3,15,25,28,30,-1,0];
-      await db.insertMany("milestones",MILESTONES.map((name,i)=>({deal_id:deal.id,name,sort:i,client_visible:true,done:false,
-        due_date: i>=6 && f.closing_date ? addDays(f.closing_date,offs[i]) : (i<6 ? addDays(base,offs[i]) : null)})));
+      await db.insertMany("milestones",TEMPLATES[f.tpl].steps.map(([name,off],i)=>({deal_id:deal.id,name,sort:i,client_visible:true,done:false,
+        due_date: typeof off==="string" ? (f.closing_date ? addDays(f.closing_date,-(+off.slice(2))) : null) : (off===null ? null : addDays(base,off))})));
     }
     await loadAll(); S.tab="board"; render(); openDeal(deal.id); toast("Deal created");
   }catch(err){ toast(err.message); }
@@ -477,6 +485,7 @@ function openDeal(id){
     </div>
     <div class="row" style="margin-top:10px;flex-wrap:wrap">
       <div style="flex:1;min-width:200px"><label>Client email</label><input id="cemIn" type="email" value="${esc(d.client_email??"")}"></div>
+      <div style="flex:1;min-width:240px"><label>Lender / title emails</label><input id="ptnIn" value="${esc((d.partner_emails||[]).join(", "))}" placeholder="comma separated"></div>
       <button class="btn sm" id="saveD" style="align-self:end">Save</button>
       <button class="btn sm" id="invite" style="align-self:end">Copy client invite</button>
     </div>
@@ -534,7 +543,8 @@ function openDeal(id){
   const close = ()=>{ el.remove(); S.openDeal=null; };
   $("#closeD").onclick = close; el.onclick = e=>{ if(e.target===el) close(); };
   $("#saveD").onclick = async()=>{
-    const patch = {stage:$("#stageSel").value,price:$("#priceIn").value?+$("#priceIn").value:null,closing_date:$("#closeIn").value||null,client_email:$("#cemIn").value.trim().toLowerCase()||null};
+    const patch = {stage:$("#stageSel").value,price:$("#priceIn").value?+$("#priceIn").value:null,closing_date:$("#closeIn").value||null,client_email:$("#cemIn").value.trim().toLowerCase()||null,
+      partner_emails:$("#ptnIn").value.split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(x=>x.includes("@"))};
     try{ await db.update("deals",id,patch); Object.assign(d,patch); render(); openDeal(id); toast("Saved"); }catch(e){ toast(e.message); }
   };
   $("#invite").onclick = ()=>{
@@ -603,7 +613,7 @@ function homeForm(h){
 
 /* ---------- client & homeowner ---------- */
 function renderClient(){
-  const deals = S.data.deals.filter(d=>(d.client_email||"").toLowerCase()===S.user);
+  const deals = S.data.deals.filter(d=>(d.client_email||"").toLowerCase()===S.user || (d.partner_emails||[]).map(x=>x.toLowerCase()).includes(S.user));
   const homes = S.data.homes.filter(h=>(h.client_email||"").toLowerCase()===S.user);
   if(!deals.length && !homes.length){
     $("#app").innerHTML = `<div class="login"><h1 class="big">Welcome</h1><p class="muted">We don't see a file under ${esc(S.user)} yet. Ask your agent to add this email, or call ${OFFICE.phone}.</p></div>`;
@@ -668,7 +678,8 @@ function clientDeal(d){
         <ul class="list">${offers.map(o=>`<li><span class="grow"><b style="font-weight:600">${money(o.price)}</b><br><span class="small muted">${esc(o.financing||"")}${o.closing_date?` · close ${fmt(o.closing_date)}`:""}</span></span><span class="tag">${o.status}</span></li>`).join("") || "<li class='muted small'>No offers yet.</li>"}</ul></div>
     </div>
   </div>` : "";
-  return `
+  const isPartner = (d.client_email||"").toLowerCase()!==S.user;
+  return `${isPartner?`<div class="card" style="background:#f6f1e8"><b>Partner view</b> <span class="small muted">You are viewing this deal as the lender or title partner: dates, documents and signatures only.</span></div>`:""}
   <div class="hero-deal"><div><div class="eyebrow">${d.side==="buyer"?"Your purchase":"Your sale"} · ${esc(d.stage)}</div><h1 class="big">${esc(d.address)}</h1></div>
     ${days!==null && d.stage!=="Closed" ? `<div style="text-align:right"><div class="big">${days>0?days:0}</div><div class="small muted">days to closing · ${fmt(d.closing_date)}</div></div>`:""}</div>
   ${listing}
