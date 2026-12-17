@@ -167,6 +167,13 @@ details p{color:var(--muted);margin-top:8px}
 
     <section class="view page" id="v-saved" hidden><div class="in">
       <div><div class="eyebrow">Saved</div><h1 class="title">Your homes and searches</h1></div>
+      <div class="sec"><h2>Your must-haves</h2><p class="sub" style="margin:0 0 10px">Tell us what matters and every home gets a match score.</p>
+        <form id="mustForm"><div class="two"><label class="f">Max budget<input name="max" type="number" min="0" step="5000" placeholder="e.g. 450000"></label>
+          <label class="f">Min beds<select name="beds"><option value="">Any</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+          <div class="two"><label class="f">Min baths<select name="baths"><option value="">Any</option><option>1</option><option>2</option><option>3</option></select></label>
+          <label class="f">Max HOA / month<input name="hoa" type="number" min="0" step="50" placeholder="any"></label></div>
+          <div id="mustFeats" style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px"></div>
+          <button class="btn g" type="submit">Save my must-haves</button> <button class="textbtn" type="button" id="mustClear">Clear</button></form></div>
       <div class="sec"><h2>Homes</h2><div class="cards" id="savedHomes"></div></div>
       <div class="sec"><h2>Searches</h2><div id="savedSearches"></div></div>
       <div class="sec rule" style="padding-top:28px"><h2>Get new matches by email</h2>
@@ -382,8 +389,23 @@ function apply(){
   $("#clearBtn").hidden = !(extra || f.max || f.beds || f.q);
 }
 const badge = l => ["New","Price cut","Open house"].includes(l.status) ? `<span class="badge">${l.status}</span>` : "";
+/* ---------- match score: how well a home fits the buyer's must-haves ---------- */
+const MUST_FEATS = ["Pool","No HOA","Impact windows","Garage","Waterfront","New construction","Single story","Gated"];
+let MUST = (()=>{ try{ return JSON.parse(localStorage.getItem("mh_must")||"null"); }catch(e){ return null; } })();
+function matchOf(l){
+  if(!MUST || l.kind==="rent") return null;
+  let score=100; const miss=[];
+  if(MUST.max && l.price){ const over=(l.price-MUST.max)/MUST.max; if(over>0){ score-=Math.min(80,Math.round(over*150)); miss.push(`${Math.round(over*100)}% over budget`); } }
+  if(MUST.beds && (l.beds||0)<+MUST.beds){ score-=15*(+MUST.beds-(l.beds||0)); miss.push(`${l.beds||0} beds`); }
+  if(MUST.baths && (l.baths||0)<+MUST.baths){ score-=10; miss.push(`${l.baths||0} baths`); }
+  if(MUST.hoa!=="" && MUST.hoa!=null && (l.hoa||0)>+MUST.hoa){ score-=10; miss.push(`HOA $${l.hoa}/mo`); }
+  (MUST.feats||[]).forEach(x=>{ if(!(l.feats||[]).includes(x)){ score-=12; miss.push(`no ${x.toLowerCase()}`); } });
+  return {score:Math.max(0,Math.min(100,score)), miss};
+}
+const matchTag = l => { const m=matchOf(l); if(!m) return ""; const c=m.score>=85?"#2f7d4f":m.score>=65?"#b8862f":"#9a4a3c";
+  return `<span title="${esc(m.miss.length?"Missing: "+m.miss.join(", "):"Matches all your must-haves")}" style="position:absolute;left:8px;bottom:8px;background:${c};color:#fff;font:600 12px/1 inherit;padding:6px 8px;border-radius:999px">${m.score}% match</span>`; };
 function card(l){
-  return `<article class="card" data-id="${l.id}"><figure><img src="${photo(l.photos[0])}" alt="" loading="lazy">${badge(l)}
+  return `<article class="card" data-id="${l.id}"><figure><img src="${photo(l.photos[0])}" alt="" loading="lazy">${badge(l)}${matchTag(l)}
     <button class="heart ${S.saved.includes(l.id)?"on":""}" data-heart="${l.id}" aria-label="Save home"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></button></figure>
     <div class="body"><div class="price">${priceOf(l)}</div>
     <div class="facts">${factsOf(l)}</div>
@@ -460,7 +482,15 @@ function go(tab){
 }
 $$(".tabs button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
 function renderSaved(){
-  const homes=S.all.filter(l=>S.saved.includes(l.id));
+  const homes=S.all.filter(l=>S.saved.includes(l.id)).sort((a,b)=>((matchOf(b)||{score:0}).score)-((matchOf(a)||{score:0}).score));
+  const mf=$("#mustForm");
+  if(mf && !mf.dataset.bound){ mf.dataset.bound=1;
+    $("#mustFeats").innerHTML = MUST_FEATS.map(x=>`<label style="display:flex;gap:6px;align-items:center;font-size:14px;border:1px solid var(--line,#ddd);border-radius:999px;padding:6px 10px"><input type="checkbox" value="${x}" style="width:auto"> ${x}</label>`).join("");
+    if(MUST){ mf.max.value=MUST.max||""; mf.beds.value=MUST.beds||""; mf.baths.value=MUST.baths||""; mf.hoa.value=MUST.hoa??""; $$("#mustFeats input").forEach(c=>c.checked=(MUST.feats||[]).includes(c.value)); }
+    mf.onsubmit=e=>{ e.preventDefault(); MUST={max:+mf.max.value||null,beds:mf.beds.value,baths:mf.baths.value,hoa:mf.hoa.value,feats:$$("#mustFeats input").filter(c=>c.checked).map(c=>c.value)};
+      try{ localStorage.setItem("mh_must",JSON.stringify(MUST)); }catch(_){} renderSaved(); if(typeof renderList==="function") renderList(); toast("Saved. Every home now shows a match score."); };
+    $("#mustClear").onclick=()=>{ MUST=null; try{ localStorage.removeItem("mh_must"); }catch(_){} mf.reset(); renderSaved(); renderList(); };
+  }
   $("#savedHomes").innerHTML = homes.map(card).join("") || `<p class="sub" style="margin:0">Tap the heart on any home to save it here.</p>`;
   $("#savedSearches").innerHTML = S.searches.map(s=>`<div class="row"><div class="g"><b>${esc(describe(s.f))}</b></div><button class="btn sm" data-run="${s.id}">View</button><button class="btn sm" data-del="${s.id}" aria-label="Delete search">×</button></div>`).join("") || `<p class="sub" style="margin:0">Set your filters and tap "Save search."</p>`;
   $$("[data-run]").forEach(b=>b.onclick=()=>{ S.f={...BLANK(),kind:"sale",...JSON.parse(JSON.stringify(S.searches.find(s=>s.id==b.dataset.run).f))}; syncControls(); go("search"); apply(); });
