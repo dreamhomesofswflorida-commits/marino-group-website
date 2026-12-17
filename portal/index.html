@@ -245,6 +245,7 @@ async function enter(email, demoRole){
   try{ await loadAll(); }catch(e){ console.error(e); toast("Could not load data: " + e.message); }
   if(demoRole) S.role = demoRole;
   else S.role = S.data.team.some(a=>a.email.toLowerCase()===S.user) ? "agent" : "client";
+  S.admin = S.role==="agent" && (demoRole || S.data.team.some(a=>a.email.toLowerCase()===S.user && (a.role||"admin")==="admin"));
   $("#who").hidden = false; $("#whoName").textContent = S.role==="agent" ? agentOf(S.user).full_name : S.user;
   S.tab = S.role==="agent" ? "board" : null;
   render();
@@ -335,7 +336,7 @@ function renderAgent(){
         <td><span class="tag">${esc(LT[l.lead_type||"seller"]||l.lead_type)}</span> ${esc(l.name)}<br><span class="small muted">${esc(l.phone||"")} ${esc(l.email||"")}${l.language&&l.language!=="English"?` · ${esc(l.language)}`:""}</span></td>
         <td>${esc(l.address||"")}<br><span class="small muted">${[l.property_type,l.beds&&`${l.beds} bd`,l.baths&&`${l.baths} ba`,l.sqft&&`${Number(l.sqft).toLocaleString()} sq ft`,l.year_built&&`built ${l.year_built}`,l.condition].filter(Boolean).map(esc).join(" · ")}</span>${l.reason?`<br><span class="small">“${esc(l.reason)}”</span>`:""}${l.details?`<br><span class="small muted">${Object.entries(l.details).filter(([k,v])=>k!=="criteria"&&v!==""&&v!=null&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>`${esc(k.replace(/_/g," "))}: ${esc(Array.isArray(v)?v.join(", "):v&&typeof v==="object"?Object.entries(v).map(([a,b])=>a+" "+b).join(", "):typeof v==="number"&&k.startsWith("instant")?money(v):v)}`).join(" · ")}</span>`:""}</td>
         <td class="small">${esc(l.timeline||"")}</td>
-        <td><select data-leadstatus="${l.id}" style="min-width:130px">${LEAD_STATUS.map(x=>`<option ${x===l.status?"selected":""}>${x}</option>`).join("")}</select>
+        <td>${S.admin?`<select data-leadagent="${l.id}" style="min-width:130px;margin-bottom:6px" title="Assign to agent"><option value="">Unassigned</option>${S.data.team.filter(a=>a.active!==false).map(a=>`<option value="${esc(a.email)}" ${(l.agent_email||"").toLowerCase()===a.email.toLowerCase()?"selected":""}>${esc(a.full_name)}</option>`).join("")}</select><br>`:""}<select data-leadstatus="${l.id}" style="min-width:130px">${LEAD_STATUS.map(x=>`<option ${x===l.status?"selected":""}>${x}</option>`).join("")}</select>
           ${l.est_low?`<div class="small muted">${money(l.est_low)}–${money(l.est_high)}</div>`:""}${l.cma_url?`<div class="small"><a href="${esc(l.cma_url)}" target="_blank">CMA</a></div>`:""}</td>
         <td style="white-space:nowrap">${l.phone?`<a class="btn sm" href="tel:${esc(l.phone.replace(/\D/g,""))}">Call</a> <a class="btn sm" href="${smsLink(l.phone,`Hi ${l.name.split(" ")[0]}, this is ${agentOf(S.user).full_name} with Marino Group. ` + ({investor:"Thanks for your investor profile. Are you ready to buy now? I can send you deals that fit today.",homeowner:`Thanks for tracking ${(l.address||"your home").split(",")[0]} with us. Want a precise value with this month's sales?`,seller:`I'm preparing your home value report for ${(l.address||"your home").split(",")[0]}. Any upgrades I should know about?`}[l.lead_type||"seller"] || "Thanks for reaching out! When is a good time to talk?"))}">Text</a>`:""}
           <button class="btn sm" data-leadedit="${l.id}">Value</button></td></tr>`}).join("") || "<tr><td colspan=6 class='muted'>No leads yet.</td></tr>"}
@@ -420,6 +421,8 @@ function renderAgent(){
   if($("#dealForm")) $("#dealForm").onsubmit = createDeal;
   if($("#addHome")) $("#addHome").onclick = ()=>homeForm();
   document.querySelectorAll("[data-edithome]").forEach(b=>b.onclick=()=>homeForm(S.data.homes.find(h=>h.id===b.dataset.edithome)));
+  document.querySelectorAll("[data-leadagent]").forEach(c=>c.onchange=async()=>{ const l=S.data.leads.find(x=>x.id===c.dataset.leadagent);
+    try{ await db.update("leads",l.id,{agent_email:c.value||null}); l.agent_email=c.value||null; toast(c.value?"Lead assigned":"Lead unassigned"); }catch(e){ toast(e.message); } });
   document.querySelectorAll("[data-leadstatus]").forEach(c=>c.onchange=async()=>{ const l=S.data.leads.find(x=>x.id===c.dataset.leadstatus);
     try{ await db.update("leads",l.id,{status:c.value}); l.status=c.value; render(); toast("Lead updated"); }catch(e){ toast(e.message); } });
   document.querySelectorAll("[data-leadedit]").forEach(b=>b.onclick=async()=>{ const l=S.data.leads.find(x=>x.id===b.dataset.leadedit);
