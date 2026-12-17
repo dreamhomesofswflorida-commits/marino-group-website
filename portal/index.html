@@ -263,7 +263,7 @@ function renderLogin(){
       <form id="loginForm">
         <label for="em">Email address</label>
         <input id="em" type="email" required placeholder="you@email.com" autocomplete="email">
-        <button class="btn gold" style="margin-top:12px;width:100%;justify-content:center">Email me a sign-in link</button>
+        <button class="btn gold" style="margin-top:12px;width:100%;justify-content:center">Email me a sign-in code</button>
         <p class="small muted" style="margin:10px 0 0">No password needed. Use the email your agent has on file.</p>
       </form>` : `
       <b>Preview the portal</b>
@@ -281,9 +281,9 @@ function renderLogin(){
     $("#loginForm").onsubmit = async e=>{
       e.preventDefault();
       const email = $("#em").value.trim();
-      const {error} = await sb.auth.signInWithOtp({email, options:{emailRedirectTo: location.origin + location.pathname}});
-      if(error) return toast(error.message);
-      $("#loginForm").innerHTML = `<p>We emailed <b>${esc(email)}</b>. Tap the sign-in link, or type the 6-digit code from that email here (easiest in the Marino Homes app):</p>
+      const {data:res, error} = await sb.functions.invoke("portal-login", {body:{email}});
+      if(error || res?.error) return toast(res?.error || "Could not send the code. Please try again.");
+      $("#loginForm").innerHTML = `<p>We emailed <b>${esc(email)}</b>. Tap the sign-in link, or type the code from that email here (easiest in the Marino Homes app):</p>
         <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:4px;text-align:center;font-size:20px">
         <button id="otpGo" class="btn gold" type="button" style="margin-top:12px;width:100%;justify-content:center">Sign in</button>`;
       $("#otpGo").onclick = async ()=>{

@@ -1,4 +1,4 @@
-// Supabase Edge Function "portal-login": emails a portal client or team member a 6-digit sign-in code
+// Supabase Edge Function "portal-login": emails a portal client or team member a sign-in code
 // (plus a one-tap link) through the Marino Group outbox, so sign-in works inside the Marino Homes app.
 // Only emails already on file (team, deals, partners, homeowners) get a code.
 // Paste into Supabase > Edge Functions > Deploy a new function > Via editor, name: portal-login.
