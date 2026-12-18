@@ -531,5 +531,6 @@ fetch('/listings/listings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).
     return `<a class="sh-card" href="https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45" target="_blank" rel="noopener"><span class="sh-photo">${h.photo?`<img src="/${e(h.photo)}" alt="" loading="lazy">`:''}<span class="sh-tag">${e(h.built&&+h.built>=yr?'New construction':(h.type||'For sale'))}</span></span><span class="sh-price">${e(h.price)}</span><span class="sh-facts">${e(f.join(' · '))}</span><span class="sh-addr">${e(h.street)}, ${e(h.city)}</span></a>`; }).join('');
   document.getElementById('shelfWrap').hidden=false; }).catch(()=>{});
 </script>
+<script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 </body>
 </html>
