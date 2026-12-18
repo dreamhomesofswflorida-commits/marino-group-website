@@ -142,7 +142,7 @@ function demoData(){
     team_members:[{email:"dhomeswfl@gmail.com",full_name:"Jorge Marino",phone:"(239) 776-2393"}],
     deals:[
       {id:d1,address:"2728 Randall Blvd, Naples, FL 34120",side:"seller",stage:"Inspection",client_name:"Sample Seller",client_email:"client@example.com",agent_email:"dhomeswfl@gmail.com",price:625000,contract_date:addDays(t,-12),closing_date:addDays(t,23)},
-      {id:d2,address:"298 Castaways St, Marco Island, FL 34145",side:"seller",stage:"Showing / Listing Prep",client_name:"Sample Owner",client_email:"owner@example.com",agent_email:"dhomeswfl@gmail.com",price:3350000,list_price:3350000,list_date:addDays(t,-18),listing_status:"Active",mls_number:"226000000",showings_open:true,showing_approval:"seller",showing_notes:"Lockbox on the front door, code 1234. Please remove shoes."},
+      {id:d2,address:"298 Castaways St, Marco Island, FL 34145",side:"seller",stage:"Showing / Listing Prep",client_name:"Sample Owner",client_email:"owner@example.com",agent_email:"dhomeswfl@gmail.com",price:3350000,list_price:3350000,list_date:addDays(t,-18),listing_status:"Active",mls_number:"226000000",showings_open:true,showing_approval:"seller",showing_notes:"Lockbox on the front door, code 1234. Please remove shoes.",cma_low:3200000,cma_high:3450000,cma_value:3350000,cma_date:addDays(t,-20),cma_note:"Recent sales on Castaways support the current price. We will review again after 30 days on market."},
       {id:d3,address:"5622 Deauville Ct, Cape Coral, FL",side:"buyer",stage:"Financing & Appraisal",client_name:"Sample Buyer",client_email:"buyer@example.com",agent_email:"dhomeswfl@gmail.com",price:410000,contract_date:addDays(t,-24),closing_date:addDays(t,11)},
       {id:d4,address:"Golden Gate Estates lot, Naples",side:"buyer",stage:"Lead",client_name:"New Lead",client_email:"",agent_email:"dhomeswfl@gmail.com",price:null}
     ],
@@ -176,6 +176,11 @@ function demoData(){
     checklist:[
       ...["Listing agreement","Seller's property disclosure","Executed purchase contract","Escrow deposit receipt","Inspection report","Repair addendum"].map((name,i)=>({id:uid(),deal_id:d1,name,status:i<5?"Received":"Sent for signature",who:i===5?"client":"agent",sort:i,sign_url:i===5?"https://example.com/sign":null,due_date:i===5?addDays(t,1):null}))
     ],
+    open_houses:[
+      {id:uid(),deal_id:d2,start_at:new Date(Date.now()+2*864e5).toISOString(),end_at:new Date(Date.now()+2*864e5+3*36e5).toISOString(),host:"Jorge Marino"},
+      {id:uid(),deal_id:d2,start_at:new Date(Date.now()-5*864e5).toISOString(),end_at:new Date(Date.now()-5*864e5+3*36e5).toISOString(),host:"Yailyn Socarras"}
+    ],
+    price_history:[{id:uid(),deal_id:d2,changed_on:addDays(t,-6),old_price:3450000,new_price:3350000}],
     homes:[
       {id:uid(),client_name:"Sample Homeowner",client_email:"home@example.com",address:"1450 Sample Way, Naples, FL 34119",purchase_price:540000,purchase_date:"2022-06-15",current_value:655000,value_updated:addDays(t,-20),insurance_renewal:addDays(t,48),agent_email:"dhomeswfl@gmail.com",notes:""}
     ]
@@ -221,11 +226,14 @@ async function loadAll(){
   const [team,deals,milestones,tasks,documents,homes] = await Promise.all(["team_members","deals","milestones","tasks","documents","homes"].map(t=>db.all(t)));
   // Upgrade-2 tables (schema-v2.sql). If not installed yet, they load as empty.
   const opt = t => db.all(t).catch(()=>[]);
-  const [leads,showings,offers,checklist,reviews,favorites,saved_searches] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches"].map(opt));
+  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history"].map(opt));
   let outbox = []; if(LIVE){ const r = await sb.from("outbox").select("*").order("created_at",{ascending:false}).limit(150); outbox = r.data||[]; }
-  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,outbox};
+  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,outbox};
 }
 const showsOf = id => S.data.showings.filter(s=>s.deal_id===id).sort((a,b)=>String(b.start_at).localeCompare(String(a.start_at)));
+const ohOf = id => (S.data.open_houses||[]).filter(o=>o.deal_id===id).sort((a,b)=>String(a.start_at).localeCompare(String(b.start_at)));
+const phOf = id => (S.data.price_history||[]).filter(o=>o.deal_id===id).sort((a,b)=>String(b.changed_on).localeCompare(String(a.changed_on)));
+const tm = d => d ? new Date(d).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}) : "";
 const offersOf = id => S.data.offers.filter(o=>o.deal_id===id).sort((a,b)=>String(b.received_at).localeCompare(String(a.received_at)));
 const checkOf = id => S.data.checklist.filter(c=>c.deal_id===id).sort((a,b)=>(a.sort||0)-(b.sort||0));
 const dt = d => d ? new Date(d).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}) : "—";
@@ -552,6 +560,19 @@ function openDeal(id){
     </div>
     <label>Access instructions (only shown to confirmed agents)</label><textarea id="lsNotes" rows="2">${esc(d.showing_notes??"")}</textarea>
     <div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="btn sm gold" id="lsSave">Save listing</button><button class="btn sm" id="lsLink">Copy booking link</button></div>
+    <h3 style="margin-top:24px;font-size:16px">Pricing (CMA) <span class="small muted" style="font-weight:400">shown to the seller</span></h3>
+    <div class="row" style="flex-wrap:wrap">
+      <div style="flex:1;min-width:110px"><label>CMA low</label><input id="cmaLo" type="number" value="${d.cma_low??""}"></div>
+      <div style="flex:1;min-width:110px"><label>CMA high</label><input id="cmaHi" type="number" value="${d.cma_high??""}"></div>
+      <div style="flex:1;min-width:120px"><label>Recommended price</label><input id="cmaVal" type="number" value="${d.cma_value??""}"></div>
+      <div style="flex:1;min-width:130px"><label>CMA date</label><input id="cmaDate" type="date" value="${d.cma_date??""}"></div>
+    </div>
+    <label>CMA link (optional)</label><input id="cmaUrl" value="${esc(d.cma_url??"")}" placeholder="https://...">
+    <label>Note to the seller about price</label><textarea id="cmaNote" rows="2">${esc(d.cma_note??"")}</textarea>
+    <button class="btn sm" id="cmaSave" style="margin-top:8px">Save pricing</button>
+    <h3 style="margin-top:24px;font-size:16px">Open houses</h3>
+    <ul class="list">${ohOf(id).map(o=>`<li><span class="grow">${dt(o.start_at)}${o.end_at?` – ${tm(o.end_at)}`:""}${o.host?` · ${esc(o.host)}`:""}</span><button class="btn sm" data-ohdel="${o.id}">Remove</button></li>`).join("")||"<li class='muted small'>None scheduled.</li>"}</ul>
+    <form id="ohAdd" class="row" style="flex-wrap:wrap"><input name="date" type="date" required style="width:150px"><input name="from" type="time" required value="11:00" style="width:110px"><input name="to" type="time" required value="14:00" style="width:110px"><input name="host" placeholder="Host (optional)" style="flex:1;min-width:140px"><button class="btn sm">Add</button></form>
 
     <h3 style="margin-top:24px;font-size:18px">Showings (${showsOf(id).length})</h3>
     <ul class="list">${showsOf(id).map(s=>`<li style="align-items:start"><span class="grow">${dt(s.start_at)} · ${esc(s.agent_name)} <span class="tag">${s.status}</span><br><span class="small muted">${esc(s.brokerage||"")} ${esc(s.agent_phone||"")}</span>${s.fb_at?`<br><span class="small">Feedback: ${s.fb_interest}/5 · ${esc(s.fb_price||"")}${s.fb_comment?` · “${esc(s.fb_comment)}”`:""}</span>`:""}</span>
@@ -606,6 +627,13 @@ function openDeal(id){
         photo_url:$("#lsPhoto").value.trim()||null,showings_open:$("#lsOpen").checked,showing_approval:$("#lsAppr").value,showing_notes:$("#lsNotes").value.trim()||null,virtual_tour_url:$("#lsTour").value.trim()||null};
       try{ await db.update("deals",id,patch); Object.assign(d,patch); render(); openDeal(id); toast("Listing saved"); }catch(e){ toast(e.message); }
     };
+    $("#cmaSave").onclick = async()=>{
+      const n=v=>v?+v:null; const patch={cma_low:n($("#cmaLo").value),cma_high:n($("#cmaHi").value),cma_value:n($("#cmaVal").value),cma_date:$("#cmaDate").value||null,cma_url:$("#cmaUrl").value.trim()||null,cma_note:$("#cmaNote").value.trim()||null};
+      try{ await db.update("deals",id,patch); Object.assign(d,patch); openDeal(id); toast("Pricing saved"); }catch(e){ toast(e.message); } };
+    $("#ohAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
+      const iso=(t)=>{ const x=new Date(`${f.date}T${t}:00`); return x.toISOString(); };
+      try{ await db.insert("open_houses",{deal_id:id,start_at:iso(f.from),end_at:iso(f.to),host:f.host||null}); await loadAll(); openDeal(id); toast("Open house added"); }catch(err){ toast(err.message); } };
+    el.querySelectorAll("[data-ohdel]").forEach(b=>b.onclick=async()=>{ try{ if(LIVE){ const {error}=await sb.from("open_houses").delete().eq("id",b.dataset.ohdel); if(error) throw error; } await loadAll(); openDeal(id); }catch(e){ toast(e.message); } });
     $("#lsLink").onclick = ()=>{ const u=BOOK_URL(id); navigator.clipboard?.writeText(u).then(()=>toast("Booking link copied. Put it in the MLS showing instructions."),()=>prompt("Copy this link:",u)); };
     el.querySelectorAll("[data-offer]").forEach(c=>c.onchange=async()=>{ try{ await db.update("offers",c.dataset.offer,{status:c.value}); S.data.offers.find(x=>x.id===c.dataset.offer).status=c.value; toast("Offer updated"); }catch(e){toast(e.message);} });
     $("#offAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
@@ -734,6 +762,21 @@ function clientDeal(d){
   ${pendingReq.length?`<div class="card" style="margin-bottom:20px;border-color:var(--gold)"><h2 style="font-size:20px">Showing requests waiting for you</h2>
     <ul class="list">${pendingReq.map(s=>`<li><span class="grow"><b style="font-weight:600">${dt(s.start_at)}</b> · ${s.minutes} min<br><span class="small muted">${esc(s.agent_name)}, ${esc(s.brokerage||"agent")}</span></span>
     ${d.showing_approval==="seller"?`<button class="btn sm gold" data-sok="${s.id}">Approve</button><button class="btn sm" data-sno="${s.id}">Decline</button>`:`<span class="small muted">Your agent will confirm</span>`}</li>`).join("")}</ul></div>`:""}
+  <div class="grid2" style="margin-bottom:20px">
+    <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Price &amp; market</h2>
+      <p style="margin:0 0 8px"><b style="font-size:22px">${money(d.list_price||d.price)}</b> <span class="small muted">current list price</span></p>
+      ${d.cma_low||d.cma_high||d.cma_value?`<p class="small" style="margin:0 0 6px">Market value from our CMA${d.cma_date?` (${fmt(d.cma_date)})`:""}: <b>${d.cma_low?money(d.cma_low):""}${d.cma_low&&d.cma_high?" – ":""}${d.cma_high?money(d.cma_high):""}</b>${d.cma_value?`<br>Recommended price: <b>${money(d.cma_value)}</b>`:""}</p>`:`<p class="small muted">Your agent will post the latest market analysis (CMA) here.</p>`}
+      ${d.cma_note?`<p class="small" style="background:#f6f1e8;padding:8px 10px;border-radius:8px">${esc(d.cma_note)}</p>`:""}
+      ${d.cma_url&&/^https:\/\//.test(d.cma_url)?`<p class="small"><a href="${esc(d.cma_url)}" target="_blank" rel="noopener">Open the full CMA</a></p>`:""}
+      <h3 style="font-size:15px;margin:12px 0 4px">Price history</h3>
+      <ul class="list">${phOf(d.id).map(p=>`<li><span class="grow">${fmt(p.changed_on)}</span><span class="small">${money(p.old_price)} → <b>${money(p.new_price)}</b></span></li>`).join("")||`<li class="muted small">${d.list_date?`Listed ${fmt(d.list_date)} at ${money(d.list_price||d.price)}. No price changes.`:"No price changes."}</li>`}</ul>
+    </div>
+    <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Open houses</h2>
+      ${(()=>{ const oh=ohOf(d.id); const up=oh.filter(o=>new Date(o.end_at||o.start_at)>new Date()), pastOh=oh.filter(o=>new Date(o.end_at||o.start_at)<=new Date());
+        return `<ul class="list">${up.map(o=>`<li><span class="grow"><b style="font-weight:600">${dt(o.start_at)}</b>${o.end_at?` – ${tm(o.end_at)}`:""}${o.host?`<br><span class="small muted">Hosted by ${esc(o.host)}</span>`:""}</span><span class="tag">Upcoming</span></li>`).join("")||"<li class='muted small'>No open house scheduled right now.</li>"}</ul>
+        ${pastOh.length?`<p class="small muted" style="margin-top:8px">Past: ${pastOh.map(o=>fmt(String(o.start_at).slice(0,10))).join(" · ")}</p>`:""}`; })()}
+    </div>
+  </div>
   <div class="grid2" style="margin-bottom:20px">
     <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Showing feedback</h2>
       ${fbs.length?`<p class="small muted">On price: ${priceVotes.map(([k,n])=>`${k} ${n}`).join(" · ")}</p>
