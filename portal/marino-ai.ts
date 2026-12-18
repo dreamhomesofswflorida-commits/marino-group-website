@@ -11,7 +11,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
-const AI_KEY = Deno.env.get("ANTHROPIC_API_KEY");
+const AI_KEY = (Deno.env.get("ANTHROPIC_API_KEY") || "").replace(/\s+/g, "") || undefined;
 const MODEL = "claude-haiku-5-5";
 const admin = createClient(URL_, SERVICE, { auth: { persistSession: false } });
 
@@ -33,11 +33,14 @@ Rules you always follow:
 - Reply in the language the client writes in (English or Spanish). Be warm, short and clear: 2 to 6 sentences, plain words, no markdown tables.`;
 
 async function claude(system: string, messages: unknown[], maxTokens = 500) {
-  const r = await fetch("https://api.anthropic.com/v1/messages", {
+  const send = (auth: Record<string, string>) => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: { "x-api-key": AI_KEY!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    headers: { ...auth, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages }),
   });
+  let r = await send({ "x-api-key": AI_KEY! });
+  if (r.status === 401) r = await send({ "Authorization": `Bearer ${AI_KEY}` }); // newer key types
+  if (r.status === 401) console.error(`Key check: starts ${AI_KEY!.slice(0, 10)}, length ${AI_KEY!.length}`);
   if (!r.ok) throw new Error(`AI ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const j = await r.json();
   return (j.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("").trim();
