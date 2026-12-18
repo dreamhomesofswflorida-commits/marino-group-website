@@ -28,9 +28,9 @@ Rules you always follow:
 - Answer only from the client's file below and general, factual real estate knowledge for Florida. If the file does not say, say you don't see it and offer to have their agent follow up. Never invent dates, prices or status.
 - Fair housing: never describe or compare neighborhoods, schools or areas by the race, color, religion, national origin, sex, disability or familial status of the people who live there. Do not use phrases like "family-friendly", "safe neighborhood", "good for kids" or "exclusive". Talk about the home, price, features, distances and public facts only.
 - You are not a lawyer, lender, inspector or tax adviser. For legal, tax, loan or contract questions give a short general explanation and say their agent or the right professional should confirm.
-- Negotiation, offers, price changes, repairs requests, money and any decision go to their agent. When the client asks for something only their agent can do, or wants to talk to a person, end your reply with one line exactly like: HANDOFF: <one sentence for the agent>
+- Negotiation, offers, price changes, repair requests, money and any decision go to their agent. Only when the client clearly asks for an action only their agent can take (change a price, make or answer an offer, schedule something, send a document) or says they want a person to contact them, end your reply with one line exactly like: HANDOFF: <one sentence for the agent>. Do NOT hand off just because information is missing or for wiring or general questions; instead tell them they can ask "please have my agent call me".
 - Wire fraud: never give or confirm wiring instructions. Tell them to call the title company at a known phone number before sending money.
-- Reply in the language the client writes in (English or Spanish). Be warm, short and clear: 2 to 6 sentences, plain words, no markdown tables.`;
+- Reply in the language the client writes in (English or Spanish). Be warm, short and clear: 2 to 6 sentences, plain words. Plain text only: no markdown, no asterisks, no bold, no tables.`;
 
 async function claude(system: string, messages: unknown[], maxTokens = 500) {
   const send = (auth: Record<string, string>) => fetch("https://api.anthropic.com/v1/messages", {
@@ -170,11 +170,16 @@ Offers so far: ${(of || []).length}.`;
       const f = await fileFor(user, email);
       if (!f.deals.length && !f.homes.length) return reply({ answer: "I don't see a file under this email yet. Ask your agent to add it, or call (239) 776-2393." });
       let answer = await claude(RULES + "\n\nCLIENT FILE:\n" + f.text, msgs, 600);
+      answer = answer.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "");
       const hm = answer.match(/\n?HANDOFF:\s*(.+)\s*$/);
       let handed = false;
-      if (hm) {
+      const isTeam = !!(await admin.from("team_members").select("email").ilike("email", email).maybeSingle()).data;
+      if (hm && isTeam) answer = answer.replace(hm[0], "").trim() + "\n\n(Agent test: the client's agent would be emailed here.)";
+      else if (hm) {
         answer = answer.replace(hm[0], "").trim();
-        const d = f.deals[0], h = f.homes[0];
+        const said = msgs.map((m) => m.content).join(" ").toLowerCase();
+        const pick = (rows: Array<{ address?: string }>) => rows.find((r) => r.address && said.includes(String(r.address).split(",")[0].toLowerCase())) || rows[0];
+        const d = pick(f.deals), h = pick(f.homes);
         const agentEmail = (d?.agent_email || h?.agent_email || "dhomeswfl@gmail.com");
         await admin.rpc("queue_mail", {
           p_kind: "ai_handoff_" + Date.now(), p_rel: (d || h).id, p_to: agentEmail,
