@@ -526,9 +526,14 @@ function openDeal(id){
       <button class="btn sm" id="invite" style="align-self:end">Copy client invite</button>
     </div>
 
+    ${(()=>{ const pc=priceCheck(d); return pc?`<div class="card" style="margin-top:16px;border-color:var(--gold);background:#fbf6ec"><b>Time for a price review.</b> <span class="small">${pc.why.join(" · ")}. The seller sees a note about this in their portal. Add your recommendation in Pricing (CMA) below.</span></div>`:""; })()}
+    <h3 style="margin-top:24px;font-size:18px">Who's who <span class="small muted" style="font-weight:400">shown to the client</span></h3>
+    <ul class="list">${(d.contacts||[]).map((c,i)=>`<li><span class="grow"><b style="font-weight:600">${esc(c.name)}</b>${c.company?`, ${esc(c.company)}`:""} <span class="tag">${esc(c.role||"")}</span><br><span class="small muted">${esc(c.phone||"")} ${esc(c.email||"")}</span></span><button class="btn sm" data-cdel="${i}">Remove</button></li>`).join("")||"<li class='muted small'>No contacts yet. Add title, lender, inspector and the other agent once you're under contract.</li>"}</ul>
+    <form id="cAdd" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><select name="role">${CONTACT_ROLES.map(r=>`<option>${r}</option>`).join("")}</select><input name="name" placeholder="Name" required><input name="company" placeholder="Company"><input name="phone" placeholder="Phone"><input name="email" type="email" placeholder="Email"><button class="btn sm">Add contact</button></form>
+
     <h3 style="margin-top:24px;font-size:18px">Timeline</h3>
     <ul class="list">${msOf(id).map(m=>`<li><input type="checkbox" data-ms="${m.id}" ${m.done?"checked":""}><span class="grow ${m.done?"done":""}">${esc(m.name)}</span>
-      <input type="date" data-msdate="${m.id}" value="${m.due_date??""}" style="width:150px"></li>`).join("") || "<li class='muted small'>No milestones.</li>"}</ul>
+      <span class="small muted" style="min-width:80px">${m.done?"":untilTxt(m.due_date)}</span><input type="date" data-msdate="${m.id}" value="${m.due_date??""}" style="width:150px"></li>`).join("") || "<li class='muted small'>No milestones.</li>"}</ul>
     <form id="msAdd" class="row"><input name="name" placeholder="Add milestone" required><input name="due" type="date" style="width:160px"><button class="btn sm">Add</button></form>
 
     <h3 style="margin-top:24px;font-size:18px">Tasks</h3>
@@ -604,6 +609,10 @@ function openDeal(id){
   el.querySelectorAll("[data-msdate]").forEach(c=>c.onchange=async()=>{ try{ await db.update("milestones",c.dataset.msdate,{due_date:c.value||null}); S.data.milestones.find(m=>m.id===c.dataset.msdate).due_date=c.value||null; toast("Date updated");}catch(e){toast(e.message);} });
   el.querySelectorAll("[data-deltask]").forEach(b=>b.onclick=async()=>{ try{ await db.remove("tasks",b.dataset.deltask); S.data.tasks=S.data.tasks.filter(x=>x.id!==b.dataset.deltask); openDeal(id);}catch(e){toast(e.message);} });
   el.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{ try{ const u=await db.fileUrl(b.dataset.open); if(u) window.open(u,"_blank"); }catch(e){toast(e.message);} });
+  $("#cAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)); const contacts=[...(d.contacts||[]),{role:f.role,name:f.name.trim(),company:f.company.trim()||null,phone:f.phone.trim()||null,email:f.email.trim()||null}];
+    try{ await db.update("deals",id,{contacts}); d.contacts=contacts; openDeal(id); toast("Contact added"); }catch(err){toast(err.message);} };
+  el.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=async()=>{ const contacts=(d.contacts||[]).filter((_,i)=>i!=+b.dataset.cdel);
+    try{ await db.update("deals",id,{contacts}); d.contacts=contacts; openDeal(id); }catch(e){toast(e.message);} });
   $("#msAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
     try{ await db.insert("milestones",{deal_id:id,name:f.name,due_date:f.due||null,done:false,client_visible:true,sort:msOf(id).length}); await loadAll(); openDeal(id);}catch(err){toast(err.message);} };
   $("#taskAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
@@ -742,6 +751,34 @@ function agentBlock(email){
     <a href="mailto:${esc(a.email)}">${esc(a.email)}</a></div></div></div>`;
 }
 
+const CONTACT_ROLES = ["Title / closing agent","Lender","Buyer's agent","Seller's agent","Home inspector","Appraiser","Insurance agent","Attorney","Transaction coordinator","Other"];
+function priceCheck(d){
+  if(d.side!=="seller" || !/active/i.test(d.listing_status||"")) return null;
+  const days = dom(d)||0;
+  const shows = showsOf(d.id).filter(s=>s.status==="Confirmed" && new Date(s.start_at)<new Date());
+  const live = offersOf(d.id).some(o=>["Received","Countered","Accepted"].includes(o.status));
+  if(live) return null;
+  const lastCut = phOf(d.id)[0]; const since = lastCut ? Math.floor((Date.now()-new Date(lastCut.changed_on+"T12:00:00"))/864e5) : days;
+  const high = showsOf(d.id).filter(s=>s.fb_price==="Too high").length;
+  const why = [];
+  if(since>=21) why.push(`${since} days at this price`);
+  if(shows.length>=10) why.push(`${shows.length} showings without an offer`);
+  if(high>=2) why.push(`${high} buyers' agents said the price is high`);
+  return why.length>=1 && (since>=21 || shows.length>=10) ? {since,shows:shows.length,high,why} : null;
+}
+function fbThemes(list){
+  const T=[["Price",/price|over ?priced|expensive|too high|\bhigh\b|value|cost/i],["Condition and updates",/updat|dated|old|repair|roof|condition|carpet|paint|kitchen|bath|smell|odor|clean/i],
+    ["Size and layout",/layout|small|size|bedroom|floor ?plan|space|garage|yard|lot|pool/i],["Location",/location|road|noise|busy|traffic|area|neighborhood|commute|street/i],
+    ["What they liked",/love|beautiful|great|nice|well kept|good|gorgeous|spacious|bright/i]];
+  return T.map(([k,re])=>[k,list.filter(s=>re.test(s.fb_comment||"")||(k==="Price"&&s.fb_price==="Too high")).length]).filter(([,n])=>n);
+}
+function untilTxt(dd){ if(!dd) return ""; const n=Math.ceil((new Date(dd+"T12:00:00")-new Date())/864e5); return n>1?`in ${n} days`:n===1?"tomorrow":n===0?"today":`${-n} day${n==-1?"":"s"} ago`; }
+function contactsCard(d){
+  const cs=(d.contacts||[]).filter(c=>c&&c.name); if(!cs.length) return "";
+  return `<div class="card"><h2 style="font-size:18px">Who's who on your ${d.side==="buyer"?"purchase":"sale"}</h2><ul class="list">${cs.map(c=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600">${esc(c.name)}</b>${c.company?`, ${esc(c.company)}`:""}<br><span class="small muted">${esc(c.role||"")}</span><br>
+    ${c.phone?`<a class="small" href="tel:${esc(String(c.phone).replace(/\D/g,""))}">${esc(c.phone)}</a> `:""}${c.email?`<a class="small" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}</span></li>`).join("")}</ul></div>`;
+}
+
 function clientDeal(d){
   const ms = msOf(d.id), t = today();
   const nextIdx = ms.findIndex(m=>!m.done);
@@ -792,7 +829,16 @@ function clientDeal(d){
     <li>Open houses held: <b>${ohPast.length}</b>.</li>
     ${ph.length?`<li>Price changes: <b>${ph.length}</b>. Started at ${money(ph[ph.length-1].old_price)}, now <b>${money(d.list_price||d.price)}</b>.</li>`:`<li>No price changes since listing.</li>`}
     <li>Buyer feedback received: <b>${fbs.length}</b>${fbs.length?` (${priceVotes.filter(([k,n])=>n).map(([k,n])=>`${n} said ${k.toLowerCase()}`).join(", ")})`:""}.</li>
-    <li>Offers: <b>${offers.length||"none yet"}</b>.</li></ul>`)}
+    <li>Offers: <b>${offers.length||"none yet"}</b>.</li>
+    ${(d.listing_stats||[]).length?`<li>Online: <b>${(d.listing_stats||[]).reduce((a,w)=>a+(+w.v||0),0).toLocaleString()} views</b> and <b>${(d.listing_stats||[]).reduce((a,w)=>a+(+w.s||0),0)} saves</b> so far.</li>`:""}</ul>`)}
+  ${(()=>{ const pc=priceCheck(d); return pc?`<div class="card clear" style="margin-bottom:20px;border-color:var(--gold);background:#fbf6ec"><h2>Time to review your price</h2>
+    <p>Your home has had ${pc.why.join(", ")}. In our market, homes priced right usually get an offer within the first few weeks or the first 10 showings. When that doesn't happen, buyers are telling us the price is ahead of the market.</p>
+    <p>This is a normal step, not bad news. ${esc(agentOf(d.agent_email).full_name||"Your agent")} will go over the latest sales and active competition with you and suggest your options.</p>
+    <a class="btn gold" href="mailto:${esc(agentOf(d.agent_email).email)}?subject=${encodeURIComponent("Price review for "+d.address)}">Set up a price review</a></div>`:""; })()}
+  ${(d.listing_stats||[]).length?sec("Online interest", (()=>{ const w=(d.listing_stats||[]).slice().sort((a,b)=>String(b.w).localeCompare(String(a.w)));
+      const tv=w.reduce((a,x)=>a+(+x.v||0),0), ts=w.reduce((a,x)=>a+(+x.s||0),0);
+      return `<p>Since it was listed, your home has been viewed online <b>${tv.toLocaleString()}</b> times and saved <b>${ts}</b> times.</p>`+rows(w.slice(0,8).map(x=>`<tr><td class="d">Week of ${fmt(x.w)}</td><td>${(+x.v||0).toLocaleString()} views${x.s!=null?` · ${x.s} saves`:""}${x.sh?` · ${x.sh} shares`:""}</td></tr>`))
+        +`<p class="sub" style="margin-top:8px">A home that gets plenty of online views but few showings usually means the photos are working and the price is what's holding buyers back. Few views means we need to change how it's marketed.</p>`; })()):""}
   ${d.virtual_tour_url&&/^https:\/\//.test(d.virtual_tour_url)?`<p style="margin:-8px 0 18px"><a class="btn sm" href="${esc(d.virtual_tour_url)}" target="_blank" rel="noopener">View your home's virtual tour</a></p>`:""}
   ${pendingReq.length?`<div class="card clear" style="margin-bottom:20px;border-color:var(--gold)"><h2>Showing requests waiting for you</h2>
     <ul class="list">${pendingReq.map(s=>`<li><span class="grow"><b style="font-weight:600">${dt(s.start_at)}</b> · ${s.minutes} min<br><span class="muted">${esc(s.agent_name)}, ${esc(s.brokerage||"agent")}</span></span>
@@ -801,7 +847,7 @@ function clientDeal(d){
       ...upcoming.map(s=>`<tr><td class="d">${dt(s.start_at)}</td><td>Showing (${s.minutes} min)</td></tr>`),
       ...ohUp.map(o=>`<tr><td class="d">${dt(o.start_at)}</td><td>Open house${o.end_at?` until ${tm(o.end_at)}`:""}${o.host?`<div class="sub">Hosted by ${esc(o.host)}</div>`:""}</td></tr>`)])
     : `<p class="muted">Nothing scheduled yet. New showings and open houses appear here as soon as they're booked.</p>`)}
-  ${sec(`What buyers said (${fbs.length})`, fbs.length ? rows(fbs.map(s=>`<tr><td class="d">${fmt(String(s.start_at).slice(0,10))}</td><td><b>${word(s.fb_interest)}</b>${s.fb_price?`, ${priceWord(s.fb_price)}`:""}${s.fb_comment?`<div class="sub">“${esc(s.fb_comment)}”</div>`:""}</td></tr>`))
+  ${sec(`What buyers said (${fbs.length})`, fbs.length ? (()=>{ const th=fbThemes(fbs); return th.length?`<p><b>What comes up most:</b> ${th.map(([k,n])=>`${k} (${n})`).join(" · ")}</p>`:""; })() + rows(fbs.map(s=>`<tr><td class="d">${fmt(String(s.start_at).slice(0,10))}</td><td><b>${word(s.fb_interest)}</b>${s.fb_price?`, ${priceWord(s.fb_price)}`:""}${s.fb_comment?`<div class="sub">“${esc(s.fb_comment)}”</div>`:""}</td></tr>`))
     : `<p class="muted">Feedback from buyers' agents appears here after each showing.</p>`)}
   ${sec("Your price", `<p style="font-size:20px;margin-bottom:12px">Current price: <b>${money(d.list_price||d.price)}</b></p>
     ${d.cma_low||d.cma_high||d.cma_value?`<p>Market value from our analysis${d.cma_date?` (${fmt(d.cma_date)})`:""}: <b>${d.cma_low?money(d.cma_low):""}${d.cma_low&&d.cma_high?" to ":""}${d.cma_high?money(d.cma_high):""}</b>${d.cma_value?`. Recommended price: <b>${money(d.cma_value)}</b>`:""}</p>`:""}
@@ -809,6 +855,13 @@ function clientDeal(d){
     ${d.cma_url&&/^https:\/\//.test(d.cma_url)?`<p><a href="${esc(d.cma_url)}" target="_blank" rel="noopener">Open the full market analysis</a></p>`:""}
     ${(d.mls_comps||[]).length?`<h3 style="font-size:18px;margin:16px 0 6px">Similar homes that sold nearby${d.mls_comps_at?` <span class="muted" style="font-size:14px;font-weight:400">(updated ${fmt(d.mls_comps_at)})</span>`:""}</h3>
       ${rows(d.mls_comps.map(c=>`<tr><td>${esc(c.a)}<div class="sub">${[c.bd?`${esc(c.bd)} bed / ${esc(c.ba)} bath`:"",c.sf?`${Number(c.sf).toLocaleString()} sq ft`:"",c.dt?`sold ${fmt(c.dt)}`:"",c.dom!=null?`${c.dom} days to sell`:""].filter(Boolean).join(" · ")}</div></td><td class="r">${money(c.p)}</td></tr>`))}`:""}`)}
+  ${d.mls_market?sec("Your competition", (()=>{ const m=d.mls_market, L=(arr,f)=>rows(arr.map(c=>`<tr><td>${esc(c.a)}<div class="sub">${[c.bd?`${esc(c.bd)} bed / ${esc(c.ba)} bath`:"",c.sf?`${Number(c.sf).toLocaleString()} sq ft`:"",f(c)].filter(Boolean).join(" · ")}</div></td><td class="r">${money(c.p)}</td></tr>`));
+      return `${m.at?`<p class="sub">Homes like yours nearby, updated ${fmt(m.at)}.</p>`:""}
+      ${m.active!=null?`<p>Right now there ${m.active==1?"is":"are"} <b>${m.active}</b> similar home${m.active==1?"":"s"} for sale nearby${m.avg_dom?`, on the market an average of <b>${m.avg_dom} days</b>`:""}${m.med_price?`, at a typical price of <b>${money(m.med_price)}</b>`:""}.</p>`:""}
+      ${(m.new||[]).length?`<h3 style="font-size:18px;margin:14px 0 6px">Just listed</h3>${L(m.new,c=>c.dt?`listed ${fmt(c.dt)}`:"")}`:""}
+      ${(m.cuts||[]).length?`<h3 style="font-size:18px;margin:14px 0 6px">Lowered their price</h3>${L(m.cuts,c=>c.op?`was ${money(c.op)}`:"")}`:""}
+      ${(m.pending||[]).length?`<h3 style="font-size:18px;margin:14px 0 6px">Went under contract</h3>${L(m.pending,c=>c.dom!=null?`after ${c.dom} days`:"")}`:""}
+      <p class="sub" style="margin-top:8px">Buyers compare your home with these. Homes that go under contract fast show what buyers are willing to pay today.</p>`; })()):""}
   ${sec("History of your listing", (()=>{ const ev=[];
       lhOf(d.id).forEach(h=>ev.push({t:h.happened_at,txt:h.title,sub:h.detail}));
       ph.forEach(p=>ev.push({t:p.changed_on+"T12:00:00",txt:`Price ${+p.new_price<+p.old_price?"lowered":"changed"} from ${money(p.old_price)} to ${money(p.new_price)}`}));
@@ -831,11 +884,12 @@ function clientDeal(d){
   ${listing}
   <div class="grid2">
     <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Timeline</h2>
-      ${ms.length ? `<ul class="tl">${ms.map((m,i)=>`<li class="${m.done?"ok":i===nextIdx?"next":""}"><i></i><b style="font-weight:${i===nextIdx?600:400}">${esc(m.name)}</b><br><span class="small muted">${m.done?"Done":fmt(m.due_date)}${i===nextIdx?" · next up":""}</span></li>`).join("")}</ul>`
+      ${ms.length ? `<ul class="tl">${ms.map((m,i)=>`<li class="${m.done?"ok":i===nextIdx?"next":""}"><i></i><b style="font-weight:${i===nextIdx?600:400}">${esc(m.name)}</b><br><span class="small muted">${m.done?"Done":`${fmt(m.due_date)}${m.due_date?` · <b style="color:${m.due_date<t?"var(--warn)":"var(--gold)"}">${untilTxt(m.due_date)}</b>`:""}`}${i===nextIdx?" · next up":""}</span></li>`).join("")}</ul>`
         : `<p class="muted">Your agent will post key dates here once you're under contract.</p>`}
     </div>
     <div style="display:grid;gap:20px;align-content:start">
       ${agentBlock(d.agent_email)}
+      ${contactsCard(d)}
       ${toSign.length?`<div class="card" style="border-color:var(--gold)"><h2 style="font-size:18px">Ready for your signature</h2>
         <ul class="list">${toSign.map(c=>`<li><span class="grow">${esc(c.name)}${c.due_date?`<br><span class="small ${c.due_date<t?"late":"muted"}">Due ${fmt(c.due_date)}</span>`:""}</span><a class="btn sm gold" href="${esc(c.sign_url)}" target="_blank" rel="noopener">Sign</a></li>`).join("")}</ul></div>`:""}
       <div class="card"><h2 style="font-size:18px">Your to-dos</h2>
