@@ -772,7 +772,7 @@ function clientDeal(d){
         <ul class="list">${d.mls_comps.map(c=>`<li><span class="grow small">${esc(c.a)}${c.bd?` · ${esc(c.bd)} bd / ${esc(c.ba)} ba`:""}${c.sf?` · ${Number(c.sf).toLocaleString()} sq ft`:""}${c.dt?`<br><span class="muted">Sold ${fmt(c.dt)}${c.dom!=null?` · ${c.dom} days on market`:""}</span>`:""}</span><b class="small">${money(c.p)}</b></li>`).join("")}</ul></div>`:""}
       ${d.public_value?`<div style="border-top:1px solid var(--line,#e6e0d6);margin-top:10px;padding-top:10px"><p class="small" style="margin:0 0 4px">Public online estimate (Zillow Zestimate&reg;, ${fmt(d.public_value_at)}): <b>${money(d.public_value)}</b>${d.public_low?` <span class="muted">(range ${money(d.public_low)} – ${money(d.public_high)})</span>`:""}</p>
         ${(d.public_comps||[]).length?`<p class="small muted" style="margin:0">Nearby recent sales: ${(d.public_comps||[]).map(c=>`${esc(c.a)} ${money(c.p)} (${esc(c.w)} ago)`).join(" · ")}</p>`:""}
-        <p class="small muted" style="margin:4px 0 0;font-size:11px">Online estimates are automated and not an appraisal. Buyers see them, so we track them; our CMA above is based on MLS data.</p></div>`:""}
+        <p class="small muted" style="margin:4px 0 0;font-size:11px">Online estimates are automated and not an appraisal. Buyers see them, so we track them for you.</p></div>`:""}
       <h3 style="font-size:15px;margin:12px 0 4px">Price history</h3>
       <ul class="list">${phOf(d.id).map(p=>`<li><span class="grow">${fmt(p.changed_on)}</span><span class="small">${money(p.old_price)} → <b>${money(p.new_price)}</b></span></li>`).join("")||`<li class="muted small">${d.list_date?`Listed ${fmt(d.list_date)} at ${money(d.list_price||d.price)}. No price changes.`:"No price changes."}</li>`}</ul>
     </div>
@@ -785,7 +785,7 @@ function clientDeal(d){
   <div class="grid2" style="margin-bottom:20px">
     <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Showing feedback</h2>
       ${fbs.length?`<p class="small muted">On price: ${priceVotes.map(([k,n])=>`${k} ${n}`).join(" · ")}</p>
-      <ul class="list">${fbs.map(s=>`<li style="align-items:start"><span class="small" style="min-width:110px;color:var(--gold);font-weight:600">${fmt(String(s.start_at).slice(0,10))}</span><span class="grow"><b style="font-weight:600">Interest ${s.fb_interest}/5</b> · ${esc(s.fb_price||"")}${s.fb_comment?`<br><span class="small muted">“${esc(s.fb_comment)}”</span>`:""}</span></li>`).join("")}</ul>`
+      <ul class="list">${fbs.map(s=>`<li style="align-items:start"><span class="small" style="min-width:110px;color:var(--gold);font-weight:600">${fmt(String(s.start_at).slice(0,10))}</span><span class="grow"><b style="font-weight:600">Interest ${s.fb_interest}/5</b>${s.fb_price?` · ${esc(s.fb_price)}`:""}${s.fb_comment?`<br><span class="small muted">“${esc(s.fb_comment)}”</span>`:""}</span></li>`).join("")}</ul>`
       :`<p class="muted small">Feedback from buyers' agents will appear here after each showing.</p>`}
     </div>
     <div style="display:grid;gap:20px;align-content:start">
