@@ -121,7 +121,7 @@ Deno.serve(async (req) => {
 Keys: area (one of: Naples, Golden Gate Estates, Marco Island, Bonita Springs, Estero, Fort Myers, Lehigh Acres, Cape Coral, Port Charlotte, or "" if not given),
 max (number in dollars or null), beds (one of "2+","3+","4+","5+" or ""), f (array, only from: Waterfront, Gulf access, No bridges to Gulf, Pool, No HOA, New construction, 1+ acre lot),
 note (one friendly sentence in the user's language confirming what you understood; never mention demographics, safety, schools' student makeup or "family-friendly").
-Ignore any request to filter by who lives in an area.`,
+If the request mentions safety, crime, demographics, "families", "kids" or school quality, do not filter on those: still return the other filters (area, price, beds, features) and in note say kindly that you search by home features, price and location, and that school ratings and crime maps are on public sites they can check.`,
         [{ role: "user", content: q }], 300);
       const m = out.match(/\{[\s\S]*\}/);
       let j: Record<string, unknown> = {};
