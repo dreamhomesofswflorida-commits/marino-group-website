@@ -159,6 +159,7 @@ input,select,textarea{width:100%;background:var(--surface);border:1px solid var(
 
 .cm-own{display:flex;gap:14px;align-items:center}
 </style>
+<script>window.MG_AI={url:"https://ssbnylpqoxnzwxhsmomc.supabase.co/functions/v1/marino-ai",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNzYm55bHBxb3huend4aHNtb21jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzYyMTUsImV4cCI6MjExMTQxMjIxNX0.qFqwkKv7lpcNrm7_VzhBbGcNkafxh0PymWhCtAJjYh0"};</script>
 <script>try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){sessionStorage.setItem("mgApp","1");document.documentElement.classList.add("in-app")}}catch(e){}</script>
 <style>.in-app a[href^="/showings"],.in-app #install,.in-app #iosTip{display:none!important}</style>
 <script>
@@ -245,6 +246,11 @@ document.addEventListener("DOMContentLoaded",function(){if(!document.documentEle
   <!-- SEARCH -->
   <section class="view" id="v-search" hidden>
     <div><div class="eyebrow">Search</div><h1 class="title" style="margin-top:6px">Find a home</h1></div>
+    <form id="aisf" class="card" style="display:grid;gap:10px">
+      <label class="f">Describe your dream home<textarea id="ai-q" rows="2" maxlength="400" placeholder="e.g. 3 bedrooms under $550k in Naples with a pool and no HOA" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line,#ddd);resize:vertical"></textarea></label>
+      <button class="btn dark" type="submit">Search with AI</button>
+      <p id="ai-note" class="small" style="margin:0" hidden></p>
+    </form>
     <form id="sf" class="card">
       <label class="f">Area<select name="area" id="sf-area"><option value="">All Southwest Florida</option></select></label>
       <div class="row">
@@ -371,6 +377,23 @@ $("#sf").addEventListener("submit",e=>{e.preventDefault();
   const q=new URLSearchParams(); new FormData(e.target).forEach((v,k)=>{if(v)q.append(k,v)});
   $$("#feat .chip.on").forEach(c=>q.append("f",c.dataset.f));
   location.href="/homes/"+(q.toString()?"?"+q:"");});
+
+/* AI search: plain words to filters (Ask Marino) */
+$("#aisf").addEventListener("submit",async e=>{e.preventDefault();
+  const q=$("#ai-q").value.trim(), note=$("#ai-note"), btn=e.target.querySelector("button"); if(!q) return;
+  btn.disabled=true; note.hidden=false; note.textContent="Reading your wish list…";
+  try{
+    const C=window.MG_AI||{}; const r=await fetch(C.url,{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key,Authorization:"Bearer "+C.key},body:JSON.stringify({mode:"search",q})});
+    const j=await r.json(); const f=j.filters; if(!f) throw new Error(j.message||j.error||"");
+    const sf=$("#sf");
+    if(f.area && [...sf.area.options].some(o=>o.value===f.area)) sf.area.value=f.area;
+    if(f.max){ const opts=[...sf.max.options].map(o=>+o.value).filter(Boolean).sort((a,b)=>a-b); const pick=opts.find(v=>v>=f.max)||opts[opts.length-1]; sf.max.value=String(pick); }
+    if(f.beds && [...sf.beds.options].some(o=>o.value===f.beds||o.text===f.beds)) sf.beds.value=f.beds;
+    $$("#feat .chip").forEach(c=>c.classList.toggle("on",(f.f||[]).includes(c.dataset.f)));
+    note.textContent=(f.note||"Got it.")+" Check the filters below, then tap Show homes.";
+    sf.scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(x){ note.textContent=(x&&x.message)||"AI search isn't available right now. Use the filters below."; }
+  btn.disabled=false;});
 
 /* team */
 $("#team").innerHTML=TEAM.map(([n,r,img])=>`<div class="item"><img src="/img/t-${img}.jpg" alt="" loading="lazy"><div class="grow"><b>${n}</b><span class="small muted">Realtor® · ${r}</span></div>
