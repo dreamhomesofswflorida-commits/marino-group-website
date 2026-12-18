@@ -589,6 +589,10 @@ function openDeal(id){
     <ul class="list">${ohOf(id).map(o=>`<li><span class="grow">${dt(o.start_at)}${o.end_at?` – ${tm(o.end_at)}`:""}${o.host?` · ${esc(o.host)}`:""}</span>${new Date(o.start_at)<new Date()?`<button class="btn sm" data-ohres="${o.id}">${o.visitors!=null||o.result?"Edit results":"Add results"}</button>`:""}<button class="btn sm" data-ohdel="${o.id}">Remove</button></li>`).join("")||"<li class='muted small'>None scheduled.</li>"}</ul>
     <form id="ohAdd" class="row" style="flex-wrap:wrap"><input name="date" type="date" required style="width:150px"><input name="from" type="time" required value="11:00" style="width:110px"><input name="to" type="time" required value="14:00" style="width:110px"><input name="host" placeholder="Host (optional)" style="flex:1;min-width:140px"><button class="btn sm">Add</button></form>
 
+    <h3 style="margin-top:24px;font-size:16px">Marketing done <span class="small muted" style="font-weight:400">shown to the seller</span></h3>
+    <ul class="list">${(d.marketing||[]).map((m,i)=>`<li><span class="grow"><span class="small muted">${fmt(m.d)}</span> ${esc(m.t)}</span><button class="btn sm" data-mkdel="${i}">Remove</button></li>`).join("")||"<li class='muted small'>Nothing logged yet.</li>"}</ul>
+    <form id="mkAdd" class="row" style="flex-wrap:wrap"><input name="d" type="date" required value="${today()}" style="width:150px"><input name="t" list="mkList" placeholder="e.g. Professional photos and video" required style="flex:1;min-width:200px"><datalist id="mkList">${["Professional photos","Drone photos and video","3D virtual tour","Listed on the MLS and major home search sites","Social media posts (Facebook, Instagram, TikTok)","Listing video","Email to local agents","Just listed postcards to neighbors","Open house advertised","Sign and lockbox installed","Price change announced to agents"].map(x=>`<option value="${x}">`).join("")}</datalist><button class="btn sm">Add</button></form>
+
     <h3 style="margin-top:24px;font-size:18px">Showings (${showsOf(id).length})</h3>
     <ul class="list">${showsOf(id).map(s=>`<li style="align-items:start"><span class="grow">${dt(s.start_at)} · ${esc(s.agent_name)} <span class="tag">${s.status}</span><br><span class="small muted">${esc(s.brokerage||"")} ${esc(s.agent_phone||"")}</span>${s.fb_at?`<br><span class="small">Feedback: ${s.fb_interest}/5 · ${esc(s.fb_price||"")}${s.fb_comment?` · “${esc(s.fb_comment)}”`:""}</span>`:""}</span>
       ${s.status==="Requested"?`<button class="btn sm gold" data-showok="${s.id}">Confirm</button><button class="btn sm" data-showno="${s.id}">Decline</button>`:""}</li>`).join("") || "<li class='muted small'>No showings yet.</li>"}</ul>
@@ -657,6 +661,10 @@ function openDeal(id){
     $("#cmaSave").onclick = async()=>{
       const n=v=>v?+v:null; const patch={cma_low:n($("#cmaLo").value),cma_high:n($("#cmaHi").value),cma_value:n($("#cmaVal").value),cma_date:$("#cmaDate").value||null,cma_url:$("#cmaUrl").value.trim()||null,cma_note:$("#cmaNote").value.trim()||null};
       try{ await db.update("deals",id,patch); Object.assign(d,patch); openDeal(id); toast("Pricing saved"); }catch(e){ toast(e.message); } };
+    $("#mkAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target)); const marketing=[...(d.marketing||[]),{d:f.d,t:f.t.trim()}].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+      try{ await db.update("deals",id,{marketing}); d.marketing=marketing; openDeal(id); toast("Added"); }catch(err){ toast(err.message); } };
+    el.querySelectorAll("[data-mkdel]").forEach(b=>b.onclick=async()=>{ const marketing=(d.marketing||[]).filter((_,i)=>i!=+b.dataset.mkdel);
+      try{ await db.update("deals",id,{marketing}); d.marketing=marketing; openDeal(id); }catch(e){ toast(e.message); } });
     $("#nsSave").onclick = async()=>{ const n=v=>v===""?null:+v; const patch={commission_pct:n($("#nsPct").value),payoff:n($("#nsPay").value),annual_tax:n($("#nsTax").value),other_costs:n($("#nsOther").value),seller_credit:n($("#nsCred").value)};
       try{ await db.update("deals",id,patch); Object.assign(d,patch); openDeal(id); toast("Net sheet saved"); }catch(e){ toast(e.message); } };
     $("#ohAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
@@ -931,6 +939,12 @@ function clientDeal(d){
       ...upcoming.map(s=>`<tr><td class="d">${dt(s.start_at)}</td><td>Showing (${s.minutes} min)</td></tr>`),
       ...ohUp.map(o=>`<tr><td class="d">${dt(o.start_at)}</td><td>Open house${o.end_at?` until ${tm(o.end_at)}`:""}${o.host?`<div class="sub">Hosted by ${esc(o.host)}</div>`:""}</td></tr>`)])
     : `<p class="muted">Nothing scheduled yet. New showings and open houses appear here as soon as they're booked.</p>`)}
+  ${/active|coming/i.test(d.listing_status||"")?`<details class="card clear" style="margin-bottom:20px"><summary style="cursor:pointer;font-size:20px">Getting ready for showings (tips)</summary>
+    <ul class="glance" style="margin-top:10px"><li>Turn on every light and open the blinds. Bright homes photograph and show better.</li><li>Set the A/C to about 74°F. Buyers stay longer in a cool home.</li>
+    <li>Take pets with you, or crate them and tell your agent. Put food bowls and litter boxes away.</li><li>Lock away jewelry, cash, prescriptions, keys and mail with your personal information.</li>
+    <li>Clear kitchen counters and bathroom sinks; take out the trash.</li><li>Leave the home during the showing. Buyers speak more freely, and their feedback is more honest.</li>
+    <li>Don't talk to buyers or their agents about price or your reasons for selling. Send any questions to your agent.</li></ul></details>`:""}
+  ${(d.marketing||[]).length?sec("How we're marketing your home", rows((d.marketing||[]).map(m=>`<tr><td class="d">${fmt(m.d)}</td><td>${esc(m.t)}</td></tr>`))):""}
   ${sec(`What buyers said (${fbs.length})`, fbs.length ? (()=>{ const th=fbThemes(fbs); return th.length?`<p><b>What comes up most:</b> ${th.map(([k,n])=>`${k} (${n})`).join(" · ")}</p>`:""; })() + rows(fbs.map(s=>`<tr><td class="d">${fmt(String(s.start_at).slice(0,10))}</td><td><b>${word(s.fb_interest)}</b>${s.fb_price?`, ${priceWord(s.fb_price)}`:""}${s.fb_comment?`<div class="sub">“${esc(s.fb_comment)}”</div>`:""}</td></tr>`))
     : `<p class="muted">Feedback from buyers' agents appears here after each showing.</p>`)}
   ${sec("Your price", `<p style="font-size:20px;margin-bottom:12px">Current price: <b>${money(d.list_price||d.price)}</b></p>
@@ -987,6 +1001,22 @@ function clientDeal(d){
     <p style="margin-top:10px">Were you happy with how we took care of you? A short review helps other families find us.</p>
     <a class="btn gold" href="/reviews/#write" target="_blank" rel="noopener">Leave a review</a></div>`:""}
   ${d.side==="buyer"&&d.stage!=="Closed"?buyerBlock(d):""}
+  ${d.side==="buyer"&&offers.length?`<div class="card clear" style="margin-bottom:20px"><h2>Your offers</h2><div style="overflow-x:auto"><table class="ctable"><tbody>
+    <tr><td></td>${offers.map(o=>`<td><b>${esc(o.address||"Offer "+fmt(o.received_at))}</b></td>`).join("")}</tr>
+    ${[["Offer price",o=>money(o.price)],["Status",o=>esc(o.status)],["Deposit",o=>o.escrow_deposit?money(o.escrow_deposit):"—"],["Financing",o=>esc(o.financing||"—")],["Closing date",o=>o.closing_date?fmt(o.closing_date):"—"],["Conditions",o=>esc(o.contingencies||"—")],["Sent",o=>o.received_at?fmt(o.received_at):"—"]]
+      .map(([k,f])=>`<tr><td class="sub">${k}</td>${offers.map(o=>`<td>${f(o)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
+  ${d.closing_date&&d.stage!=="Closed"&&days!==null&&days>=0?`<details class="card clear" style="margin-bottom:20px" ${days<=21?"open":""}><summary style="cursor:pointer;font-size:20px">Moving checklist <span class="sub">(${days} days to closing)</span></summary>
+    <ul class="glance" style="margin-top:10px">${(d.side==="buyer"?[
+      [30,"Get homeowners insurance quotes now; the lender needs the policy before closing. Ask about a wind mitigation inspection for discounts."],
+      [21,"Book movers or a truck; end of month fills up fast."],
+      [14,"Set up electric (FPL or LCEC), water, trash, internet and the HOA gate or pool access in your name starting on closing day."],
+      [7,"Confirm with the title company how to send your closing funds. Always call them at a number you already know before wiring; never trust wiring instructions that arrive by email."],
+      [3,"Final walk-through: check the A/C, appliances, water heater, pool equipment and any agreed repairs."],
+      [0,"Bring your driver's license to closing. Change the locks and garage codes after you get the keys."]]
+    :[[30,"Start packing rooms you don't use and book movers."],[14,"Schedule utilities to stop the day after closing, and forward your mail."],
+      [7,"Gather all keys, garage remotes, gate fobs, mailbox keys and appliance manuals for the buyer."],
+      [3,"Make sure agreed repairs are done and keep the receipts for your agent."],[1,"Leave the home broom-clean and empty unless the contract says otherwise."],
+      [0,"Bring your driver's license to closing; cancel your homeowners insurance only after the sale records."]]).map(([n,txt])=>`<li>${days<=n?"<b>Now:</b> ":""}${txt}</li>`).join("")}</ul></details>`:""}
   <div class="grid2">
     <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Timeline</h2>
       ${ms.length ? `<ul class="tl">${ms.map((m,i)=>`<li class="${m.done?"ok":i===nextIdx?"next":""}"><i></i><b style="font-weight:${i===nextIdx?600:400}">${esc(m.name)}</b><br><span class="small muted">${m.done?"Done":`${fmt(m.due_date)}${m.due_date?` · <b style="color:${m.due_date<t?"var(--warn)":"var(--gold)"}">${untilTxt(m.due_date)}</b>`:""}`}${i===nextIdx?" · next up":""}</span></li>`).join("")}</ul>`
