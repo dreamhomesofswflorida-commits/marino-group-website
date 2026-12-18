@@ -40,7 +40,7 @@ async function claude(system: string, messages: unknown[], maxTokens = 500) {
   });
   let r = await send({ "x-api-key": AI_KEY! });
   if (r.status === 401) r = await send({ "Authorization": `Bearer ${AI_KEY}` }); // newer key types
-  if (r.status === 401) console.error(`Key check: starts ${AI_KEY!.slice(0, 10)}, length ${AI_KEY!.length}`);
+  if (r.status === 401) console.error(`Key check: starts with sk-ant: ${AI_KEY!.startsWith("sk-ant")}, length ${AI_KEY!.length}`);
   if (!r.ok) throw new Error(`AI ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const j = await r.json();
   return (j.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("").trim();
