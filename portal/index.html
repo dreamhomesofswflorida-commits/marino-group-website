@@ -226,9 +226,9 @@ async function loadAll(){
   const [team,deals,milestones,tasks,documents,homes] = await Promise.all(["team_members","deals","milestones","tasks","documents","homes"].map(t=>db.all(t)));
   // Upgrade-2 tables (schema-v2.sql). If not installed yet, they load as empty.
   const opt = t => db.all(t).catch(()=>[]);
-  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history","listing_history"].map(opt));
+  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,seller_opps] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history","listing_history","seller_opps"].map(opt));
   let outbox = []; if(LIVE){ const r = await sb.from("outbox").select("*").order("created_at",{ascending:false}).limit(150); outbox = r.data||[]; }
-  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,outbox};
+  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,outbox,seller_opps:seller_opps||[]};
 }
 const showsOf = id => S.data.showings.filter(s=>s.deal_id===id).sort((a,b)=>String(b.start_at).localeCompare(String(a.start_at)));
 const ohOf = id => (S.data.open_houses||[]).filter(o=>o.deal_id===id).sort((a,b)=>String(a.start_at).localeCompare(String(b.start_at)));
@@ -332,10 +332,89 @@ function render(){
   return renderClient();
 }
 
+
+/* ---------- Seller opportunities (weekly report -> agents) ---------- */
+const OPP_STATUS = ["New","Contacted","Appointment set","Listing signed","Not interested","Skipped"];
+const OPP_NOTE = "Title, liens and condition must be checked before any bid. Confirm with the broker how owners in foreclosure may be approached.";
+const myOpps = () => (S.data.seller_opps||[]).filter(o => S.admin || String(o.agent_email||"").toLowerCase()===S.user);
+const oppsUnseen = () => (S.data.seller_opps||[]).filter(o => String(o.agent_email||"").toLowerCase()===S.user && !o.seen_by_agent && o.status==="New");
+function oppsBanner(){
+  const n = oppsUnseen().length;
+  if(!n) return "";
+  return `<div class="card" style="border:2px solid var(--gold);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><b style="font-size:18px">You have ${n} new seller opportunit${n===1?"y":"ies"} this week</b><br><span class="small muted">Foreclosures, tax deeds, for sale by owner and bank-owned homes in your area.</span></div>
+    <button class="btn gold" data-tab="opps">Open my list</button></div>`;
+}
+function oppsTab(){
+  const all = myOpps();
+  const weeks = [...new Set(all.map(o=>o.week_added))].sort().reverse();
+  S.oppWeek = S.oppWeek || "all"; S.oppStatus = S.oppStatus || "open"; S.oppAgent = S.oppAgent || "all";
+  let rows = all.filter(o => (S.oppWeek==="all" || o.week_added===S.oppWeek)
+    && (S.oppStatus==="all" || (S.oppStatus==="open" ? !["Not interested","Skipped","Listing signed"].includes(o.status) : o.status===S.oppStatus))
+    && (!S.admin || S.oppAgent==="all" || (S.oppAgent==="none" ? !o.agent_email : String(o.agent_email||"").toLowerCase()===S.oppAgent)));
+  const rank = o => (o.status==="New"?0:1)*10 + (o.screen==="LOOK"?0:1);
+  rows.sort((a,b)=> rank(a)-rank(b) || String(b.week_added).localeCompare(String(a.week_added)) || String(a.sale_date||"9").localeCompare(String(b.sale_date||"9")));
+  const agents = S.data.team.filter(a=>a.active!==false);
+  const nameOf = e => { const a = S.data.team.find(t=>t.email.toLowerCase()===String(e||"").toLowerCase()); return a ? a.full_name : (e||"Not assigned"); };
+  let score = "";
+  if(S.admin){
+    const by = {};
+    (S.data.seller_opps||[]).forEach(o=>{ const k = String(o.agent_email||"").toLowerCase()||"none"; const h = (o.history||[]).map(x=>x.s);
+      const r = by[k] = by[k] || {a:0,c:0,ap:0,l:0,n:0}; r.a++;
+      if(o.status==="New") r.n++;
+      if(h.includes("Contacted")||["Contacted","Appointment set","Listing signed"].includes(o.status)) r.c++;
+      if(h.includes("Appointment set")||["Appointment set","Listing signed"].includes(o.status)) r.ap++;
+      if(o.status==="Listing signed") r.l++; });
+    score = `<div class="card" style="margin-bottom:16px"><h3 style="font-size:18px">Scorecard by agent</h3>
+      <table><tr><th>Agent</th><th>Assigned</th><th>Still new</th><th>Contacted</th><th>Appointments</th><th>Listings signed</th></tr>
+      ${Object.entries(by).sort((a,b)=>nameOf(a[0]).localeCompare(nameOf(b[0]))).map(([k,r])=>`<tr><td>${esc(k==="none"?"Not assigned":nameOf(k))}</td><td>${r.a}</td><td>${r.n}</td><td>${r.c}</td><td>${r.ap}</td><td>${r.l}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No properties yet.</td></tr>`}</table></div>`;
+  }
+  const typeTag = t => ({"Foreclosure sale":"Foreclosure","Tax deed":"Tax deed","New filing":"New filing","FSBO":"For sale by owner","Bank-owned / auction":"Bank-owned / auction"}[t]||t);
+  return `${score}<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">Seller opportunities${S.admin?"":" for you"}</h2>
+      <span class="small muted">Added every Tuesday from the weekly report · Marino Group by Jorge Marino LLC, brokered by Waterfront Realty Group, Inc.</span></div>
+    <p class="small" style="margin:8px 0;padding:10px 12px;background:var(--sunk,#f4efe6);border-radius:10px"><b>${OPP_NOTE}</b> Contact owners personally only, never by mass text or email, and check the Do Not Call list first. LOOK / SKIP is a quick screen from the numbers, not investment advice.</p>
+    <div class="row" style="flex-wrap:wrap;gap:8px;margin:10px 0">
+      <label class="small">Week <select id="oppWeek"><option value="all">All weeks</option>${weeks.map(w=>`<option value="${w}" ${S.oppWeek===w?"selected":""}>Week of ${fmt(w)}</option>`).join("")}</select></label>
+      <label class="small">Status <select id="oppStatus"><option value="open" ${S.oppStatus==="open"?"selected":""}>Open</option><option value="all" ${S.oppStatus==="all"?"selected":""}>All</option>${OPP_STATUS.map(x=>`<option ${S.oppStatus===x?"selected":""}>${x}</option>`).join("")}</select></label>
+      ${S.admin?`<label class="small">Agent <select id="oppAgent"><option value="all">Everyone</option><option value="none" ${S.oppAgent==="none"?"selected":""}>Not assigned</option>${agents.map(a=>`<option value="${esc(a.email.toLowerCase())}" ${S.oppAgent===a.email.toLowerCase()?"selected":""}>${esc(a.full_name)}</option>`).join("")}</select></label>`:""}
+      <span class="small muted">${rows.length} of ${all.length}</span>
+    </div>
+    <div style="overflow-x:auto"><table><tr><th>Property</th><th>Type</th><th>Numbers</th><th>Screen</th>${S.admin?"<th>Agent</th>":""}<th>Status</th><th>Your note</th></tr>
+    ${rows.map(o=>`<tr data-opp="${o.id}">
+      <td><b>${esc(o.address)}</b>${o.city?`<br><span class="small muted">${esc(o.city)}</span>`:""}<br><span class="small muted">Added week of ${fmt(o.week_added)}${o.last_seen_week&&o.last_seen_week!==o.week_added?` · still listed ${fmt(o.last_seen_week)}`:""}</span>${o.source_url?`<br><a class="small" href="${esc(o.source_url)}" target="_blank" rel="noopener">Listing / source</a>`:""}</td>
+      <td><span class="tag">${esc(typeTag(o.opp_type))}</span>${o.sale_date?`<br><span class="small">${o.opp_type==="FSBO"?"":"Sale "}${fmt(o.sale_date)}</span>`:""}</td>
+      <td class="small">${o.key_amount?`${esc(o.key_label||"Amount")}: <b>${money(o.key_amount)}</b>`:esc(o.key_label||"")}${o.est_value?`<br>Est. value: ${money(o.est_value)}`:""}${o.key_amount&&o.est_value?`<br><span class="muted">${Math.round(o.key_amount/o.est_value*100)}% of value</span>`:""}</td>
+      <td class="small">${o.screen?`<b style="color:${o.screen==="LOOK"?"var(--ok,#2e7d32)":"var(--muted)"}">${o.screen}</b>`:""}${o.screen_reason?`<br>${esc(o.screen_reason)}`:""}</td>
+      ${S.admin?`<td><select data-oppagent="${o.id}"><option value="">Not assigned</option>${agents.map(a=>`<option value="${esc(a.email.toLowerCase())}" ${String(o.agent_email||"").toLowerCase()===a.email.toLowerCase()?"selected":""}>${esc(a.full_name)}</option>`).join("")}</select></td>`:""}
+      <td><select data-oppstatus="${o.id}">${OPP_STATUS.map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select>${o.status_at?`<br><span class="small muted">${dt(o.status_at)}</span>`:""}
+        ${(o.history||[]).length?`<details class="small"><summary>History</summary>${(o.history||[]).map(h=>`<div>${dt(h.at)} · ${esc(h.s)}</div>`).join("")}</details>`:""}</td>
+      <td><textarea data-oppnote="${o.id}" rows="2" style="min-width:160px" placeholder="Called, left message…">${esc(o.agent_note||"")}</textarea></td>
+    </tr>`).join("") || `<tr><td colspan="${S.admin?7:6}" class="muted">Nothing here${all.length?" with these filters":" yet. New properties arrive every Tuesday"}.</td></tr>`}
+    </table></div></div>`;
+}
+async function bindOpps(){
+  const re = ()=>render();
+  if($("#oppWeek")) $("#oppWeek").onchange = e=>{S.oppWeek=e.target.value;re();};
+  if($("#oppStatus")) $("#oppStatus").onchange = e=>{S.oppStatus=e.target.value;re();};
+  if($("#oppAgent")) $("#oppAgent").onchange = e=>{S.oppAgent=e.target.value;re();};
+  const upd = async (id,patch,msg)=>{ try{ await db.update("seller_opps",id,patch); const o=S.data.seller_opps.find(x=>x.id===id);
+      if(LIVE){ const {data}=await sb.from("seller_opps").select("*").eq("id",id).single(); if(data) Object.assign(o,data); } else Object.assign(o,patch);
+      toast(msg); }catch(e){ toast("Could not save: "+e.message); } };
+  document.querySelectorAll("[data-oppstatus]").forEach(el=>el.onchange=async()=>{ await upd(el.dataset.oppstatus,{status:el.value},"Status saved"); re(); });
+  document.querySelectorAll("[data-oppnote]").forEach(el=>el.onchange=()=>upd(el.dataset.oppnote,{agent_note:el.value},"Note saved"));
+  document.querySelectorAll("[data-oppagent]").forEach(el=>el.onchange=async()=>{ await upd(el.dataset.oppagent,{agent_email:el.value||null},"Reassigned"); re(); });
+  // opening the list marks this agent's new properties as seen
+  const unseen = oppsUnseen();
+  if(unseen.length){
+    unseen.forEach(o=>o.seen_by_agent=true);
+    if(LIVE){ try{ await sb.from("seller_opps").update({seen_by_agent:true}).in("id",unseen.map(o=>o.id)); }catch(e){} }
+  }
+}
 function renderAgent(){
   const newLeads = S.data.leads.filter(l=>l.status==="New").length;
   const pendingShows = S.data.showings.filter(s=>s.status==="Requested").length;
-  const tabs = [["board","Transaction board"],["leads",`Leads${newLeads?` (${newLeads})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
+  const oppN = (S.data.seller_opps||[]).filter(o=>(S.admin||String(o.agent_email||"").toLowerCase()===S.user) && o.status==="New").length;
+  const tabs = [["board","Transaction board"],...((S.admin||myOpps().length)?[["opps",`Seller opportunities${oppN?` (${oppN})`:""}`]]:[]),["leads",`Leads${newLeads?` (${newLeads})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -447,8 +526,10 @@ function renderAgent(){
         <button class="btn gold" style="margin-top:14px">Create deal</button>
       </form></div>`;
   }
-  $("#app").innerHTML = `<div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${body}`;
+  if(S.tab==="opps") body = oppsTab();
+  $("#app").innerHTML = `<div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${S.tab!=="opps"?oppsBanner():""}${body}`;
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();});
+  if(S.tab==="opps") bindOpps();
   document.querySelectorAll("[data-deal]").forEach(b=>b.onclick=()=>openDeal(b.dataset.deal));
   bindTaskBoxes();
   if($("#dealForm")) $("#dealForm").onsubmit = createDeal;
