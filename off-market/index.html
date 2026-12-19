@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Off-Market Homes, Foreclosures and Tax Deeds in Southwest Florida | Marino Group</title>
-<meta name="description" content="Homes you won't find on the big sites: private and pocket listings, new construction, and upcoming Collier County foreclosure and tax deed auctions. Get off-market alerts from Marino Group.">
+<title>Off-Market and For Sale by Owner Homes, Foreclosures and Tax Deeds in Southwest Florida | Marino Group</title>
+<meta name="description" content="Homes you won't find on the big sites: off-market and for sale by owner homes, new construction, and upcoming Collier County foreclosure and tax deed auctions. Get off-market alerts from Marino Group.">
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#141312">
@@ -98,16 +98,16 @@ textarea{font:16px var(--body);color:var(--fg);background:var(--surface);border:
 <main>
 <section class="pagehead"><div class="wrap">
   <div class="crumbs"><a href="/">Home</a> / Off-market</div>
-  <span class="eyebrow" style="display:block;margin-top:14px">Private listings · New construction · Auctions</span>
+  <span class="eyebrow" style="display:block;margin-top:14px">Off-market · For sale by owner · New construction · Auctions</span>
   <h1>Homes you won't find on the big sites</h1>
-  <p class="lead">Private and coming-soon homes from owners who work with us, new homes we can build for you, and the county's foreclosure and tax deed auctions. Sign up once and we'll send you the ones that fit.</p>
-  <div class="ctas"><a class="btn btn-gold" href="#alerts">Get off-market alerts</a><a class="btn btn-ghost" href="#owners">Sell privately</a></div>
+  <p class="lead">Off-market homes, homes for sale by owner, new homes we can build for you, and the county's foreclosure and tax deed auctions. Sign up once and we'll send you the ones that fit.</p>
+  <div class="ctas"><a class="btn btn-gold" href="#alerts">Get off-market alerts</a><a class="btn btn-ghost" href="#owners">Selling by owner? List free</a></div>
 </div></section>
 
-<section><div class="wrap"><span class="eyebrow">Private and coming soon</span><h2 style="margin-top:8px">Private listings</h2>
-<p class="lead" style="margin-top:8px">Homes whose owners want to sell quietly, before or without going public. Ask us for photos and a private showing.</p>
+<section><div class="wrap"><span class="eyebrow">Off-market and by owner</span><h2 style="margin-top:8px">Off-market and for sale by owner homes</h2>
+<p class="lead" style="margin-top:8px">Homes whose owners want to sell quietly, and homes owners are selling on their own. Ask us for photos and a showing.</p>
 <div id="private-list" class="olist"></div>
-<p id="private-empty" class="oempty" hidden>No private homes are open to the public list right now. New ones usually go to our alert list first, so <a href="#alerts">sign up below</a> to hear about them.</p>
+<p id="private-empty" class="oempty" hidden>No off-market or by-owner homes are on the list right now. New ones usually go to our alert list first, so <a href="#alerts">sign up below</a> to hear about them.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><span class="eyebrow">County auctions</span><h2 style="margin-top:8px">Upcoming foreclosure and tax deed sales</h2>
@@ -135,15 +135,17 @@ textarea{font:16px var(--body);color:var(--fg);background:var(--surface);border:
 </div></section>
 
 <section id="owners" style="padding-top:0"><div class="wrap two">
-  <div><span class="eyebrow">For owners</span><h2 style="margin-top:8px">Sell quietly, on your terms</h2>
-    <p class="lead" style="margin-top:12px">Not ready for signs and open houses? We can show your home privately to our buyers first. Selling on your own? We can help with the paperwork, or step in whenever you want.</p></div>
+  <div><span class="eyebrow">For owners</span><h2 style="margin-top:8px">Selling by owner or off-market?</h2>
+    <p class="lead" style="margin-top:12px">Selling on your own? Put your home on this page for free so our buyers can see it. No listing agreement needed. Rather sell quietly? We can show it privately to our buyers first, before any signs or open houses.</p></div>
   <form id="f-owner" class="card" aria-label="Sell privately">
     <div class="row2"><label class="field"><span>Name</span><input id="o-name" required autocomplete="name"></label>
     <label class="field"><span>Phone</span><input id="o-phone" type="tel" required autocomplete="tel"></label></div>
     <label class="field"><span>Email</span><input id="o-email" type="email" autocomplete="email"></label>
     <label class="field"><span>Property address</span><input id="o-addr" required autocomplete="street-address"></label>
-    <label class="field"><span>Anything we should know?</span><textarea id="o-note" placeholder="Timing, price in mind, condition…"></textarea></label>
-    <button class="btn btn-gold" type="submit" style="justify-content:center">Ask about a private sale</button>
+    <label class="field"><span>I want to</span><select id="o-want"><option>List my for sale by owner home here (free)</option><option>Sell quietly / off-market with Marino Group</option><option>Just get a price opinion</option></select></label>
+    <label class="field"><span>Asking price, beds, baths, anything we should know</span><textarea id="o-note" placeholder="$450,000 · 3 bed · 2 bath · new roof…"></textarea></label>
+    <label style="display:flex;gap:10px;font-size:13px;color:var(--muted);align-items:flex-start"><input type="checkbox" id="o-ok2" required style="width:auto;margin-top:3px"><span>I own this home (or can sign for it) and give Marino Group permission to show it on this website and to its buyers. I can ask to take it down at any time.</span></label>
+    <button class="btn btn-gold" type="submit" style="justify-content:center">Send my home</button>
     <p class="ok" id="o-ok" hidden></p>
   </form>
 </div></section>
@@ -174,9 +176,9 @@ document.getElementById("f-alert").addEventListener("submit",e=>{e.preventDefaul
    {Name:v("a-name"),Phone:v("a-phone"),Email:v("a-email"),Areas:v("a-area"),"Max price":v("a-price"),Interest:v("a-type")},
    "You're on the list. We'll send you off-market homes that fit.");});
 document.getElementById("f-owner").addEventListener("submit",e=>{e.preventDefault();
-  send(e.target,document.getElementById("o-ok"),"Private sale inquiry – Marino Group website",
-   {Name:v("o-name"),Phone:v("o-phone"),Email:v("o-email"),Address:v("o-addr"),Notes:v("o-note")},
-   "Thanks! We'll call you shortly to talk about a private sale.");});
+  send(e.target,document.getElementById("o-ok"),"By owner / off-market home – Marino Group website",
+   {Name:v("o-name"),Phone:v("o-phone"),Email:v("o-email"),Address:v("o-addr"),"Wants to":v("o-want"),Details:v("o-note"),"Owner permission to advertise":"Yes"},
+   "Thanks! We'll call you shortly, then post your home.");});
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money=n=>n?("$"+Number(n).toLocaleString("en-US")):"";
 const fdate=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})}catch(e){return d}};
