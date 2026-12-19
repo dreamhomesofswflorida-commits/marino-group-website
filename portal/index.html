@@ -905,6 +905,14 @@ function closeChecksCard(d){
     <li><b>Insurance.</b> Get quotes early. A wind mitigation and a 4-point inspection (for older homes) can lower your premium a lot.</li>
     <li><b>Wire fraud.</b> We will never email you new wiring instructions. Always call the title company at a number you already know before sending money.</li></ul></div>`;
 }
+function matchesCard(d){
+  if(d.side!=="buyer" || /closed/i.test(String(d.stage||""))) return "";
+  const m=Array.isArray(d.mls_matches)?d.mls_matches:[];
+  const head=`<h2 style="font-size:20px">New homes that fit you</h2>`;
+  if(!m.length) return `<div class="card clear" style="margin-bottom:20px">${head}<p class="muted" style="margin-top:8px">We check new listings for you every day. Homes that fit what you're looking for will show up here.</p></div>`;
+  return `<div class="card clear" style="margin-bottom:20px">${head}<p class="small muted" style="margin-top:4px">Checked ${d.mls_matches_at?fmt(d.mls_matches_at):"recently"}. Tap "Tour it" and we'll set up a showing.</p>
+  <ul class="list" style="margin-top:10px">${m.slice(0,12).map(h=>`<li><span class="grow"><b>${money(h.p)}</b> · ${esc(h.a||"")}<br><span class="small muted">${[h.bd&&h.bd+" bd",h.ba&&h.ba+" ba",h.sf&&Number(h.sf).toLocaleString()+" sq ft",h.dt?"listed "+fmt(h.dt):"",h.note||""].filter(Boolean).map(esc).join(" · ")}</span></span><a class="btn sm gold" href="mailto:dhomeswfl@gmail.com?subject=${encodeURIComponent("Tour request: "+(h.a||""))}&body=${encodeURIComponent("I'd like to see "+(h.a||"")+".")}">Tour it</a></li>`).join("")}</ul></div>`;
+}
 function clientDeal(d){
   const ms = msOf(d.id), t = today();
   const nextIdx = ms.findIndex(m=>!m.done);
@@ -1037,6 +1045,7 @@ function clientDeal(d){
     <a class="btn gold" href="/reviews/#write" target="_blank" rel="noopener">Leave a review</a></div>`:""}
   ${nextStepsCard(d)}
   ${closeChecksCard(d)}
+  ${matchesCard(d)}
   ${d.side==="buyer"&&d.stage!=="Closed"?buyerBlock(d):""}
   ${d.side==="buyer"&&offers.length?`<div class="card clear" style="margin-bottom:20px"><h2>Your offers</h2><div style="overflow-x:auto"><table class="ctable"><tbody>
     <tr><td></td>${offers.map(o=>`<td><b>${esc(o.address||"Offer "+fmt(o.received_at))}</b></td>`).join("")}</tr>
