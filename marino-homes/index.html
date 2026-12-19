@@ -282,7 +282,7 @@ details p{color:var(--muted);margin-top:8px}
         <p style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn go" href="tel:+12397762393">Call (239) 776-2393</a><a class="btn" href="sms:+12397762393">Text us</a></p></div>
       <div class="sec"><h2>Our team</h2><div id="team"></div></div>
       <div class="sec"><h2>Areas we serve</h2><div class="chips" id="areas"></div></div>
-      <div class="sec"><h2>What our clients say</h2><div id="reviews"></div></div>
+      <div class="sec"><h2>What our customers say</h2><div id="reviews"></div></div>
       <div class="sec"><h2>Questions</h2><div id="faq"></div></div>
       <div class="sec" id="contact"><h2>Contact us</h2>
         <form id="contactForm"><label class="f">I want to<select name="topic" id="c-topic"><option>Buy a home</option><option>Sell my home</option><option>Build a new home</option><option>Rent</option><option>Something else</option></select></label>
@@ -703,10 +703,10 @@ function openCom(id){
 }
 function omRequest(l){
   const el=sheet(`<h2 style="font:400 22px var(--display);margin:0">Confidentiality agreement</h2>
-    <div style="font-size:14px;color:var(--muted);max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px">By requesting the offering memorandum for <b>${esc(l.title||l.addr)}</b>, you agree: (1) to keep the memorandum and any information about the property, the owner and its tenants confidential, and use it only to evaluate a purchase or lease; (2) not to contact the owner, tenants or property staff directly; all questions go through Marino Group; (3) not to share it except with your advisors and lenders, who must keep it confidential; (4) that the information is provided as-is, without warranty, and you will verify everything yourself; (5) that you are a principal, or a broker who will register your client with us in writing first.</div>
+    <div style="font-size:14px;color:var(--muted);max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:12px">By requesting the offering memorandum for <b>${esc(l.title||l.addr)}</b>, you agree: (1) to keep the memorandum and any information about the property, the owner and its tenants confidential, and use it only to evaluate a purchase or lease; (2) not to contact the owner, tenants or property staff directly; all questions go through Marino Group; (3) not to share it except with your advisors and lenders, who must keep it confidential; (4) that the information is provided as-is, without warranty, and you will verify everything yourself; (5) that you are a principal, or a broker who will register your customer with us in writing first.</div>
     <form id="omForm"><div class="two"><label class="f">Name<input name="name" required autocomplete="name"></label><label class="f">Company (optional)<input name="company" autocomplete="organization"></label></div>
       <div class="two"><label class="f">Email<input name="email" type="email" required autocomplete="email"></label><label class="f">Phone<input name="phone" type="tel" required autocomplete="tel"></label></div>
-      <label class="f">I am<select name="role"><option>A buyer / investor (principal)</option><option>A broker with a client</option><option>A tenant looking for space</option></select></label>
+      <label class="f">I am<select name="role"><option>A buyer / investor (principal)</option><option>A broker with a customer</option><option>A tenant looking for space</option></select></label>
       <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px"><input type="checkbox" name="agree" required style="margin-top:3px"> I agree to the confidentiality terms above.</label>
       <button class="btn go">Agree and get the memorandum</button><p class="ok" id="omOk" hidden></p></form>`);
   const f=el.querySelector("#omForm");

@@ -241,7 +241,7 @@ async function start(){
   if(session){ S.authId=session.user.id; S.email=session.user.email; return enter(); }
   sb.auth.onAuthStateChange((_e,s)=>{ if(s && !S.authId){ S.authId=s.user.id; S.email=s.user.email; enter(); } });
   $("#app").innerHTML = `<div class="login">
-    <div class="lede"><h2>Showings and open houses, covered by licensed agents.</h2><p>Pick up a job near you, or post one when you can't make it. Your buyer stays your client.</p></div>
+    <div class="lede"><h2>Showings and open houses, covered by licensed agents.</h2><p>Pick up a job near you, or post one when you can't make it. Your buyer stays your customer.</p></div>
     <form id="lf" class="card" style="text-align:left"><label style="display:grid;gap:4px;font-size:13px;font-weight:600">Email<input id="lem" type="email" required autocomplete="email"></label>
     <button class="btn primary" style="justify-content:center">Email me a sign-in link</button><p class="hint">No password. The same login works for the Marino Group Customer Portal.</p></form></div>`;
   $("#lf").onsubmit = async e=>{ e.preventDefault(); const email=$("#lem").value.trim();
@@ -353,7 +353,7 @@ function vOpen(){
   if(S.flt.lang) list = list.filter(j=>j.lang===S.flt.lang);
   list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   $("#app").innerHTML = `${gate()}
-  <div class="lede"><h2>Showings and open houses, covered by licensed agents.</h2><p>Pick up a job near you, or post one when you can't make it. Your buyer stays your client.</p></div>
+  <div class="lede"><h2>Showings and open houses, covered by licensed agents.</h2><p>Pick up a job near you, or post one when you can't make it. Your buyer stays your customer.</p></div>
   <div class="quick">${[["","All"],["showing","Buyer showings"],["openhouse","Open houses"]].map(([k,l])=>`<button data-q="${k}" aria-pressed="${S.quick===k}">${l}</button>`).join("")}</div>
   <div class="filters">
     <label>State<select id="f-state"><option value="">All</option>${STATES.map(s=>`<option ${S.flt.state===s?"selected":""}>${s}</option>`).join("")}</select></label>

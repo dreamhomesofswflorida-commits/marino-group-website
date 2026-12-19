@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Client Reviews | Marino Group Real Estate, Naples FL</title>
+<title>Customer Reviews | Marino Group Real Estate, Naples FL</title>
 <meta name="description" content="What buyers, sellers and renters say about working with Marino Group in Southwest Florida. Share your own experience.">
 <link rel="canonical" href="https://marinogroupswfl.com/reviews/">
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
@@ -42,7 +42,7 @@ footer{background:#141312;color:#bdb3a3;padding-block:30px;font-size:14px}
 <body>
 <header class="top"><div class="wrap"><a class="home" href="/">MARINO GROUP</a><a class="call" href="tel:+12397762393">(239) 776-2393</a></div></header>
 <main>
-<section class="hero"><div class="wrap"><span class="eyebrow">Client reviews</span><h1 style="margin-top:12px">What our clients say.</h1>
+<section class="hero"><div class="wrap"><span class="eyebrow">Customer reviews</span><h1 style="margin-top:12px">What our customers say.</h1>
   <p id="sum">Real reviews from buyers, sellers and renters we've worked with across Southwest Florida.</p></div></section>
 <section><div class="wrap"><div class="list" id="list"><p style="color:var(--muted)">Loading reviews…</p></div></div></section>
 <section id="write" style="padding-top:0"><div class="wrap">
@@ -78,7 +78,7 @@ const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g
   let rows=[]; try{ if(LIVE){ const {data}=await sb.rpc("public_reviews"); rows=data||[]; } }catch(e){}
   if(!rows.length){ $("list").innerHTML=`<p style="color:var(--muted)">Be the first to share your experience with Marino Group. <a href="#write">Write a review</a>.</p>`; return; }
   const avg=(rows.reduce((s,r)=>s+r.rating,0)/rows.length).toFixed(1);
-  $("sum").textContent=`${avg} out of 5 from ${rows.length} client review${rows.length>1?"s":""}.`;
+  $("sum").textContent=`${avg} out of 5 from ${rows.length} customer review${rows.length>1?"s":""}.`;
   $("list").innerHTML=rows.map(r=>`<article class="rv"><span class="stars" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span><p>${esc(r.body)}</p>
     <p class="who">${esc(r.name)}${r.role?` · ${esc(r.role)}`:""}${r.city?` · ${esc(r.city)}`:""}${r.agent?` · worked with ${esc(r.agent)}`:""}<br>${new Date(r.created_at).toLocaleDateString("en-US",{month:"long",year:"numeric"})}</p></article>`).join("");
   const ld={"@context":"https://schema.org","@type":"RealEstateAgent","name":"Marino Group","url":"https://marinogroupswfl.com/","aggregateRating":{"@type":"AggregateRating","ratingValue":avg,"reviewCount":rows.length}};

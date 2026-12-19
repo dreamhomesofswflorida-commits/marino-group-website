@@ -294,7 +294,7 @@ function renderLogin(){
       <p class="small muted" style="margin:4px 0 0">Logins turn on once the database is connected. Pick a view to explore with sample data:</p>
       <div class="demo-pick">
         <button class="btn" data-demo="agent">Agent / team view</button>
-        <button class="btn" data-demo="client">Client view (seller under contract)</button>
+        <button class="btn" data-demo="client">Customer view (seller under contract)</button>
         <button class="btn" data-demo="seller">Seller view (home for sale)</button>
         <button class="btn" data-demo="home">Homeowner dashboard</button>
       </div>`}
@@ -380,9 +380,9 @@ function renderAgent(){
   }
   if(S.tab==="reviews"){
     const rs = S.data.reviews.slice().sort((a,b)=>(a.approved-b.approved)||String(b.created_at).localeCompare(String(a.created_at)));
-    body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Client reviews</h2><span class="small muted">Ask clients at <a href="/reviews/#write" target="_blank">${location.host}/reviews</a> · approved reviews show on the website</span></div>
+    body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Customer reviews</h2><span class="small muted">Ask customers at <a href="/reviews/#write" target="_blank">${location.host}/reviews</a> · approved reviews show on the website</span></div>
       <ul class="list">${rs.map(r=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600;color:var(--gold)">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</b> ${esc(r.name)} <span class="small muted">${esc(r.role||"")} ${esc(r.city||"")} · ${esc(r.email||"")}</span><br>${esc(r.body)}</span>
-        <span style="white-space:nowrap">${r.approved?`<span class="tag">On website</span> <button class="btn sm" data-rv="${r.id}" data-on="0">Hide</button>`:`<button class="btn sm gold" data-rv="${r.id}" data-on="1">Approve</button>`} <button class="btn sm" data-rvdel="${r.id}">Delete</button></span></li>`).join("") || "<li class='muted small'>No reviews yet. Send happy clients the link above.</li>"}</ul>
+        <span style="white-space:nowrap">${r.approved?`<span class="tag">On website</span> <button class="btn sm" data-rv="${r.id}" data-on="0">Hide</button>`:`<button class="btn sm gold" data-rv="${r.id}" data-on="1">Approve</button>`} <button class="btn sm" data-rvdel="${r.id}">Delete</button></span></li>`).join("") || "<li class='muted small'>No reviews yet. Send happy customers the link above.</li>"}</ul>
       <button class="btn sm" id="copyRv" style="margin-top:10px">Copy review request text</button></div>`;
   }
   if(S.tab==="activity"){
@@ -396,7 +396,7 @@ function renderAgent(){
   if(S.tab==="alerts"){
     const ob = S.data.outbox, sent = ob.filter(o=>o.status==="sent").length, q = ob.filter(o=>o.status==="queued").length, f = ob.filter(o=>o.status==="failed").length;
     body = `<div class="card"><h2 style="font-size:22px">Automatic emails</h2>
-      <p class="small muted">New leads, showing requests, confirmations, feedback, review alerts and follow-ups are emailed automatically. Follow-ups: seller leads on day 3 and 14, buyers on day 2, then a monthly check-in for a year; past clients get a monthly home note.</p>
+      <p class="small muted">New leads, showing requests, confirmations, feedback, review alerts and follow-ups are emailed automatically. Follow-ups: seller leads on day 3 and 14, buyers on day 2, then a monthly check-in for a year; past customers get a monthly home note.</p>
       <div class="stats" style="margin-top:12px"><div class="stat"><b>${sent}</b><span class="small muted">Sent</span></div><div class="stat"><b>${q}</b><span class="small muted">Waiting to send</span></div><div class="stat"><b>${f}</b><span class="small muted">Failed</span></div><div class="stat"><b>${ob.length}</b><span class="small muted">Last 150</span></div></div>
       ${q && !sent ? `<p class="small" style="color:var(--warn)">Emails are waiting because the sending account isn't connected yet (Gmail app password in Supabase secrets).</p>`:""}
       <button class="btn sm" id="testMail">Send me a test email</button>
@@ -423,11 +423,11 @@ function renderAgent(){
     const rows = S.data.tasks.filter(x=>!x.done).sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date)));
     body = `<div class="card"><h2 style="font-size:22px">Open tasks</h2>
       <ul class="list">${rows.map(x=>{const d=S.data.deals.find(z=>z.id===x.deal_id)||{};return `
-        <li><input type="checkbox" data-task="${x.id}"><span class="grow">${esc(x.title)}<br><span class="small muted">${esc(d.address)} · ${x.owner==="client"?"Client task":"Agent task"}</span></span>
+        <li><input type="checkbox" data-task="${x.id}"><span class="grow">${esc(x.title)}<br><span class="small muted">${esc(d.address)} · ${x.owner==="client"?"Customer task":"Agent task"}</span></span>
         <span class="small ${x.due_date && x.due_date<t?"late":"muted"}">${fmt(x.due_date)}</span></li>`}).join("") || "<li class='muted'>Nothing open.</li>"}</ul></div>`;
   }
   if(S.tab==="homes"){
-    body = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Past clients' homes</h2><button class="btn sm" id="addHome">+ Add home</button></div>
+    body = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Past customers' homes</h2><button class="btn sm" id="addHome">+ Add home</button></div>
       <p class="small muted">Each owner sees a dashboard with value, equity and Florida home reminders. Update the value whenever you run a CMA.</p>
       <table><tr><th>Owner</th><th>Address</th><th>Bought</th><th>Value</th><th>Updated</th><th></th></tr>
       ${S.data.homes.map(h=>`<tr><td>${esc(h.client_name)}<br><span class="small muted">${esc(h.client_email)}</span></td><td>${esc(h.address)}</td><td>${money(h.purchase_price)}<br><span class="small muted">${fmt(h.purchase_date)}</span></td><td>${money(h.current_value)}</td><td class="small">${fmt(h.value_updated)}</td><td><button class="btn sm" data-edithome="${h.id}">Edit</button></td></tr>`).join("")}
@@ -439,7 +439,7 @@ function renderAgent(){
         <label>Property address</label><input name="address" required>
         <div class="row"><div style="flex:1"><label>Side</label><select name="side"><option value="buyer">Buyer</option><option value="seller">Seller</option></select></div>
         <div style="flex:1"><label>Stage</label><select name="stage">${STAGES.map(s=>`<option>${s}</option>`).join("")}</select></div></div>
-        <div class="row"><div style="flex:1"><label>Client name</label><input name="client_name"></div><div style="flex:1"><label>Client email (gives them portal access)</label><input name="client_email" type="email"></div></div>
+        <div class="row"><div style="flex:1"><label>Customer name</label><input name="client_name"></div><div style="flex:1"><label>Customer email (gives them portal access)</label><input name="client_email" type="email"></div></div>
         <div class="row"><div style="flex:1"><label>Price</label><input name="price" type="number" min="0" step="1000"></div>
         <div style="flex:1"><label>Contract date</label><input name="contract_date" type="date"></div><div style="flex:1"><label>Closing date</label><input name="closing_date" type="date"></div></div>
         <label>Timeline template</label><select name="tpl">${Object.entries(TEMPLATES).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join("")}<option value="">No template</option></select>
@@ -513,21 +513,21 @@ function openDeal(id){
   el.innerHTML = `<div class="panel">
     <div class="row" style="justify-content:space-between"><span class="tag ${d.side}">${d.side}</span><button class="btn sm" id="closeD">Close</button></div>
     <h2 style="font-size:24px;margin-top:10px">${esc(d.address)}</h2>
-    <p class="muted small">${esc(d.client_name||"No client yet")} ${d.client_email?`· ${esc(d.client_email)}`:""}</p>
+    <p class="muted small">${esc(d.client_name||"No customer yet")} ${d.client_email?`· ${esc(d.client_email)}`:""}</p>
     <div class="row" style="flex-wrap:wrap">
       <div style="flex:1;min-width:160px"><label>Stage</label><select id="stageSel">${STAGES.map(s=>`<option ${s===d.stage?"selected":""}>${s}</option>`).join("")}</select></div>
       <div style="flex:1;min-width:120px"><label>Price</label><input id="priceIn" type="number" value="${d.price??""}"></div>
       <div style="flex:1;min-width:140px"><label>Closing</label><input id="closeIn" type="date" value="${d.closing_date??""}"></div>
     </div>
     <div class="row" style="margin-top:10px;flex-wrap:wrap">
-      <div style="flex:1;min-width:200px"><label>Client email</label><input id="cemIn" type="email" value="${esc(d.client_email??"")}"></div>
+      <div style="flex:1;min-width:200px"><label>Customer email</label><input id="cemIn" type="email" value="${esc(d.client_email??"")}"></div>
       <div style="flex:1;min-width:240px"><label>Lender / title emails</label><input id="ptnIn" value="${esc((d.partner_emails||[]).join(", "))}" placeholder="comma separated"></div>
       <button class="btn sm" id="saveD" style="align-self:end">Save</button>
-      <button class="btn sm" id="invite" style="align-self:end">Copy client invite</button>
+      <button class="btn sm" id="invite" style="align-self:end">Copy customer invite</button>
     </div>
 
     ${(()=>{ const pc=priceCheck(d); return pc?`<div class="card" style="margin-top:16px;border-color:var(--gold);background:#fbf6ec"><b>Time for a price review.</b> <span class="small">${pc.why.join(" · ")}. The seller sees a note about this in their portal. Add your recommendation in Pricing (CMA) below.</span></div>`:""; })()}
-    <h3 style="margin-top:24px;font-size:18px">Who's who <span class="small muted" style="font-weight:400">shown to the client</span></h3>
+    <h3 style="margin-top:24px;font-size:18px">Who's who <span class="small muted" style="font-weight:400">shown to the customer</span></h3>
     <ul class="list">${(d.contacts||[]).map((c,i)=>`<li><span class="grow"><b style="font-weight:600">${esc(c.name)}</b>${c.company?`, ${esc(c.company)}`:""} <span class="tag">${esc(c.role||"")}</span><br><span class="small muted">${esc(c.phone||"")} ${esc(c.email||"")}</span></span><button class="btn sm" data-cdel="${i}">Remove</button></li>`).join("")||"<li class='muted small'>No contacts yet. Add title, lender, inspector and the other agent once you're under contract.</li>"}</ul>
     <form id="cAdd" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))"><select name="role">${CONTACT_ROLES.map(r=>`<option>${r}</option>`).join("")}</select><input name="name" placeholder="Name" required><input name="company" placeholder="Company"><input name="phone" placeholder="Phone"><input name="email" type="email" placeholder="Email"><button class="btn sm">Add contact</button></form>
 
@@ -539,15 +539,15 @@ function openDeal(id){
     <h3 style="margin-top:24px;font-size:18px">Tasks</h3>
     <ul class="list">${tasksOf(id).map(x=>`<li><input type="checkbox" data-task="${x.id}" ${x.done?"checked":""}><span class="grow ${x.done?"done":""}">${esc(x.title)} <span class="tag">${x.owner}</span></span>
       <span class="small ${!x.done&&x.due_date&&x.due_date<t?"late":"muted"}">${fmt(x.due_date)}</span><button class="btn sm" data-deltask="${x.id}" title="Remove">×</button></li>`).join("") || "<li class='muted small'>No tasks.</li>"}</ul>
-    <form id="taskAdd" class="row" style="flex-wrap:wrap"><input name="title" placeholder="New task" required style="flex:2;min-width:180px"><select name="owner" style="width:110px"><option value="agent">Agent</option><option value="client">Client</option></select><input name="due" type="date" style="width:150px"><button class="btn sm">Add</button></form>
+    <form id="taskAdd" class="row" style="flex-wrap:wrap"><input name="title" placeholder="New task" required style="flex:2;min-width:180px"><select name="owner" style="width:110px"><option value="agent">Agent</option><option value="client">Customer</option></select><input name="due" type="date" style="width:150px"><button class="btn sm">Add</button></form>
 
     <h3 style="margin-top:24px;font-size:18px">Documents</h3>
     <ul class="list">${docsOf(id).map(x=>`<li><span class="grow">${esc(x.name)}${x.client_visible?"":" <span class='tag'>team only</span>"}</span><span class="small muted">${fmt(String(x.uploaded_at).slice(0,10))}</span>${x.path?`<button class="btn sm" data-open="${esc(x.path)}">Open</button>`:""}</li>`).join("") || "<li class='muted small'>No documents.</li>"}</ul>
-    <form id="docAdd" class="row" style="flex-wrap:wrap"><input type="file" name="file" required style="flex:2;min-width:200px"><label class="row small" style="margin:0;gap:6px;color:var(--fg)"><input type="checkbox" name="vis" checked style="width:auto"> Client can see</label><button class="btn sm">Upload</button></form>
+    <form id="docAdd" class="row" style="flex-wrap:wrap"><input type="file" name="file" required style="flex:2;min-width:200px"><label class="row small" style="margin:0;gap:6px;color:var(--fg)"><input type="checkbox" name="vis" checked style="width:auto"> Customer can see</label><button class="btn sm">Upload</button></form>
     <h3 style="margin-top:24px;font-size:18px">Document checklist</h3>
-    <ul class="list">${checkOf(id).map(c=>`<li><span class="grow">${esc(c.name)}${c.who==="client"?" <span class='tag'>client</span>":""}${c.sign_url?` · <a class="small" href="${esc(c.sign_url)}" target="_blank" rel="noopener">sign link</a>`:""}<br><span class="small ${c.due_date&&c.due_date<t&&!["Signed","Received","Not needed"].includes(c.status)?"late":"muted"}">${c.due_date?"Due "+fmt(c.due_date):""}</span></span>
+    <ul class="list">${checkOf(id).map(c=>`<li><span class="grow">${esc(c.name)}${c.who==="client"?" <span class='tag'>customer</span>":""}${c.sign_url?` · <a class="small" href="${esc(c.sign_url)}" target="_blank" rel="noopener">sign link</a>`:""}<br><span class="small ${c.due_date&&c.due_date<t&&!["Signed","Received","Not needed"].includes(c.status)?"late":"muted"}">${c.due_date?"Due "+fmt(c.due_date):""}</span></span>
       <select data-chk="${c.id}" style="width:170px">${CHECK_STATUS.map(x=>`<option ${x===c.status?"selected":""}>${x}</option>`).join("")}</select><button class="btn sm" data-chkedit="${c.id}" title="Signature link and due date">Edit</button></li>`).join("") || `<li class='muted small'>No checklist yet. <button class="btn sm" id="chkTpl">Add the standard ${d.side} checklist</button></li>`}</ul>
-    <form id="chkAdd" class="row" style="flex-wrap:wrap"><input name="name" placeholder="Add a document" required style="flex:2;min-width:180px"><select name="who" style="width:110px"><option value="agent">Agent</option><option value="client">Client</option><option value="other">Other</option></select><button class="btn sm">Add</button></form>
+    <form id="chkAdd" class="row" style="flex-wrap:wrap"><input name="name" placeholder="Add a document" required style="flex:2;min-width:180px"><select name="who" style="width:110px"><option value="agent">Agent</option><option value="client">Customer</option><option value="other">Other</option></select><button class="btn sm">Add</button></form>
 
     ${d.side==="seller"?`
     <h3 style="margin-top:28px;font-size:18px">Listing</h3>
@@ -641,7 +641,7 @@ function openDeal(id){
   const reopen = async ()=>{ await loadAll(); render(); openDeal(id); };
   el.querySelectorAll("[data-chk]").forEach(c=>c.onchange=async()=>{ try{ await db.update("checklist",c.dataset.chk,{status:c.value}); S.data.checklist.find(x=>x.id===c.dataset.chk).status=c.value; toast("Updated"); }catch(e){toast(e.message);} });
   el.querySelectorAll("[data-chkedit]").forEach(b=>b.onclick=async()=>{ const c=S.data.checklist.find(x=>x.id===b.dataset.chkedit);
-    const url = prompt("Signature link for the client (Authentisign, DocuSign, Dotloop...). Leave blank for none.", c.sign_url||""); if(url===null) return;
+    const url = prompt("Signature link for the customer (Authentisign, DocuSign, Dotloop...). Leave blank for none.", c.sign_url||""); if(url===null) return;
     const due = prompt("Due date (YYYY-MM-DD), blank for none", c.due_date||""); if(due===null) return;
     const patch = {sign_url:url.trim()||null, due_date:/^\d{4}-\d{2}-\d{2}$/.test(due.trim())?due.trim():null};
     if(patch.sign_url && c.status==="Needed") patch.status="Sent for signature";
