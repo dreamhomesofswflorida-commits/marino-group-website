@@ -146,7 +146,7 @@ If the request mentions safety, crime, demographics, "families", "kids" or schoo
         const facts = `Home: ${d.address}. List price: ${d.list_price || d.price || "n/a"}. Listed: ${d10(d.list_date)}. Stage: ${d.stage}.
 Showings in the last 7 days: ${(sh || []).filter((s) => s.status === "Confirmed").length}. Feedback: ${(sh || []).filter((s) => s.fb_interest || s.fb_comment).map((s) => `interest ${s.fb_interest}/5, price ${s.fb_price}, "${s.fb_comment || ""}"`).join("; ") || "none yet"}.
 Offers so far: ${(of || []).length}.`;
-        const text = await claude(RULES + "\nWrite a short weekly update email body (plain text, under 120 words) to the seller. Start with 'Hi <first name>,'. Use only these facts. End with: 'Questions? Reply here or open your Client portal.' Do not add a signature.",
+        const text = await claude(RULES + "\nWrite a short weekly update email body (plain text, under 120 words) to the seller. Start with 'Hi <first name>,'. Use only these facts. End with: 'Questions? Reply here or open your Customer Portal.' Do not add a signature.",
           [{ role: "user", content: `Seller name: ${d.client_name}.\n${facts}` }], 400);
         await admin.rpc("queue_mail", { p_kind: "ai_seller_week_" + week, p_rel: d.id, p_to: d.client_email, p_subject: "Your weekly listing update: " + String(d.address).split(",")[0], p_body: text });
         n++;
@@ -159,7 +159,7 @@ Offers so far: ${(of || []).length}.`;
     const user = createClient(URL_, ANON, { global: { headers: { Authorization: auth } }, auth: { persistSession: false } });
     const { data: who } = await user.auth.getUser();
     const email = (who?.user?.email || "").toLowerCase();
-    if (!email) return reply({ error: "Please sign in to your Client portal first." }, 401);
+    if (!email) return reply({ error: "Please sign in to your Customer Portal first." }, 401);
 
     if (mode === "chat") {
       if (await limited(email, "chat", 60)) return reply({ error: "You've asked a lot today. Your agent can help: call (239) 776-2393." }, 429);
