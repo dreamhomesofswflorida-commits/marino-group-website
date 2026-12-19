@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client Portal | Marino Group</title>
+<title>Customer Portal | Marino Group</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../img/marino_logo_transparent_gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +98,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;
 <body>
 <header class="top">
   <a href="../"><img src="../img/marino_logo_transparent_gold.png" alt="Marino Group"></a>
-  <span style="font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;font-size:13px">Client Portal</span>
+  <span style="font-family:var(--display);letter-spacing:.12em;text-transform:uppercase;font-size:13px">Customer Portal</span>
   <div class="who" id="who" hidden><span id="whoName"></span><button class="btn sm" id="signOut">Sign out</button></div>
 </header>
 <div class="demo-band" id="demoBand" hidden>Demo mode with sample data. Changes are not saved.</div>
@@ -621,7 +621,7 @@ function openDeal(id){
     try{ await db.update("deals",id,patch); Object.assign(d,patch); render(); openDeal(id); toast("Saved"); }catch(e){ toast(e.message); }
   };
   $("#invite").onclick = ()=>{
-    const msg = `Hi ${d.client_name||""}, you can follow every step of ${d.address.split(",")[0]} in our client portal: ${location.origin}${location.pathname}\nSign in with this email (${d.client_email||"your email"}). No password needed. — ${agentOf(S.user).full_name}, Marino Group`;
+    const msg = `Hi ${d.client_name||""}, you can follow every step of ${d.address.split(",")[0]} in our Customer Portal: ${location.origin}${location.pathname}\nSign in with this email (${d.client_email||"your email"}). No password needed. — ${agentOf(S.user).full_name}, Marino Group`;
     navigator.clipboard?.writeText(msg).then(()=>toast("Invite copied. Paste it in a text or email."),()=>prompt("Copy this invite:",msg));
   };
   el.querySelectorAll("[data-ms]").forEach(c=>c.onchange=async()=>{ try{ await db.update("milestones",c.dataset.ms,{done:c.checked}); S.data.milestones.find(m=>m.id===c.dataset.ms).done=c.checked; render(); openDeal(id);}catch(e){toast(e.message);} });

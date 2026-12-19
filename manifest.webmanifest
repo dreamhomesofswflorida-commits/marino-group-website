@@ -1,7 +1,7 @@
 {
   "name": "Marino Group | Southwest Florida Real Estate",
   "short_name": "Marino Group",
-  "description": "Search Southwest Florida homes, area guides and your client portal.",
+  "description": "Search Southwest Florida homes, area guides and your Customer Portal.",
   "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
@@ -13,7 +13,7 @@
   ],
   "shortcuts": [
     {"name": "Search Homes", "url": "/app/#search"},
-    {"name": "Client Portal", "url": "/portal/"},
+    {"name": "Customer Portal", "url": "/portal/"},
     {"name": "Marino Showings", "url": "/showings/"}
   ]
 }
