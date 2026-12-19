@@ -872,6 +872,39 @@ function bindPayCalc(){
   f.querySelectorAll("input,select").forEach(i=>i.oninput=go); go();
 }
 
+
+// ---- Customer helpers: calendar export, what happens next, before-you-close checks ----
+function icsFor(d, ms){
+  const evs=[]; const add=(name,date)=>{ if(!date) return; const dd=String(date).slice(0,10).replace(/-/g,""); const nx=new Date(String(date).slice(0,10)+"T12:00:00Z"); nx.setUTCDate(nx.getUTCDate()+1); const nd=nx.toISOString().slice(0,10).replace(/-/g,"");
+    evs.push(["BEGIN:VEVENT","UID:"+d.id+"-"+dd+"-"+evs.length+"@marinogroupswfl.com","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+Z/,"Z"),"DTSTART;VALUE=DATE:"+dd,"DTEND;VALUE=DATE:"+nd,"SUMMARY:"+String(name).replace(/[,;\n]/g," ")+" – "+String(d.address||"").replace(/[,;\n]/g," "),"DESCRIPTION:Marino Group – questions? (239) 776-2393","END:VEVENT"].join("\r\n")); };
+  ms.filter(m=>!m.done).forEach(m=>add(m.name,m.due_date));
+  if(d.closing_date && !ms.some(m=>/clos/i.test(m.name||""))) add("Closing",d.closing_date);
+  if(!evs.length) return "";
+  const body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Marino Group//Customer Portal//EN",...evs,"END:VCALENDAR"].join("\r\n");
+  return `<a class="btn sm" style="margin-top:12px" download="my-closing-dates.ics" href="data:text/calendar;charset=utf-8,${encodeURIComponent(body)}">Add these dates to my calendar</a>`;
+}
+function nextStepsCard(d){
+  const st=String(d.stage||""), b=d.side==="buyer";
+  let t="";
+  if(/closed/i.test(st)) return "";
+  if(/under contract|pending/i.test(st)) t = b
+    ? "You're under contract. Next come the inspection, the appraisal and your loan approval. Keep paying bills on time and don't open new credit or make big purchases until after closing: lenders re-check your credit right before closing. We'll tell you the minute each step clears."
+    : "You're under contract. The buyer will now do inspections and, if they have a loan, an appraisal. Keep the home as it is, let us know before any repairs, and keep up the lawn and pool. We'll tell you about every request the buyer makes, and you decide each one.";
+  else if(b) t = "We're finding your home. Save homes you like in your portal, and tell us what you love or don't about each one you see; it helps us find the right one faster. When you find it, we'll pull the recent sales nearby so your offer is strong but not too high.";
+  else if(/active|listed|showing/i.test(st)) t = "Your home is on the market. Buyers' agents book showings, and we send you their feedback here. If an offer comes in, we'll go over it with you line by line: price, deposit, financing, closing date and conditions all matter, not just the price.";
+  else t = "We're getting your home ready to list: paperwork, photos and pricing. Your to-dos are below; tell us if anything is unclear.";
+  return `<div class="card clear" style="margin-bottom:20px"><h2 style="font-size:20px">What happens next</h2><p style="margin-top:8px">${t}</p></div>`;
+}
+function closeChecksCard(d){
+  if(d.side!=="buyer" || !/under contract|pending/i.test(String(d.stage||"")) || !d.address || /search/i.test(d.address)) return "";
+  const a=encodeURIComponent(d.address), lee=/fort myers|cape coral|lehigh|estero|bonita|sanibel/i.test(d.address);
+  return `<div class="card clear" style="margin-bottom:20px"><h2 style="font-size:20px">Before you close: check these</h2><ul class="glance" style="margin-top:10px">
+    <li><b>Flood zone.</b> It affects your insurance cost and whether your lender requires flood insurance. <a href="https://msc.fema.gov/portal/search?AddressQuery=${a}" target="_blank" rel="noopener">Look up this address</a>.</li>
+    <li><b>Property taxes will change.</b> Florida resets the taxable value when a home sells, so your tax bill can be higher than the seller's. <a href="${lee?"https://www.leepa.org/":"https://www.collierappraiser.com/"}" target="_blank" rel="noopener">Use the county's tax estimator</a> and plan for it.</li>
+    <li><b>Permits.</b> Ask us to check that additions, pools, roofs and AC were permitted and closed out. Open permits can become your problem after closing.</li>
+    <li><b>Insurance.</b> Get quotes early. A wind mitigation and a 4-point inspection (for older homes) can lower your premium a lot.</li>
+    <li><b>Wire fraud.</b> We will never email you new wiring instructions. Always call the title company at a number you already know before sending money.</li></ul></div>`;
+}
 function clientDeal(d){
   const ms = msOf(d.id), t = today();
   const nextIdx = ms.findIndex(m=>!m.done);
@@ -1002,6 +1035,8 @@ function clientDeal(d){
       <li>We'll keep an eye on your home's value and send you an update every year.</li></ul>
     <p style="margin-top:10px">Were you happy with how we took care of you? A short review helps other families find us.</p>
     <a class="btn gold" href="/reviews/#write" target="_blank" rel="noopener">Leave a review</a></div>`:""}
+  ${nextStepsCard(d)}
+  ${closeChecksCard(d)}
   ${d.side==="buyer"&&d.stage!=="Closed"?buyerBlock(d):""}
   ${d.side==="buyer"&&offers.length?`<div class="card clear" style="margin-bottom:20px"><h2>Your offers</h2><div style="overflow-x:auto"><table class="ctable"><tbody>
     <tr><td></td>${offers.map(o=>`<td><b>${esc(o.address||"Offer "+fmt(o.received_at))}</b></td>`).join("")}</tr>
@@ -1023,6 +1058,7 @@ function clientDeal(d){
     <div class="card"><h2 style="font-size:20px;margin-bottom:14px">Timeline</h2>
       ${ms.length ? `<ul class="tl">${ms.map((m,i)=>`<li class="${m.done?"ok":i===nextIdx?"next":""}"><i></i><b style="font-weight:${i===nextIdx?600:400}">${esc(m.name)}</b><br><span class="small muted">${m.done?"Done":`${fmt(m.due_date)}${m.due_date?` · <b style="color:${m.due_date<t?"var(--warn)":"var(--gold)"}">${untilTxt(m.due_date)}</b>`:""}`}${i===nextIdx?" · next up":""}</span></li>`).join("")}</ul>`
         : `<p class="muted">Your agent will post key dates here once you're under contract.</p>`}
+      ${icsFor(d,ms)}
     </div>
     <div style="display:grid;gap:20px;align-content:start">
       ${agentBlock(d.agent_email)}
