@@ -192,6 +192,13 @@ fetch("/off-market/data.json?v="+Date.now()).then(r=>r.json()).then(D=>{
   document.getElementById("auction-list").innerHTML=auc.map(a=>`<div class="oitem"><div><span class="tag">${esc(a.kind)} · ${esc(fdate(a.date))}</span><h3>${esc(a.address||"Parcel "+a.parcel)}</h3><p>${esc([a.city,a.parcel&&"Parcel "+a.parcel,a.desc].filter(Boolean).join(" · "))}</p></div><div style="text-align:right">${a.opening_bid?`<strong>Opening bid ${esc(money(a.opening_bid))}</strong>`:""}${a.url?`<br><a href="${esc(a.url)}" target="_blank" rel="noopener">County notice</a>`:""}</div></div>`).join("");
   document.getElementById("auction-empty").hidden=auc.length>0;
 }).catch(()=>{document.getElementById("private-empty").hidden=false;document.getElementById("auction-empty").hidden=false;});
+
+(function(){function go(){const C=window.MG_CONFIG||{};if(!window.supabase||!C.SUPABASE_URL){return setTimeout(go,500)};const sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false}});
+const today=new Date().toISOString().slice(0,10);
+sb.from("county_auctions").select("*").gte("sale_date",today).order("sale_date").limit(200).then(r=>{const a=(r.data||[]);if(!a.length)return;
+ const L=document.getElementById("auction-list");L.innerHTML+=a.map(x=>`<div class="oitem"><div><span class="tag">${esc(x.kind)} · ${esc(fdate(x.sale_date))}</span><h3>${esc(x.address||"Parcel "+x.parcel)}</h3><p>${esc([x.city,"Parcel "+x.parcel,x.descr].filter(Boolean).join(" · "))}</p></div><div style="text-align:right">${x.opening_bid?`<strong>Opening bid ${esc(money(x.opening_bid))}</strong>`:""}${x.notice_url?`<br><a href="${esc(x.notice_url)}" target="_blank" rel="noopener">County notice</a>`:""}</div></div>`).join("");
+ document.getElementById("auction-empty").hidden=true;});}
+if(window.supabase)go();else{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=go;document.head.appendChild(s);}})();
 </script>
 <script src="/js/app-back.js" defer></script>
 <script src="/js/config.js?v=20261215"></script>
