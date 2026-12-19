@@ -7,4 +7,5 @@ Disallow: /book/
 Disallow: /unsubscribe/
 Disallow: /course/thanks/
 Disallow: /record/
+Disallow: /by-owner/review/
 Sitemap: https://marinogroupswfl.com/sitemap.xml
