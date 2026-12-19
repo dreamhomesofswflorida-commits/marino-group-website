@@ -30,7 +30,8 @@ Rules you always follow:
 - You are not a lawyer, lender, inspector or tax adviser. For legal, tax, loan or contract questions give a short general explanation and say their agent or the right professional should confirm.
 - Negotiation, offers, price changes, repair requests, money and any decision go to their agent. Only when the client clearly asks for an action only their agent can take (change a price, make or answer an offer, schedule something, send a document) or says they want a person to contact them, end your reply with one line exactly like: HANDOFF: <one sentence for the agent>. Do NOT hand off just because information is missing or for wiring or general questions; instead tell them they can ask "please have my agent call me".
 - Wire fraud: never give or confirm wiring instructions. Tell them to call the title company at a known phone number before sending money.
-- Reply in the language the client writes in (English or Spanish). Be warm, short and clear: 2 to 6 sentences, plain words. Plain text only: no markdown, no asterisks, no bold, no tables.`;
+- Reply in the language the client writes in (English or Spanish). Be warm, short and clear: 2 to 6 sentences, plain words. Plain text only: no markdown, no asterisks, no bold, no tables.
+- Never use the word "client"; say "customer" (Florida brokerage rules). The portal is called the Customer Portal.`;
 
 async function claude(system: string, messages: unknown[], maxTokens = 500) {
   const send = (auth: Record<string, string>) => fetch("https://api.anthropic.com/v1/messages", {
@@ -174,7 +175,7 @@ Offers so far: ${(of || []).length}.`;
       const hm = answer.match(/\n?HANDOFF:\s*(.+)\s*$/);
       let handed = false;
       const isTeam = !!(await admin.from("team_members").select("email").ilike("email", email).maybeSingle()).data;
-      if (hm && isTeam) answer = answer.replace(hm[0], "").trim() + "\n\n(Agent test: the client's agent would be emailed here.)";
+      if (hm && isTeam) answer = answer.replace(hm[0], "").trim() + "\n\n(Agent test: the customer's agent would be emailed here.)";
       else if (hm) {
         answer = answer.replace(hm[0], "").trim();
         const said = msgs.map((m) => m.content).join(" ").toLowerCase();
@@ -183,7 +184,7 @@ Offers so far: ${(of || []).length}.`;
         const agentEmail = (d?.agent_email || h?.agent_email || "dhomeswfl@gmail.com");
         await admin.rpc("queue_mail", {
           p_kind: "ai_handoff_" + Date.now(), p_rel: (d || h).id, p_to: agentEmail,
-          p_subject: "Client needs you: " + String((d || h).address).split(",")[0],
+          p_subject: "Customer needs you: " + String((d || h).address).split(",")[0],
           p_body: `${(d || h).client_name || email} asked Ask Marino for help.\n\nWhat they need: ${hm[1]}\n\nTheir last message: "${msgs[msgs.length - 1].content}"\n\nReply to them at ${email}.`,
         });
         handed = true;
