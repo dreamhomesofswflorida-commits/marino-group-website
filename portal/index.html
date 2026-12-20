@@ -422,6 +422,7 @@ function renderAgent(){
   const pendingShows = S.data.showings.filter(s=>s.status==="Requested").length;
   const oppN = (S.data.seller_opps||[]).filter(o=>(S.admin||String(o.agent_email||"").toLowerCase()===S.user) && o.status==="New").length;
   const tabs = [["board","Transaction board"],["leads",`Leads${(newLeads+oppN)?` (${newLeads+oppN})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
+  if(S.admin) tabs.splice(tabs.length-1,0,["visitors","Website visitors"]);
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -481,6 +482,10 @@ function renderAgent(){
       <ul class="list">${rs.map(r=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600;color:var(--gold)">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</b> ${esc(r.name)} <span class="small muted">${esc(r.role||"")} ${esc(r.city||"")} · ${esc(r.email||"")}</span><br>${esc(r.body)}</span>
         <span style="white-space:nowrap">${r.approved?`<span class="tag">On website</span> <button class="btn sm" data-rv="${r.id}" data-on="0">Hide</button>`:`<button class="btn sm gold" data-rv="${r.id}" data-on="1">Approve</button>`} <button class="btn sm" data-rvdel="${r.id}">Delete</button></span></li>`).join("") || "<li class='muted small'>No reviews yet. Send happy customers the link above.</li>"}</ul>
       <button class="btn sm" id="copyRv" style="margin-top:10px">Copy review request text</button></div>`;
+  }
+  if(S.tab==="visitors" && S.admin){
+    body = `<div class="row" style="gap:8px;margin-bottom:12px">${[7,30,90].map(n=>`<button class="btn sm${(S.visDays||30)===n?" gold":""}" data-visdays="${n}">Last ${n} days</button>`).join("")}</div><div id="vis" class="muted">Loading visitors…</div>`;
+    setTimeout(loadVisitors,0);
   }
   if(S.tab==="activity"){
     if(!S.activity && sb){ S.activity="loading"; sb.rpc("listing_activity",{p_days:30}).then(({data,error})=>{ S.activity=error?{error:error.message}:(data||[]); render(); }); }
@@ -921,6 +926,27 @@ function contactsCard(d){
 
 /* Deals whose money section shows the seller net sheet only, with no extra calculators. */
 const NET_SHEET_ONLY=new Set(["c0cf075a-0b92-42d0-b702-7b50f6bcad4c"]);
+
+async function loadVisitors(){
+  const el=document.getElementById("vis"); if(!el||!sb) return;
+  document.querySelectorAll("[data-visdays]").forEach(b=>b.onclick=()=>{S.visDays=+b.dataset.visdays;render();});
+  const {data,error}=await sb.rpc("visitor_stats",{p_days:S.visDays||30});
+  if(error){ el.textContent="Couldn't load visitors: "+error.message; return; }
+  const d=data||{}, days=d.by_day||[], max=Math.max(1,...days.map(x=>x.u));
+  const conv=d.visitors?Math.round(1000*(d.leads||0)/d.visitors)/10:0;
+  el.className="";
+  el.innerHTML=`<div class="stats">
+    <div class="stat"><b>${(d.visitors||0).toLocaleString()}</b><span class="small muted">Visitors</span></div>
+    <div class="stat"><b>${(d.views||0).toLocaleString()}</b><span class="small muted">Pages viewed</span></div>
+    <div class="stat"><b>${d.mobile_pct??0}%</b><span class="small muted">On a phone</span></div>
+    <div class="stat"><b>${d.leads||0}</b><span class="small muted">New leads (${conv}% of visitors)</span></div></div>
+   <h3 style="margin:18px 0 8px">Visitors per day</h3>
+   <div style="display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line)">${days.map(x=>`<div title="${esc(x.d)}: ${x.u} visitors, ${x.v} pages" style="flex:1;background:var(--gold,#b8955d);height:${Math.max(3,Math.round(100*x.u/max))}%;border-radius:3px 3px 0 0"></div>`).join("")||'<span class="small muted">No visits yet. Counting started Dec 20, 2026.</span>'}</div>
+   <div class="row" style="gap:24px;align-items:flex-start;margin-top:18px;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px"><h3 style="margin-bottom:6px">Top pages</h3><table class="tbl" style="width:100%">${(d.pages||[]).map(p=>`<tr><td><a href="${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a></td><td style="text-align:right">${p.u}</td></tr>`).join("")}</table></div>
+    <div style="flex:1;min-width:220px"><h3 style="margin-bottom:6px">Where visitors came from</h3><table class="tbl" style="width:100%">${(d.sources||[]).filter(x=>x.src).map(x=>`<tr><td>${esc(x.src)}</td><td style="text-align:right">${x.u}</td></tr>`).join("")}</table></div>
+   </div><p class="small muted" style="margin-top:12px">Counted on our own system: no outside analytics company and nothing personal stored.</p>`;
+}
 function flTitle(p){ p=+p||0; const a=Math.min(p,100000)*5.75/1000 + Math.max(0,Math.min(p,1e6)-100000)*5/1000 + Math.max(0,Math.min(p,5e6)-1e6)*2.5/1000; return Math.round(a); }
 function netSheet(d, price, closing, o){
   price=+price||0; const pct = d.commission_pct!=null ? +d.commission_pct : null;
@@ -1262,5 +1288,6 @@ start();
 <script src="/js/app-back.js?v=2" defer></script>
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#8a8379;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity. Market values, net sheets and payment figures are estimates for planning only, not an appraisal or legal, tax or financial advice. Information is deemed reliable but not guaranteed.</div>
+<script src="/js/track.js" defer></script>
 </body>
 </html>
