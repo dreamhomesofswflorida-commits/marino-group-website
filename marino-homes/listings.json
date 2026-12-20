@@ -1,40 +1,5 @@
 [
  {
-  "id": "226023732",
-  "mls": "226023732",
-  "addr": "298 Castaways St",
-  "city": "Marco Island",
-  "zip": "34145",
-  "county": "Collier",
-  "area": "Marco Island",
-  "kind": "sale",
-  "lat": 25.94448,
-  "lng": -81.73151,
-  "approx": false,
-  "price": 3350000,
-  "beds": 4,
-  "bedLabel": "4",
-  "baths": 3,
-  "sqft": 2853,
-  "type": "Single-family",
-  "year": 2026,
-  "lot": "0.22 acres",
-  "hoa": 0,
-  "order": 11,
-  "status": "Active",
-  "feats": [
-   "Pool",
-   "No HOA",
-   "New construction",
-   "Impact windows"
-  ],
-  "photos": [
-   "/listings/img/64842809.jpg"
-  ],
-  "broker": "Waterfront Realty Group Inc",
-  "desc": "Discover this spectacular modern mid-century estate in the highly desirable Marco Island area. Situated on a private, fully fenced 0.22-acre homesite, this custom-built home offers over 6,520 total square feet of living and entertaining space. It features 4 spacious bedrooms, 3 full bathrooms, and a chef-inspired gourmet kitchen. From the 10-foot French entry doors to the expansive impact-resistant windows, every element creates a seamless connection between indoor and outdoor living."
- },
- {
   "id": "226028677",
   "mls": "226028677",
   "addr": "6005 Star Grass Ln",
