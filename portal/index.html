@@ -930,7 +930,7 @@ function netSheet(d, price, closing, o){
     ["Buyer's agent pay", bpct ? Math.round(price*bpct/100) : 0, bpct?`${bpct}%${o&&o.buyer_broker_pct!=null?", as the offer asks":""}`:""],
     ["Documentary stamp tax (0.70%)", Math.round(price*0.007)],
     ["Owner's title insurance", flTitle(price)],
-    ["Title, closing and recording fees (estimate)", 750],
+    ["Title, closing and recording fees (estimate)", 550],
     ["Last year's tax bill, if still unpaid at closing", d.taxes_due ? Math.round(+d.taxes_due) : 0, d.taxes_due?"paying it early gives a small discount":""],
     ["Property taxes for this year so far", d.annual_tax ? Math.round(+d.annual_tax*doy/365) : null, d.annual_tax?`${doy} days of ${money(d.annual_tax)}`:"added by your agent"],
     ["Mortgage payoff", d.payoff!=null ? +d.payoff : null, d.payoff!=null?"":"added by your agent"],
