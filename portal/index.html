@@ -469,7 +469,7 @@ function renderAgent(){
         <td>${S.admin?`<select data-leadagent="${l.id}" style="min-width:130px;margin-bottom:6px" title="Assign to agent"><option value="">Unassigned</option>${S.data.team.filter(a=>a.active!==false).map(a=>`<option value="${esc(a.email)}" ${(l.agent_email||"").toLowerCase()===a.email.toLowerCase()?"selected":""}>${esc(a.full_name)}</option>`).join("")}</select><br>`:""}<select data-leadstatus="${l.id}" style="min-width:130px">${LEAD_STATUS.map(x=>`<option ${x===l.status?"selected":""}>${x}</option>`).join("")}</select>
           ${l.est_low?`<div class="small muted">${money(l.est_low)}–${money(l.est_high)}</div>`:""}${l.cma_url?`<div class="small"><a href="${esc(l.cma_url)}" target="_blank">CMA</a></div>`:""}</td>
         <td style="white-space:nowrap">${l.phone?`<a class="btn sm" href="tel:${esc(l.phone.replace(/\D/g,""))}">Call</a> <a class="btn sm" href="${smsLink(l.phone,`Hi ${l.name.split(" ")[0]}, this is ${agentOf(S.user).full_name} with Marino Group. ` + ({investor:"Thanks for your investor profile. Are you ready to buy now? I can send you deals that fit today.",homeowner:`Thanks for tracking ${(l.address||"your home").split(",")[0]} with us. Want a precise value with this month's sales?`,seller:`I'm preparing your home value report for ${(l.address||"your home").split(",")[0]}. Any upgrades I should know about?`}[l.lead_type||"seller"] || "Thanks for reaching out! When is a good time to talk?"))}">Text</a>`:""}
-          <button class="btn sm" data-leadedit="${l.id}">Value</button></td></tr>`}).join("") || "<tr><td colspan=6 class='muted'>No leads yet.</td></tr>"}
+          <button class="btn sm" data-leadedit="${l.id}">Value</button>${l.email?` <button class="btn sm gold" data-leadportal="${l.id}" title="Create this customer's portal from the lead">${S.data.deals.some(d=>(d.client_email||"").toLowerCase()===String(l.email).toLowerCase())?"Open portal":"Start portal"}</button>`:""}</td></tr>`}).join("") || "<tr><td colspan=6 class='muted'>No leads yet.</td></tr>"}
       </table></div>${reportPart}
       ${S.lg==="all"||S.lg==="buyer"?`<div class="card" style="margin-top:20px"><h2 style="font-size:22px">Buyers' saved searches and homes</h2>
       <ul class="list">${S.data.saved_searches.map(x=>`<li><span class="grow">${esc(x.email||"")} · <b style="font-weight:600">${esc(x.name||"Search")}</b><br><span class="small muted">Alerts ${esc(x.frequency)} · ${Object.entries(x.criteria||{}).filter(([k,v])=>v&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>esc(k)+": "+esc(Array.isArray(v)?v.join(", "):v&&typeof v==="object"?Object.entries(v).map(([a,b])=>a+" "+b).join(", "):v)).join(" · ")}</span></span><span class="small muted">${fmt(String(x.created_at).slice(0,10))}</span></li>`).join("") || "<li class='muted small'>No saved searches yet.</li>"}
@@ -566,6 +566,18 @@ function renderAgent(){
   document.querySelectorAll("[data-showok]").forEach(b=>b.onclick=()=>setShowing(S.data.showings.find(s=>s.id===b.dataset.showok),"Confirmed"));
   document.querySelectorAll("[data-showno]").forEach(b=>b.onclick=()=>setShowing(S.data.showings.find(s=>s.id===b.dataset.showno),"Declined"));
   document.querySelectorAll("[data-lt]").forEach(b=>b.onclick=()=>{S.lt=b.dataset.lt;render();});
+  // Lead -> customer portal: one click creates the deal (stage Lead) for the assigned agent; the agent then sends the invite personally.
+  document.querySelectorAll("[data-leadportal]").forEach(b=>b.onclick=async()=>{
+    const l = S.data.leads.find(x=>x.id===b.dataset.leadportal); if(!l||!l.email) return;
+    const em = String(l.email).trim().toLowerCase();
+    const ex = S.data.deals.find(d=>(d.client_email||"").toLowerCase()===em);
+    if(ex){ openDeal(ex.id); return; }
+    const g = webGroup(l);
+    const row = {address:l.address || `Home search · ${l.name||em}`, side: g==="seller"?"seller":"buyer", stage:"Lead",
+      client_name:l.name||null, client_email:em, agent_email:(S.admin && l.agent_email) ? l.agent_email.toLowerCase() : S.user, price:null, partner_emails:[]};
+    try{ const deal = await db.insert("deals",row); await loadAll(); render(); openDeal(deal.id);
+      toast("Customer portal created. Use \"Copy customer invite\" to send it personally."); }catch(e){ toast("Could not create: "+e.message); }
+  });
   document.querySelectorAll("[data-rv]").forEach(b=>b.onclick=async()=>{ const r=S.data.reviews.find(x=>x.id===b.dataset.rv); try{ await db.update("reviews",r.id,{approved:b.dataset.on==="1"}); r.approved=b.dataset.on==="1"; render(); toast(r.approved?"Review is on the website":"Review hidden"); }catch(e){toast(e.message);} });
   document.querySelectorAll("[data-rvdel]").forEach(b=>b.onclick=async()=>{ if(!confirm("Delete this review?")) return; try{ await db.remove("reviews",b.dataset.rvdel); S.data.reviews=S.data.reviews.filter(x=>x.id!==b.dataset.rvdel); render(); }catch(e){toast(e.message);} });
   if($("#copyRv")) $("#copyRv").onclick=()=>{ const m=`Thank you for trusting Marino Group! Would you share a quick review of your experience? It takes one minute: ${location.origin}/reviews/#write — ${agentOf(S.user).full_name}`; navigator.clipboard?.writeText(m).then(()=>toast("Copied. Paste it in a text or email."),()=>prompt("Copy:",m)); };
