@@ -353,7 +353,7 @@ const AREAS=["Naples","Golden Gate Estates","Marco Island","Bonita Springs","Est
 const slug=a=>a.toLowerCase().replace(/ /g,"-");
 const FEATS=["Waterfront","Gulf access","No bridges to Gulf","Pool","No HOA","New construction","1+ acre lot"];
 const TEAM=[["Jorge Marino","Team lead · Naples, FL","jorge"],["Mariam Leon","Naples, FL","mariam"],["Kota Olivera","Cape Coral & Port Charlotte","kota"],
- ["Maria R. Ramos","Naples, FL","maria"],["Yailyn Socarras","Naples, FL","yailyn"],["Tima Azimova","Naples, FL","tima"],["Darlyn Marino","Naples, FL","darlyn"],
+ ["Maria R. Ramos","Naples, FL","maria"],["Yailyn Socarras","Naples, FL","yailyn"],["Tima Azimova","Naples, FL","tima"],["Darlyn Marino","Transaction Coordinator · Naples, FL","darlyn"],
  ["Alex Guzman","Naples, FL","alex"],["Anabel Ledesma","Estero, Fort Myers & Lehigh Acres","anabel"],["Norma Garza","Naples, FL","norma"]];
 
 /* navigation */
@@ -396,7 +396,7 @@ $("#aisf").addEventListener("submit",async e=>{e.preventDefault();
   btn.disabled=false;});
 
 /* team */
-$("#team").innerHTML=TEAM.map(([n,r,img])=>`<div class="item"><img src="/img/t-${img}.jpg" alt="" loading="lazy"><div class="grow"><b>${n}</b><span class="small muted">Realtor® · ${r}</span></div>
+$("#team").innerHTML=TEAM.map(([n,r,img])=>`<div class="item"><img src="/img/t-${img}.jpg" alt="" loading="lazy"><div class="grow"><b>${n}</b><span class="small muted">${r.startsWith("Transaction")?"":"Realtor® · "}${r}</span></div>
   <button class="pill" data-agent="${n}" aria-label="Message ${n}" style="background:none;cursor:pointer"><svg class="ico"><use href="#i-chat"/></svg></button></div>`).join("");
 $("#team").addEventListener("click",e=>{const b=e.target.closest("[data-agent]"); if(!b) return;
   $("#c-topic").value="Something else"; topic(); $("#c-msg").value=`Hi, I'd like to talk with ${b.dataset.agent}.`; go("contact");});

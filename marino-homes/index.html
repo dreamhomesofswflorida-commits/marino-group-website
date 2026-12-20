@@ -333,7 +333,7 @@ const store = { get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; 
 /* ---------- website content ---------- */
 const AREAS = ["Naples","Golden Gate Estates","Marco Island","Bonita Springs","Estero","Fort Myers","Lehigh Acres","Cape Coral","Port Charlotte"];
 const TEAM = [["Jorge Marino","Team lead · Naples","jorge"],["Mariam Leon","Naples","mariam"],["Kota Olivera","Cape Coral & Port Charlotte","kota"],["Maria R. Ramos","Naples","maria"],["Yailyn Socarras","Naples","yailyn"],
-  ["Tima Azimova","Naples","tima"],["Darlyn Marino","Naples","darlyn"],["Alex Guzman","Naples","alex"],["Anabel Ledesma","Estero, Fort Myers & Lehigh Acres","anabel"],["Norma Garza","Naples","norma"]];
+  ["Tima Azimova","Naples","tima"],["Darlyn Marino","Transaction Coordinator · Naples","darlyn"],["Alex Guzman","Naples","alex"],["Anabel Ledesma","Estero, Fort Myers & Lehigh Acres","anabel"],["Norma Garza","Naples","norma"]];
 const STEPS = [["Selling consultation","We learn your goals, timing, and what matters most, then build a plan around them."],["Pricing strategy","We price from current market conditions and real comparable sales, so your home sells for the most it can."],
   ["Marketing strategy","Professional photos, MLS, social media, and our agents' buyer network, in English, Spanish, and Russian."],["Preparing your home","Decluttering, curb appeal, and small fixes that make the best first impression."],
   ["Negotiating the contract","We review every offer with you: price, deposit, financing, inspections, and closing date."],["Managing to closing","We handle the timeline from accepted offer to keys and keep you updated the way you prefer."]];
@@ -350,7 +350,7 @@ const FAQ = [["How do I list my home with Marino Group?","Call, text, or fill ou
   ["What languages do you speak?","Our team speaks English, Spanish, and Russian, so you can work with us in the language you are most comfortable with."]];
 const LINKS = [["Commercial properties","Retail, office, industrial, multifamily 5+ and land","#commercial"],["New home models","Pick a model; we help with the lot, financing and build","#build"],["Customer Portal","Track your purchase or sale","/portal/"],["Marino Showings","For agents: get showings and open houses covered","/showings/"],["Agent Store","Signs, posts and open-house gear, installed for you","/#store"],
   ["Wooden Concept","Custom kitchens, closets and renovations","/woodenconcept/"],["Marino Design","AI virtual staging","/marinodesign/"],["Area guides","Nine Southwest Florida towns","/areas/"],["Facebook","Follow Marino Group","https://www.facebook.com/DreamhomeRealty239/"]];
-$("#team").innerHTML = TEAM.map(([n,r,i])=>`<div class="row"><img src="/img/t-${i}.jpg" alt="" loading="lazy"><div class="g"><b>${n}</b><small>Realtor® · ${r}</small></div><button class="btn sm" data-agent="${n}">Message</button></div>`).join("");
+$("#team").innerHTML = TEAM.map(([n,r,i])=>`<div class="row"><img src="/img/t-${i}.jpg" alt="" loading="lazy"><div class="g"><b>${n}</b><small>${r.startsWith("Transaction")?"":"Realtor® · "}${r}</small></div><button class="btn sm" data-agent="${n}">Message</button></div>`).join("");
 $("#areas").innerHTML = AREAS.map(a=>`<button class="chip" data-area="${a}">${a}</button>`).join("");
 $("#steps").innerHTML = STEPS.map(([t,d],i)=>`<div class="row"><span class="num">${i+1}</span><div class="g"><b>${t}</b><small>${d}</small></div></div>`).join("");
 $("#reviews").innerHTML = REVIEWS.map(([q,c])=>`<div class="quote">"${esc(q)}"<cite>${esc(c)}</cite></div>`).join("");
