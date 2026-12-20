@@ -302,21 +302,30 @@ function renderLogin(){
     <p class="small muted" style="margin-top:18px">Questions? Call ${OFFICE.phone}</p>
   </div>`;
   if(LIVE){
+    let sending = false;
     $("#loginForm").onsubmit = async e=>{
       e.preventDefault();
+      if(sending) return;            // one code per request: a second tap would send a 2nd code and cancel the 1st
+      sending = true;
+      const btn = $("#loginForm button"); if(btn){ btn.disabled = true; btn.textContent = "Sending your code…"; }
       const email = $("#em").value.trim();
       const {data:res, error} = await sb.functions.invoke("portal-login", {body:{email}});
-      if(error || res?.error) return toast(res?.error || "Could not send the code. Please try again.");
-      $("#loginForm").innerHTML = `<p>We emailed <b>${esc(email)}</b>. Tap the sign-in link, or type the code from that email here (easiest in the Marino Homes app):</p>
+      if(error || res?.error){ sending = false; if(btn){ btn.disabled = false; btn.textContent = "Email me a sign-in code"; } return toast(res?.error || "Could not send the code. Please try again."); }
+      $("#loginForm").innerHTML = `<p>We emailed <b>${esc(email)}</b>. Tap the sign-in link, or type the code from that email here. If you got more than one email, use the newest one only.</p>
         <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:4px;text-align:center;font-size:20px">
         <button id="otpGo" class="btn gold" type="button" style="margin-top:12px;width:100%;justify-content:center">Sign in</button>`;
+      let checking = false;
       $("#otpGo").onclick = async ()=>{
+        if(checking) return;
         const token = $("#otp").value.replace(/\D/g,"");
         if(token.length<6) return toast("Enter the code from the email");
+        checking = true; $("#otpGo").disabled = true; $("#otpGo").textContent = "Signing in…";
         const {error:e2} = await sb.auth.verifyOtp({email, token, type:"email"});
-        if(e2) return toast("That code did not work. Check the newest email and try again.");
+        if(e2){ checking = false; $("#otpGo").disabled = false; $("#otpGo").textContent = "Sign in";
+          return toast("That code did not work. Use the code in the newest email, or tap the link in it."); }
         location.reload();
       };
+      $("#otp").addEventListener("keydown", ev=>{ if(ev.key==="Enter"){ ev.preventDefault(); $("#otpGo").click(); } });
     };
   } else {
     document.querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{
