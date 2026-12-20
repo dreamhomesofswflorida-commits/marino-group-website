@@ -333,7 +333,9 @@ function render(){
 }
 
 
-/* ---------- Seller opportunities (weekly report -> agents) ---------- */
+/* ---------- Leads from the weekly report (seller + buyer) -> agents ---------- */
+const oppSide = o => o.opp_type==="Bank-owned / auction" ? "Buyer" : "Seller";
+const oppStatusLabel = x => x==="Listing signed" ? "Signed (listing or buyer agreement)" : x;
 const OPP_STATUS = ["New","Contacted","Appointment set","Listing signed","Not interested","Skipped"];
 const OPP_NOTE = "Title, liens and condition must be checked before any bid. Confirm with the broker how owners in foreclosure may be approached.";
 const myOpps = () => (S.data.seller_opps||[]).filter(o => S.admin || String(o.agent_email||"").toLowerCase()===S.user);
@@ -342,14 +344,14 @@ function oppsBanner(){
   const n = oppsUnseen().length;
   if(!n) return "";
   return `<div class="card" style="border:2px solid var(--gold);margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-    <div><b style="font-size:18px">You have ${n} new seller opportunit${n===1?"y":"ies"} this week</b><br><span class="small muted">Foreclosures, tax deeds, for sale by owner and bank-owned homes in your area.</span></div>
+    <div><b style="font-size:18px">You have ${n} new lead${n===1?"":"s"} this week</b><br><span class="small muted">Seller leads (foreclosures, tax deeds, for sale by owner) and buyer leads (bank-owned and auction homes) in your area.</span></div>
     <button class="btn gold" data-tab="opps">Open my list</button></div>`;
 }
 function oppsTab(){
   const all = myOpps();
   const weeks = [...new Set(all.map(o=>o.week_added))].sort().reverse();
-  S.oppWeek = S.oppWeek || "all"; S.oppStatus = S.oppStatus || "open"; S.oppAgent = S.oppAgent || "all";
-  let rows = all.filter(o => (S.oppWeek==="all" || o.week_added===S.oppWeek)
+  S.oppWeek = S.oppWeek || "all"; S.oppStatus = S.oppStatus || "open"; S.oppAgent = S.oppAgent || "all"; S.oppSide = S.oppSide || "all";
+  let rows = all.filter(o => (S.oppSide==="all" || oppSide(o)===S.oppSide) && (S.oppWeek==="all" || o.week_added===S.oppWeek)
     && (S.oppStatus==="all" || (S.oppStatus==="open" ? !["Not interested","Skipped","Listing signed"].includes(o.status) : o.status===S.oppStatus))
     && (!S.admin || S.oppAgent==="all" || (S.oppAgent==="none" ? !o.agent_email : String(o.agent_email||"").toLowerCase()===S.oppAgent)));
   const rank = o => (o.status==="New"?0:1)*10 + (o.screen==="LOOK"?0:1);
@@ -366,34 +368,37 @@ function oppsTab(){
       if(h.includes("Appointment set")||["Appointment set","Listing signed"].includes(o.status)) r.ap++;
       if(o.status==="Listing signed") r.l++; });
     score = `<div class="card" style="margin-bottom:16px"><h3 style="font-size:18px">Scorecard by agent</h3>
-      <table><tr><th>Agent</th><th>Assigned</th><th>Still new</th><th>Contacted</th><th>Appointments</th><th>Listings signed</th></tr>
-      ${Object.entries(by).sort((a,b)=>nameOf(a[0]).localeCompare(nameOf(b[0]))).map(([k,r])=>`<tr><td>${esc(k==="none"?"Not assigned":nameOf(k))}</td><td>${r.a}</td><td>${r.n}</td><td>${r.c}</td><td>${r.ap}</td><td>${r.l}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No properties yet.</td></tr>`}</table></div>`;
+      <table><tr><th>Agent</th><th>Assigned</th><th>Still new</th><th>Contacted</th><th>Appointments</th><th>Signed</th></tr>
+      ${Object.entries(by).sort((a,b)=>nameOf(a[0]).localeCompare(nameOf(b[0]))).map(([k,r])=>`<tr><td>${esc(k==="none"?"Not assigned":nameOf(k))}</td><td>${r.a}</td><td>${r.n}</td><td>${r.c}</td><td>${r.ap}</td><td>${r.l}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">No leads yet.</td></tr>`}</table></div>`;
   }
   const typeTag = t => ({"Foreclosure sale":"Foreclosure","Tax deed":"Tax deed","New filing":"New filing","FSBO":"For sale by owner","Bank-owned / auction":"Bank-owned / auction"}[t]||t);
-  return `${score}<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">Seller opportunities${S.admin?"":" for you"}</h2>
+  return `${score}<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="font-size:22px">${S.admin?"Leads":"Your leads"}</h2>
       <span class="small muted">Added every Tuesday from the weekly report · Marino Group by Jorge Marino LLC, brokered by Waterfront Realty Group, Inc.</span></div>
     <p class="small" style="margin:8px 0;padding:10px 12px;background:var(--sunk,#f4efe6);border-radius:10px"><b>${OPP_NOTE}</b> Contact owners personally only, never by mass text or email, and check the Do Not Call list first. LOOK / SKIP is a quick screen from the numbers, not investment advice.</p>
     <div class="row" style="flex-wrap:wrap;gap:8px;margin:10px 0">
+      <label class="small">Lead <select id="oppSide"><option value="all">Seller and buyer</option><option value="Seller" ${S.oppSide==="Seller"?"selected":""}>Seller leads</option><option value="Buyer" ${S.oppSide==="Buyer"?"selected":""}>Buyer leads</option></select></label>
       <label class="small">Week <select id="oppWeek"><option value="all">All weeks</option>${weeks.map(w=>`<option value="${w}" ${S.oppWeek===w?"selected":""}>Week of ${fmt(w)}</option>`).join("")}</select></label>
-      <label class="small">Status <select id="oppStatus"><option value="open" ${S.oppStatus==="open"?"selected":""}>Open</option><option value="all" ${S.oppStatus==="all"?"selected":""}>All</option>${OPP_STATUS.map(x=>`<option ${S.oppStatus===x?"selected":""}>${x}</option>`).join("")}</select></label>
+      <label class="small">Status <select id="oppStatus"><option value="open" ${S.oppStatus==="open"?"selected":""}>Open</option><option value="all" ${S.oppStatus==="all"?"selected":""}>All</option>${OPP_STATUS.map(x=>`<option value="${x}" ${S.oppStatus===x?"selected":""}>${oppStatusLabel(x)}</option>`).join("")}</select></label>
       ${S.admin?`<label class="small">Agent <select id="oppAgent"><option value="all">Everyone</option><option value="none" ${S.oppAgent==="none"?"selected":""}>Not assigned</option>${agents.map(a=>`<option value="${esc(a.email.toLowerCase())}" ${S.oppAgent===a.email.toLowerCase()?"selected":""}>${esc(a.full_name)}</option>`).join("")}</select></label>`:""}
       <span class="small muted">${rows.length} of ${all.length}</span>
     </div>
-    <div style="overflow-x:auto"><table><tr><th>Property</th><th>Type</th><th>Numbers</th><th>Screen</th>${S.admin?"<th>Agent</th>":""}<th>Status</th><th>Your note</th></tr>
+    <div style="overflow-x:auto"><table><tr><th>Property</th><th>Lead</th><th>Type</th><th>Numbers</th><th>Screen</th>${S.admin?"<th>Agent</th>":""}<th>Status</th><th>Your note</th></tr>
     ${rows.map(o=>`<tr data-opp="${o.id}">
       <td><b>${esc(o.address)}</b>${o.city?`<br><span class="small muted">${esc(o.city)}</span>`:""}<br><span class="small muted">Added week of ${fmt(o.week_added)}${o.last_seen_week&&o.last_seen_week!==o.week_added?` · still listed ${fmt(o.last_seen_week)}`:""}</span>${o.source_url?`<br><a class="small" href="${esc(o.source_url)}" target="_blank" rel="noopener">Listing / source</a>`:""}</td>
+      <td><b>${oppSide(o)}</b></td>
       <td><span class="tag">${esc(typeTag(o.opp_type))}</span>${o.sale_date?`<br><span class="small">${o.opp_type==="FSBO"?"":"Sale "}${fmt(o.sale_date)}</span>`:""}</td>
       <td class="small">${o.key_amount?`${esc(o.key_label||"Amount")}: <b>${money(o.key_amount)}</b>`:esc(o.key_label||"")}${o.est_value?`<br>Est. value: ${money(o.est_value)}`:""}${o.key_amount&&o.est_value?`<br><span class="muted">${Math.round(o.key_amount/o.est_value*100)}% of value</span>`:""}</td>
       <td class="small">${o.screen?`<b style="color:${o.screen==="LOOK"?"var(--ok,#2e7d32)":"var(--muted)"}">${o.screen}</b>`:""}${o.screen_reason?`<br>${esc(o.screen_reason)}`:""}</td>
       ${S.admin?`<td><select data-oppagent="${o.id}"><option value="">Not assigned</option>${agents.map(a=>`<option value="${esc(a.email.toLowerCase())}" ${String(o.agent_email||"").toLowerCase()===a.email.toLowerCase()?"selected":""}>${esc(a.full_name)}</option>`).join("")}</select></td>`:""}
-      <td><select data-oppstatus="${o.id}">${OPP_STATUS.map(x=>`<option ${o.status===x?"selected":""}>${x}</option>`).join("")}</select>${o.status_at?`<br><span class="small muted">${dt(o.status_at)}</span>`:""}
-        ${(o.history||[]).length?`<details class="small"><summary>History</summary>${(o.history||[]).map(h=>`<div>${dt(h.at)} · ${esc(h.s)}</div>`).join("")}</details>`:""}</td>
+      <td><select data-oppstatus="${o.id}">${OPP_STATUS.map(x=>`<option value="${x}" ${o.status===x?"selected":""}>${oppStatusLabel(x)}</option>`).join("")}</select>${o.status_at?`<br><span class="small muted">${dt(o.status_at)}</span>`:""}
+        ${(o.history||[]).length?`<details class="small"><summary>History</summary>${(o.history||[]).map(h=>`<div>${dt(h.at)} · ${esc(oppStatusLabel(h.s))}</div>`).join("")}</details>`:""}</td>
       <td><textarea data-oppnote="${o.id}" rows="2" style="min-width:160px" placeholder="Called, left message…">${esc(o.agent_note||"")}</textarea></td>
-    </tr>`).join("") || `<tr><td colspan="${S.admin?7:6}" class="muted">Nothing here${all.length?" with these filters":" yet. New properties arrive every Tuesday"}.</td></tr>`}
+    </tr>`).join("") || `<tr><td colspan="${S.admin?8:7}" class="muted">Nothing here${all.length?" with these filters":" yet. New leads arrive every Tuesday"}.</td></tr>`}
     </table></div></div>`;
 }
 async function bindOpps(){
   const re = ()=>render();
+  if($("#oppSide")) $("#oppSide").onchange = e=>{S.oppSide=e.target.value;re();};
   if($("#oppWeek")) $("#oppWeek").onchange = e=>{S.oppWeek=e.target.value;re();};
   if($("#oppStatus")) $("#oppStatus").onchange = e=>{S.oppStatus=e.target.value;re();};
   if($("#oppAgent")) $("#oppAgent").onchange = e=>{S.oppAgent=e.target.value;re();};
@@ -414,7 +419,7 @@ function renderAgent(){
   const newLeads = S.data.leads.filter(l=>l.status==="New").length;
   const pendingShows = S.data.showings.filter(s=>s.status==="Requested").length;
   const oppN = (S.data.seller_opps||[]).filter(o=>(S.admin||String(o.agent_email||"").toLowerCase()===S.user) && o.status==="New").length;
-  const tabs = [["board","Transaction board"],...((S.admin||myOpps().length)?[["opps",`Seller opportunities${oppN?` (${oppN})`:""}`]]:[]),["leads",`Leads${newLeads?` (${newLeads})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
+  const tabs = [["board","Transaction board"],...((S.admin||myOpps().length)?[["opps",`Leads${oppN?` (${oppN})`:""}`]]:[]),["leads",`Website leads${newLeads?` (${newLeads})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
