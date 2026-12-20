@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Closing Cost & Net Sheet Calculators | Marino Homes</title>
+<meta name="description" content="Free Southwest Florida real estate calculators: seller net sheet, sell to net, compare offers, buyer cash to close, monthly payment, affordability, rent vs buy and title insurance quote.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/img/marino_logo_transparent_gold.png">
+<link rel="apple-touch-icon" href="/img/app/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fff;--soft:#f5f6f4;--fg:#131512;--muted:#6c716b;--line:#e9ebe7;--green:#b6ea52;--green-ink:#4a7a0c;--on-green:#16240a;--neg:#a33a2a;
+--display:"Jost","Futura","Century Gothic",Arial,sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#10120f;--soft:#1a1d18;--fg:#eef1ec;--muted:#9aa197;--line:#272b24;--green-ink:#b6ea52;--neg:#ef8b78;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+.bar{height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:10}
+.brand{text-decoration:none;font:400 18px var(--display);letter-spacing:.22em;white-space:nowrap}.brand b{font-weight:500;color:var(--green-ink)}
+.bar a.call{font-weight:600;color:var(--green-ink);text-decoration:none;font-size:14px}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--green-ink);font-weight:600}
+.title{font-size:clamp(26px,4vw,36px);margin:6px 0 6px}.sub{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px 0 18px;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 15px;cursor:pointer;white-space:nowrap;font-size:14px}
+.tabs button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--soft);border-radius:16px;padding:18px}
+.panel h2{font-size:20px;margin-bottom:4px}.panel .sub{font-size:13px;margin-bottom:12px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:10px 0 0}
+label.f input,label.f select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+details.adv{margin-top:14px;font-size:14px}details.adv summary{cursor:pointer;color:var(--green-ink);font-weight:600}
+.out h2{font-size:22px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top;font-size:14px}
+td:first-child,th:first-child{text-align:left}th{font-weight:600;font-size:13px}
+td small{display:block;color:var(--muted);font-size:12px}
+tr.total td{font-weight:600;font-size:16px;border-bottom:2px solid var(--fg)}
+tr.sec td{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:16px}
+.neg{color:var(--neg)}
+.big{font:500 clamp(30px,5vw,42px) var(--display);color:var(--green-ink);margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 15px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn.go{background:var(--green);color:var(--on-green);border-color:var(--green);font-weight:600}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.offer{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}.offer b{font-size:13px}
+.fine{font-size:12px;color:var(--muted);margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+@media print{.bar,.tabs,.panel,.actions,.fine a{display:none!important}.grid{display:block}body{font-size:12px}}
+</style>
+</head>
+<body>
+<header class="bar"><a class="brand" href="/marino-homes/">MARINO <b>HOMES</b></a><a class="call" href="tel:+12397762393">(239) 776-2393</a></header>
+<main class="wrap">
+  <div class="eyebrow">Free calculators</div>
+  <h1 class="title">Know your numbers before you sign.</h1>
+  <p class="sub">Closing costs, net proceeds and monthly payments for Southwest Florida, using Florida's title insurance rates and taxes.</p>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="grid"><section class="panel" id="form"></section><section class="out" id="out"></section></div>
+  <p class="fine">Marino Homes by Marino Group · Jorge Marino LLC · Brokered by Waterfront Realty Group, Inc. · Equal Housing Opportunity.<br>These figures are estimates for planning only, not an appraisal, a loan offer or legal, tax or financial advice. Your final numbers come from the title company's closing statement and your lender. <a href="/portal/">Customer Portal</a></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const money=(n,neg)=>{const v=Math.round(Math.abs(n)).toLocaleString("en-US");return (neg||n<0?"−$":"$")+v};
+const pct=n=>(+n).toLocaleString("en-US",{maximumFractionDigits:3})+"%";
+const num=v=>{const n=parseFloat(String(v).replace(/[$,%\s]/g,""));return isFinite(n)?n:0};
+
+/* Florida promulgated owner's title premium */
+function ownerPremium(p){ if(p<=0) return 0;
+  const tiers=[[100000,5.75],[1000000,5.00],[5000000,2.50],[10000000,2.25],[Infinity,2.00]];
+  let prev=0,t=0; for(const [cap,r] of tiers){ const amt=Math.min(p,cap)-prev; if(amt<=0) break; t+=amt/1000*r; prev=cap; }
+  return Math.max(100,t); }
+/* Lender's policy issued with an owner's policy: $25 plus common endorsements (ALTA 9 at 10% of the premium on the loan, 8.1 and 4.1/5.1 at $25 each) */
+function lenderPolicy(loan,price){ if(loan<=0) return 0; return 25 + 0.10*ownerPremium(loan) + 25 + 25; }
+function lenderOnly(loan){ return loan>0 ? ownerPremium(loan) + 0.10*ownerPremium(loan) + 50 : 0; }
+function pmt(loan,rate,years){ const r=rate/100/12,n=years*12; if(loan<=0) return 0; return r? loan*r/(1-Math.pow(1+r,-n)) : loan/n; }
+function dayOfYear(d){ const s=new Date(d.getFullYear(),0,0); return Math.floor((d-s)/864e5); }
+
+const DEF={ fees:550 };
+const TABS={
+ seller:{name:"Seller net sheet",title:"What will I walk away with?",sub:"Your money at closing after commissions, taxes and payoff.",
+  fields:[["price","Sale price","489000"],["listPct","Listing agent commission %","3"],["buyerPct","Buyer's agent pay %","3"],["payoff","Mortgage payoff","0"],["close","Closing date","",'date'],["tax","Annual property tax bill","3900"],
+   ["@adv"],["unpaid","Last year's tax bill, if still unpaid","0"],["credit","Credit to buyer's closing costs","0"],["fees","Title, closing and recording fees",DEF.fees],["hoa","HOA estoppel and transfer fees","0"],["repairs","Repairs, home warranty, other","0"],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller (usual in Collier and Lee)|buyer=Buyer']],
+  run:v=>{ const r=sellerNet(v); return `<h2>You walk away with about</h2><div class="big">${money(r.net)}</div>`+tbl(r.rows,"Sale price",v.price); }},
+ net:{name:"Sell to net",title:"What price do I need?",sub:"Tell us what you want to walk away with and we'll find the sale price.",
+  fields:[["want","I want to walk away with","400000"],["listPct","Listing agent commission %","3"],["buyerPct","Buyer's agent pay %","3"],["payoff","Mortgage payoff","0"],["close","Closing date","",'date'],["tax","Annual property tax bill","3900"],["@adv"],["unpaid","Last year's tax bill, if still unpaid","0"],["credit","Credit to buyer's closing costs","0"],["fees","Title, closing and recording fees",DEF.fees],["hoa","HOA estoppel and transfer fees","0"],["repairs","Repairs, home warranty, other","0"],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller|buyer=Buyer']],
+  run:v=>{ let lo=0,hi=Math.max(50000,v.want*2+v.payoff*2); for(let i=0;i<80;i++){ const m=(lo+hi)/2; sellerNet({...v,price:m}).net<v.want?lo=m:hi=m; } const p=Math.ceil(hi/100)*100; const r=sellerNet({...v,price:p});
+   return `<h2>List or sell for at least</h2><div class="big">${money(p)}</div><p class="sub">That leaves you about ${money(r.net)}.</p>`+tbl(r.rows,"Sale price",p); }},
+ offers:{name:"Compare offers",title:"Which offer nets me the most?",sub:"Line up to three offers side by side. The highest price isn't always the best.",
+  fields:[["listPct","Listing agent commission %","3"],["payoff","Mortgage payoff","0"],["tax","Annual property tax bill","3900"],["unpaid","Last year's tax bill, if still unpaid","0"],["fees","Title, closing and recording fees",DEF.fees],
+   ["@offer1"],["p1","Offer 1 price","479000"],["c1","Seller credit","7000"],["b1","Buyer's agent %","3"],["d1","Closing date","",'date'],["f1","Financing","Conventional",'sel:Cash=Cash|Conventional=Conventional|FHA=FHA|VA=VA'],
+   ["@offer2"],["p2","Offer 2 price",""],["c2","Seller credit","0"],["b2","Buyer's agent %","3"],["d2","Closing date","",'date'],["f2","Financing","Cash",'sel:Cash=Cash|Conventional=Conventional|FHA=FHA|VA=VA'],
+   ["@offer3"],["p3","Offer 3 price",""],["c3","Seller credit","0"],["b3","Buyer's agent %","3"],["d3","Closing date","",'date'],["f3","Financing","Conventional",'sel:Cash=Cash|Conventional=Conventional|FHA=FHA|VA=VA']],
+  run:v=>{ const os=[1,2,3].filter(i=>v["p"+i]>0).map(i=>({i,fin:v["f"+i],date:v["d"+i],r:sellerNet({...v,price:v["p"+i],credit:v["c"+i],buyerPct:v["b"+i],close:v["d"+i],repairs:0,hoa:0,whoTitle:"seller"})}));
+   if(!os.length) return `<p class="sub">Enter at least one offer price.</p>`;
+   const best=os.reduce((a,b)=>b.r.net>a.r.net?b:a);
+   const labels=os[0].r.rows.map(x=>x[0]);
+   let h=`<h2>Offer ${best.i} nets you the most</h2><div class="big">${money(best.r.net)}</div><table><tr><th></th>${os.map(o=>`<th>Offer ${o.i}<small style="font-weight:400;color:var(--muted)">${o.fin}${o.date?" · "+new Date(o.date+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):""}</small></th>`).join("")}</tr>`;
+   h+=`<tr><td>Sale price</td>${os.map(o=>`<td>${money(v["p"+o.i])}</td>`).join("")}</tr>`;
+   labels.forEach((l,k)=>{ h+=`<tr><td>${l}</td>${os.map(o=>{const x=o.r.rows[k];return `<td class="${x[1]?"neg":""}">${x[1]?money(-x[1],1):"—"}</td>`}).join("")}</tr>`; });
+   h+=`<tr class="total"><td>You walk away with</td>${os.map(o=>`<td>${money(o.r.net)}</td>`).join("")}</tr></table><p class="note">Cash offers usually close faster and can't fail on financing or an appraisal. Weigh the deposit, inspection period and closing date too, not just the net.</p>`;
+   return h; }},
+ buyer:{name:"Buyer cash to close",title:"How much cash do I need at closing?",sub:"Down payment plus closing costs and prepaid items.",
+  fields:[["price","Purchase price","485000"],["down","Down payment %","3"],["rate","Interest rate %","6.5"],["years","Loan term (years)","30"],["close","Closing date","",'date'],["tax","Annual property tax (estimate)","5800"],["ins","Homeowners insurance per year","3600"],["flood","Flood insurance per year","0"],
+   ["@adv"],["credit","Seller credit to you","0"],["deposit","Escrow deposit already paid","0"],["lenderFees","Lender fees (origination, appraisal, credit)","1850"],["fees","Title, closing and recording fees",DEF.fees],["insp","Inspection, survey, wind mitigation","1000"],["hoa","HOA application / capital contribution","0"],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller (usual in Collier and Lee)|buyer=Buyer']],
+  run:v=>{ const r=buyerCash(v); return `<h2>Cash you'll need at closing, about</h2><div class="big">${money(r.cash)}</div><div class="kpis"><div class="kpi"><b>${money(r.loan)}</b><span>Loan amount</span></div><div class="kpi"><b>${money(r.monthly)}</b><span>Monthly payment, all in</span></div></div>`+tbl(r.rows,"Down payment",r.dp,true)+`<p class="note">Bring the cash to close by wire or cashier's check. Always call the title company at a number you already know before wiring money; never trust wiring instructions sent by email alone.</p>`; }},
+ monthly:{name:"Monthly payment",title:"What will my home cost each month?",sub:"Principal, interest, taxes, insurance and HOA.",
+  fields:[["price","Home price","485000"],["down","Down payment %","10"],["rate","Interest rate %","6.5"],["years","Loan term (years)","30"],["tax","Annual property tax","5800"],["ins","Homeowners insurance per year","3600"],["flood","Flood insurance per year","0"],["hoa","HOA per month","0"]],
+  run:v=>{ const m=monthlyCost(v); return `<h2>Your monthly payment, about</h2><div class="big">${money(m.total)}</div>`+`<table>${m.rows.map(([l,a])=>`<tr><td>${l}</td><td>${money(a)}</td></tr>`).join("")}<tr class="total"><td>Total per month</td><td>${money(m.total)}</td></tr></table><p class="note">Mortgage insurance is estimated at 0.5% a year when you put down less than 20%. FHA and VA loans price it differently.</p>`; }},
+ afford:{name:"Affordability",title:"How much home can I afford?",sub:"Based on the income and debt limits most lenders use.",
+  fields:[["income","Household income per year","95000"],["debts","Monthly debts (cars, cards, student loans)","500"],["cash","Cash for down payment","30000"],["rate","Interest rate %","6.5"],["years","Loan term (years)","30"],["taxRate","Property tax rate %","1.2"],["insRate","Insurance % of price per year","0.75"],["hoa","HOA per month","0"]],
+  run:v=>{ const moInc=v.income/12; const res=[["Comfortable","36% of income for all debts",.36],["Stretch","43%, the usual lender maximum",.43]].map(([n,d,r])=>{ const room=moInc*r - v.debts; let lo=0,hi=5e6; for(let i=0;i<70;i++){const p=(lo+hi)/2; const dp=Math.min(v.cash*0.97,p); const m=monthlyCost({price:p,down:dp/p*100,rate:v.rate,years:v.years,tax:p*v.taxRate/100,ins:p*v.insRate/100,flood:0,hoa:v.hoa}); m.total<=room?lo=p:hi=p;} const p=Math.floor(lo/1000)*1000; const dp=Math.min(v.cash*0.97,p); return {n,d,p,pay:monthlyCost({price:p,down:dp/p*100,rate:v.rate,years:v.years,tax:p*v.taxRate/100,ins:p*v.insRate/100,flood:0,hoa:v.hoa}).total}; });
+   return `<h2>You can look at homes up to about</h2><div class="big">${money(res[0].p)}</div><div class="kpis">${res.map(x=>`<div class="kpi"><b>${money(x.p)}</b><span>${x.n}: ${x.d}<br>about ${money(x.pay)}/month</span></div>`).join("")}</div><p class="note">About 3% of your cash is held back for closing costs. A pre-approval from a lender confirms the real number. Florida insurance costs vary a lot by age of roof, windows and flood zone, so ask for a quote early.</p><div class="actions"><a class="btn go" href="/mortgage/">Get pre-approved</a></div>`; }},
+ rent:{name:"Rent vs buy",title:"Should I rent or buy?",sub:"Compares what you'd own after a few years each way.",
+  fields:[["years","How many years you'll stay","7"],["rentAmt","Rent per month","2600"],["rentUp","Rent increase per year %","3"],["price","Home price","400000"],["down","Down payment %","10"],["rate","Interest rate %","6.5"],["tax","Annual property tax","4800"],["ins","Insurance per year","3600"],["hoa","HOA per month","0"],["@adv"],["appr","Home value growth per year %","3"],["maint","Upkeep per year % of price","1"],["invest","Investment return per year %","5"],["sell","Cost to sell later %","8"]],
+  run:v=>{ const loan=v.price*(1-v.down/100); const pi=pmt(loan,v.rate,30); const r=v.rate/100/12; let bal=loan, rentCost=0, ownCost=0, rent=v.rentAmt, invested=v.price*v.down/100+v.price*0.03; const pmi=v.down<20?loan*0.005/12:0;
+   for(let m=1;m<=v.years*12;m++){ const own=pi+v.tax/12+v.ins/12+v.hoa+pmi+v.price*Math.pow(1+v.appr/100,(m-1)/12)*v.maint/100/12; const intr=bal*r; bal=Math.max(0,bal-(pi-intr)); ownCost+=own; rentCost+=rent; invested=invested*(1+v.invest/100/12)+Math.max(0,own-rent); if(m%12===0) rent*=1+v.rentUp/100; }
+   const value=v.price*Math.pow(1+v.appr/100,v.years); const ownWorth=value*(1-v.sell/100)-bal; const better=ownWorth>invested;
+   return `<h2>After ${v.years} years, ${better?"buying":"renting"} leaves you ahead by about</h2><div class="big">${money(Math.abs(ownWorth-invested))}</div><div class="kpis"><div class="kpi"><b>${money(ownWorth)}</b><span>Buying: your equity after selling costs</span></div><div class="kpi"><b>${money(invested)}</b><span>Renting: your savings if you invest the down payment and the monthly difference</span></div><div class="kpi"><b>${money(pi+v.tax/12+v.ins/12+v.hoa+pmi)}</b><span>Owning, first month (before upkeep)</span></div><div class="kpi"><b>${money(v.rentAmt)}</b><span>Renting, first month</span></div></div><p class="note">The longer you stay, the more buying tends to win, because selling and closing costs get spread over more years.</p>`; }},
+ title:{name:"Title insurance quote",title:"What does title insurance cost?",sub:"Florida sets title insurance rates by law, so this is the same at every title company.",
+  fields:[["price","Purchase price","485000"],["loan","Loan amount","470450"],["fees","Settlement, search and recording fees",DEF.fees],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller (usual in Collier and Lee)|buyer=Buyer (usual in Sarasota and Charlotte)']],
+  run:v=>{ const o=ownerPremium(v.price), l=v.loan>0?lenderPolicy(v.loan,v.price):0, deed=v.price*0.007, ms=v.loan*0.0035, intg=v.loan*0.002;
+   const rows=[["Owner's title policy","Florida rate on "+money(v.price),o,v.whoTitle==="seller"?"Seller":"Buyer"],["Lender's title policy and endorsements","Issued with the owner's policy",l,"Buyer"],["Settlement, search and recording fees","Estimate; varies by title company",v.fees,"Split / each side"],["Documentary stamps on the deed","0.70% of the price",deed,"Seller"],["Documentary stamps on the mortgage","0.35% of the loan",ms,"Buyer"],["Intangible tax on the mortgage","0.20% of the loan",intg,"Buyer"]];
+   return `<h2>Owner's title policy</h2><div class="big">${money(o)}</div><table><tr><th>Item</th><th>Amount</th><th>Usually paid by</th></tr>${rows.filter(r=>r[2]>0).map(([a,b,c,d])=>`<tr><td>${a}<small>${b}</small></td><td>${money(c)}</td><td style="text-align:right">${d}</td></tr>`).join("")}</table><p class="note">Florida's owner's rate: $5.75 per $1,000 up to $100,000, $5.00 per $1,000 from $100,000 to $1 million, $2.50 per $1,000 from $1 million to $5 million. Who pays is set by the contract; it changes by county custom.</p>`; }}
+};
+
+function sellerNet(v){
+  const d=v.close?new Date(v.close+"T12:00"):new Date(); const days=dayOfYear(d)-1;
+  const rows=[
+   ["Listing agent commission",v.price*v.listPct/100, v.listPct+"%"],
+   ["Buyer's agent pay",v.price*v.buyerPct/100, v.buyerPct+"%"],
+   ["Documentary stamp tax on the deed",v.price*0.007,"0.70%, paid by the seller in Florida"],
+   ["Owner's title insurance",v.whoTitle==="buyer"?0:ownerPremium(v.price),"Florida rate"],
+   ["Title, closing and recording fees",v.fees,"estimate"],
+   ["Last year's tax bill, if unpaid",v.unpaid,"paying it early gives a small discount"],
+   ["Property tax for this year so far",v.tax*days/365, days+" days of "+money(v.tax)],
+   ["Mortgage payoff",v.payoff,""],
+   ["Credit to the buyer's closing costs",v.credit||0,""],
+   ["HOA estoppel and transfer fees",v.hoa||0,""],
+   ["Repairs, warranty, other",v.repairs||0,""]];
+  const cost=rows.reduce((a,r)=>a+r[1],0);
+  return {net:v.price-cost,rows};
+}
+function monthlyCost(v){ const loan=v.price*(1-v.down/100); const pi=pmt(loan,v.rate,v.years); const pmi=v.down<20&&loan>0?loan*0.005/12:0;
+  const rows=[["Principal and interest",pi],["Property tax",v.tax/12],["Homeowners insurance",v.ins/12]]; if(v.flood) rows.push(["Flood insurance",v.flood/12]); if(pmi) rows.push(["Mortgage insurance",pmi]); if(v.hoa) rows.push(["HOA",v.hoa]);
+  return {rows,total:rows.reduce((a,r)=>a+r[1],0),loan}; }
+function buyerCash(v){
+  const dp=v.price*v.down/100, loan=v.price-dp; const d=v.close?new Date(v.close+"T12:00"):new Date();
+  const daysLeft=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  const rows=[
+   ["@Loan costs"],
+   ["Lender fees",loan>0?v.lenderFees:0,"origination, appraisal, credit report"],
+   ["Documentary stamps on the mortgage",loan*0.0035,"0.35% of the loan"],
+   ["Intangible tax on the mortgage",loan*0.002,"0.20% of the loan"],
+   ["Lender's title policy and endorsements",lenderPolicy(loan,v.price),"Florida rate"],
+   ["@Title and closing"],
+   ["Owner's title policy",v.whoTitle==="buyer"?ownerPremium(v.price):0,v.whoTitle==="buyer"?"Florida rate":"paid by the seller"],
+   ["Title, closing and recording fees",v.fees,"estimate"],
+   ["Inspection, survey, wind mitigation",v.insp,""],
+   ["HOA application / capital contribution",v.hoa,""],
+   ["@Prepaid items"],
+   ["First year of homeowners insurance",v.ins+v.flood,""],
+   ["Escrow setup: insurance and taxes",loan>0?(v.ins+v.flood)/12*2+v.tax/12*3:0,"about 2 months insurance, 3 months tax"],
+   ["Interest until the first payment",loan*v.rate/100/365*daysLeft,daysLeft+" days"]];
+  const costs=rows.filter(r=>r[0][0]!=="@").reduce((a,r)=>a+r[1],0);
+  const cash=dp+costs-v.credit-v.deposit; const m=monthlyCost({...v,hoa:0});
+  rows.push(["@Credits"],["Seller credit",-v.credit,""],["Escrow deposit already paid",-v.deposit,""]);
+  return {cash,rows,dp,loan,monthly:m.total};
+}
+function tbl(rows,firstLabel,firstVal,buyer){
+  let h=`<table><tr><td>${firstLabel}</td><td>${money(firstVal)}</td></tr>`;
+  for(const [l,a,s] of rows){ if(l[0]==="@"){ h+=`<tr class="sec"><td colspan="2">${l.slice(1)}</td></tr>`; continue; } if(!a) continue;
+    h+=`<tr><td>${l}${s?`<small>${s}</small>`:""}</td><td class="${!buyer&&a>0?"neg":(a<0?"":"")}">${buyer?money(a):money(-a,1)}</td></tr>`; }
+  return h+`</table>`;
+}
+
+let cur=(location.hash.slice(1).split("?")[0])||"seller"; if(!TABS[cur]) cur="seller";
+$("#tabs").innerHTML=Object.entries(TABS).map(([k,t])=>`<button data-k="${k}">${t.name}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button"); if(b){cur=b.dataset.k; render(true);}};
+
+function field([k,l,def,type]){
+  if(k==="@adv") return "</div><details class='adv'><summary>More costs</summary><div>";
+  if(k.startsWith("@offer")) return `<div class="offer"><b>Offer ${k.slice(6)}</b></div>`;
+  if(type&&type.startsWith("sel:")) return `<label class="f">${l}<select name="${k}">${type.slice(4).split("|").map(o=>{const [v,t]=o.split("=");return `<option value="${v}"${v===def?" selected":""}>${t}</option>`}).join("")}</select></label>`;
+  return `<label class="f">${l}<input name="${k}" ${type==="date"?'type="date"':'inputmode="decimal"'} value="${def}"></label>`;
+}
+function vals(){ const v={}; $("#form").querySelectorAll("input,select").forEach(i=>{ v[i.name]= i.tagName==="SELECT"||i.type==="date" ? i.value : num(i.value); }); return v; }
+function render(fresh){
+  const t=TABS[cur]; document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.k===cur));
+  if(fresh){ $("#form").innerHTML=`<h2>${t.title}</h2><p class="sub">${t.sub}</p><div>${t.fields.map(field).join("")}</div>`+(t.fields.some(f=>f[0]==="@adv")?"</details>":"");
+    const q=new URLSearchParams(location.hash.split("?")[1]||""); if(location.hash.slice(1).split("?")[0]===cur) q.forEach((val,k)=>{const i=$("#form").querySelector(`[name="${k}"]`); if(i) i.value=val;});
+    $("#form").querySelectorAll('input[type=date]').forEach(i=>{ if(!i.value){ const d=new Date(); d.setDate(d.getDate()+30); i.value=d.toISOString().slice(0,10);} });
+    $("#form").oninput=()=>render(false); }
+  $("#out").innerHTML=t.run(vals())+`<div class="actions"><button class="btn" id="share">Copy link to these numbers</button><button class="btn" onclick="print()">Print or save PDF</button><a class="btn go" href="sms:+12397762393">Text an agent</a></div>`;
+  $("#share").onclick=()=>{ const q=new URLSearchParams(); $("#form").querySelectorAll("input,select").forEach(i=>q.set(i.name,i.value)); const u=location.origin+location.pathname+"#"+cur+"?"+q; history.replaceState(null,"","#"+cur+"?"+q); navigator.clipboard?.writeText(u); $("#share").textContent="Link copied"; };
+}
+render(true);
+</script>
+</body>
+</html>
