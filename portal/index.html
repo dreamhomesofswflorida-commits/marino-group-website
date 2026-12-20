@@ -688,11 +688,13 @@ function openDeal(id){
     <button class="btn sm" id="cmaSave" style="margin-top:8px">Save pricing</button>
     <h3 style="margin-top:24px;font-size:16px">Seller net sheet <span class="small muted" style="font-weight:400">the seller sees an estimate of what they walk away with</span></h3>
     <div class="row" style="flex-wrap:wrap">
-      <div style="flex:1;min-width:110px"><label>Total commission %</label><input id="nsPct" type="number" step="0.1" value="${d.commission_pct??""}"></div>
+      <div style="flex:1;min-width:110px"><label>Listing commission %</label><input id="nsPct" type="number" step="0.1" value="${d.commission_pct??""}"></div>
       <div style="flex:1;min-width:120px"><label>Mortgage payoff</label><input id="nsPay" type="number" value="${d.payoff??""}"></div>
       <div style="flex:1;min-width:120px"><label>Annual property tax</label><input id="nsTax" type="number" value="${d.annual_tax??""}"></div>
       <div style="flex:1;min-width:120px"><label>HOA / repairs / other</label><input id="nsOther" type="number" value="${d.other_costs??""}"></div>
       <div style="flex:1;min-width:120px"><label>Credits to buyer</label><input id="nsCred" type="number" value="${d.seller_credit??""}"></div>
+      <div style="flex:1;min-width:120px"><label>Buyer's agent pay % (if seller pays)</label><input id="nsBpct" type="number" step="0.1" value="${d.buyer_broker_pct??""}"></div>
+      <div style="flex:1;min-width:120px"><label>Unpaid tax bill due at closing</label><input id="nsDue" type="number" value="${d.taxes_due??""}"></div>
     </div>
     <button class="btn sm" id="nsSave" style="margin-top:8px">Save net sheet</button>
     <h3 style="margin-top:24px;font-size:16px">Open houses</h3>
@@ -708,11 +710,11 @@ function openDeal(id){
       ${s.status==="Requested"?`<button class="btn sm gold" data-showok="${s.id}">Confirm</button><button class="btn sm" data-showno="${s.id}">Decline</button>`:""}</li>`).join("") || "<li class='muted small'>No showings yet.</li>"}</ul>
 
     <h3 style="margin-top:24px;font-size:18px">Offers</h3>
-    <ul class="list">${offersOf(id).map(o=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600">${money(o.price)}</b> · ${esc(o.buyer_agent||"")}<br><span class="small muted">${esc(o.financing||"")}${o.escrow_deposit?` · ${money(o.escrow_deposit)} deposit`:""}${o.closing_date?` · close ${fmt(o.closing_date)}`:""}${o.contingencies?` · ${esc(o.contingencies)}`:""}</span></span>
-      <select data-offer="${o.id}" style="width:130px">${["Received","Countered","Accepted","Rejected","Withdrawn"].map(x=>`<option ${x===o.status?"selected":""}>${x}</option>`).join("")}</select></li>`).join("") || "<li class='muted small'>No offers yet.</li>"}</ul>
+    <ul class="list">${offersOf(id).map(o=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600">${money(o.price)}</b> · ${esc(o.buyer_agent||"")}<br><span class="small muted">${esc(o.financing||"")}${o.escrow_deposit?` · ${money(o.escrow_deposit)} deposit`:""}${o.closing_date?` · close ${fmt(o.closing_date)}`:""}${o.contingencies?` · ${esc(o.contingencies)}`:""}${o.seller_credit?` · ${money(o.seller_credit)} credit`:""}${o.buyer_broker_pct?` · buyer's agent ${o.buyer_broker_pct}%`:""}</span></span>
+      <select data-offer="${o.id}" style="width:130px">${["Proposed","Received","Countered","Accepted","Rejected","Withdrawn","Terminated"].map(x=>`<option ${x===o.status?"selected":""}>${x}</option>`).join("")}</select></li>`).join("") || "<li class='muted small'>No offers yet.</li>"}</ul>
     <form id="offAdd" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
       <input name="price" type="number" placeholder="Offer price" required><input name="buyer_agent" placeholder="Buyer's agent"><input name="financing" placeholder="Cash / Conventional / FHA">
-      <input name="escrow_deposit" type="number" placeholder="Escrow deposit"><input name="closing_date" type="date" title="Closing date"><input name="contingencies" placeholder="Contingencies"><button class="btn sm">Add offer</button></form>
+      <input name="escrow_deposit" type="number" placeholder="Escrow deposit"><input name="closing_date" type="date" title="Closing date"><input name="contingencies" placeholder="Contingencies"><input name="seller_credit" type="number" placeholder="Credit to buyer $"><input name="buyer_broker_pct" type="number" step="0.1" placeholder="Buyer's agent % (seller pays)"><select name="status"><option value="Received">Offer received</option><option value="Proposed">Suggested counter (draft)</option></select><button class="btn sm">Add offer</button></form>
     `:`
     <h3 style="margin-top:28px;font-size:18px">Pre-approval</h3>
     <div class="row" style="flex-wrap:wrap">
@@ -775,7 +777,7 @@ function openDeal(id){
       try{ await db.update("deals",id,{marketing}); d.marketing=marketing; openDeal(id); toast("Added"); }catch(err){ toast(err.message); } };
     el.querySelectorAll("[data-mkdel]").forEach(b=>b.onclick=async()=>{ const marketing=(d.marketing||[]).filter((_,i)=>i!=+b.dataset.mkdel);
       try{ await db.update("deals",id,{marketing}); d.marketing=marketing; openDeal(id); }catch(e){ toast(e.message); } });
-    $("#nsSave").onclick = async()=>{ const n=v=>v===""?null:+v; const patch={commission_pct:n($("#nsPct").value),payoff:n($("#nsPay").value),annual_tax:n($("#nsTax").value),other_costs:n($("#nsOther").value),seller_credit:n($("#nsCred").value)};
+    $("#nsSave").onclick = async()=>{ const n=v=>v===""?null:+v; const patch={commission_pct:n($("#nsPct").value),payoff:n($("#nsPay").value),annual_tax:n($("#nsTax").value),other_costs:n($("#nsOther").value),seller_credit:n($("#nsCred").value),buyer_broker_pct:n($("#nsBpct").value),taxes_due:n($("#nsDue").value)};
       try{ await db.update("deals",id,patch); Object.assign(d,patch); openDeal(id); toast("Net sheet saved"); }catch(e){ toast(e.message); } };
     $("#ohAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
       const iso=(t)=>{ const x=new Date(`${f.date}T${t}:00`); return x.toISOString(); };
@@ -789,7 +791,7 @@ function openDeal(id){
     $("#lsLink").onclick = ()=>{ const u=BOOK_URL(id); navigator.clipboard?.writeText(u).then(()=>toast("Booking link copied. Put it in the MLS showing instructions."),()=>prompt("Copy this link:",u)); };
     el.querySelectorAll("[data-offer]").forEach(c=>c.onchange=async()=>{ try{ await db.update("offers",c.dataset.offer,{status:c.value}); S.data.offers.find(x=>x.id===c.dataset.offer).status=c.value; toast("Offer updated"); }catch(e){toast(e.message);} });
     $("#offAdd").onsubmit = async e=>{ e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
-      try{ await db.insert("offers",{deal_id:id,price:+f.price,buyer_agent:f.buyer_agent||null,financing:f.financing||null,escrow_deposit:f.escrow_deposit?+f.escrow_deposit:null,closing_date:f.closing_date||null,contingencies:f.contingencies||null,status:"Received",received_at:today()}); await reopen(); toast("Offer added"); }catch(err){toast(err.message);} };
+      try{ await db.insert("offers",{deal_id:id,price:+f.price,buyer_agent:f.buyer_agent||null,financing:f.financing||null,escrow_deposit:f.escrow_deposit?+f.escrow_deposit:null,closing_date:f.closing_date||null,contingencies:f.contingencies||null,seller_credit:f.seller_credit?+f.seller_credit:null,buyer_broker_pct:f.buyer_broker_pct?+f.buyer_broker_pct:null,status:f.status||"Received",received_at:today()}); await reopen(); toast("Offer added"); }catch(err){toast(err.message);} };
     el.querySelectorAll("[data-showok]").forEach(b=>b.onclick=()=>setShowing(S.data.showings.find(s=>s.id===b.dataset.showok),"Confirmed"));
     el.querySelectorAll("[data-showno]").forEach(b=>b.onclick=()=>setShowing(S.data.showings.find(s=>s.id===b.dataset.showno),"Declined"));
   }
@@ -918,18 +920,22 @@ function contactsCard(d){
 }
 
 function flTitle(p){ p=+p||0; const a=Math.min(p,100000)*5.75/1000 + Math.max(0,Math.min(p,1e6)-100000)*5/1000 + Math.max(0,Math.min(p,5e6)-1e6)*2.5/1000; return Math.round(a); }
-function netSheet(d, price, closing){
+function netSheet(d, price, closing, o){
   price=+price||0; const pct = d.commission_pct!=null ? +d.commission_pct : null;
+  const bpct = o && o.buyer_broker_pct!=null ? +o.buyer_broker_pct : (d.buyer_broker_pct!=null ? +d.buyer_broker_pct : null);
+  const credit = o && o.seller_credit!=null ? +o.seller_credit : (d.seller_credit ? +d.seller_credit : 0);
   const cd = closing ? new Date(closing+"T12:00:00") : new Date(Date.now()+45*864e5);
   const doy = Math.floor((cd - new Date(cd.getFullYear(),0,1))/864e5);
-  const L = [["Commission", pct!=null ? Math.round(price*pct/100) : null, pct!=null?`${pct}%`:"ask your agent"],
+  const L = [["Your listing agent's commission", pct!=null ? Math.round(price*pct/100) : null, pct!=null?`${pct}%`:"added by your agent"],
+    ["Buyer's agent pay", bpct ? Math.round(price*bpct/100) : 0, bpct?`${bpct}%${o&&o.buyer_broker_pct!=null?", as the offer asks":""}`:""],
     ["Documentary stamp tax (0.70%)", Math.round(price*0.007)],
     ["Owner's title insurance", flTitle(price)],
     ["Title, closing and recording fees (estimate)", 750],
+    ["Last year's tax bill, if still unpaid at closing", d.taxes_due ? Math.round(+d.taxes_due) : 0, d.taxes_due?"paying it early gives a small discount":""],
     ["Property taxes for this year so far", d.annual_tax ? Math.round(+d.annual_tax*doy/365) : null, d.annual_tax?`${doy} days of ${money(d.annual_tax)}`:"added by your agent"],
     ["Mortgage payoff", d.payoff!=null ? +d.payoff : null, d.payoff!=null?"":"added by your agent"],
     ["HOA, repairs and other costs", d.other_costs ? +d.other_costs : 0],
-    ["Credits to the buyer", d.seller_credit ? +d.seller_credit : 0]];
+    ["Credit to the buyer's closing costs", credit]];
   const costs = L.reduce((a,[,v])=>a+(+v||0),0);
   return {L, costs, net: price - costs, missing: L.some(([,v])=>v==null)};
 }
@@ -978,7 +984,18 @@ function bindPayCalc(){
       <tr><td>Property tax</td><td class="r">${money(Math.round(x.tax))}</td></tr><tr><td>Home insurance</td><td class="r">${money(Math.round(x.insM))}</td></tr>
       ${x.fl?`<tr><td>Flood insurance</td><td class="r">${money(Math.round(x.fl))}</td></tr>`:""}${x.hoa?`<tr><td>HOA</td><td class="r">${money(Math.round(x.hoa))}</td></tr>`:""}
       ${x.pmi?`<tr><td>Mortgage insurance (less than 20% down, estimate)</td><td class="r">${money(Math.round(x.pmi))}</td></tr>`:""}
-      <tr><td>Cash for the down payment</td><td class="r">${money(Math.round(x.cash))}</td></tr></tbody></table>`; };
+      <tr><td>Cash for the down payment</td><td class="r">${money(Math.round(x.cash))}</td></tr></tbody></table>
+      ${(()=>{ const P=v("pcPrice"), loan=x.loan, cc=loan? Math.round(loan*0.0035)+Math.round(loan*0.002)+Math.round(loan*0.01)+650+1200 : 0;
+        const tit=1600, insur=v("pcIns")+v("pcFlood"), esc_=Math.round(x.tax*3+ (v("pcIns")+v("pcFlood"))/12*2), intr=loan?Math.round(loan*v("pcRate")/100/365*15):0;
+        const tot=Math.round(x.cash)+cc+tit+insur+esc_+intr;
+        return `<h3 style="font-size:19px;margin:18px 0 6px">How much cash will I need at closing?</h3><table class="ctable"><tbody>
+        <tr><td>Down payment</td><td class="r">${money(Math.round(x.cash))}</td></tr>
+        ${loan?`<tr><td>Loan costs<div class="sub">lender fees about 1%, appraisal and credit report, and Florida's taxes on the mortgage (0.35% stamps + 0.2% intangible tax)</div></td><td class="r">${money(cc)}</td></tr>`:""}
+        <tr><td>Title, survey, inspection and recording (estimate)<div class="sub">in our area the seller usually pays the owner's title policy</div></td><td class="r">${money(tit)}</td></tr>
+        <tr><td>First year of home${v("pcFlood")?" and flood":""} insurance</td><td class="r">${money(Math.round(insur))}</td></tr>
+        ${loan?`<tr><td>Escrow set-up (taxes and insurance) and prepaid interest</td><td class="r">${money(esc_+intr)}</td></tr>`:""}
+        <tr><td><b>Cash to close, about</b><div class="sub">your earnest money deposit and any credit from the seller come off this</div></td><td class="r" style="font-size:20px"><b>${money(tot)}</b></td></tr></tbody></table>
+        <p class="sub">An estimate for planning. Your lender's Loan Estimate and the title company's closing statement have the real numbers.</p>`; })()}`; };
   f.querySelectorAll("input,select").forEach(i=>i.oninput=go); go();
 }
 
@@ -1105,14 +1122,21 @@ function clientDeal(d){
     ${d.cma_url&&/^https:\/\//.test(d.cma_url)?`<p><a href="${esc(d.cma_url)}" target="_blank" rel="noopener">Open the full market analysis</a></p>`:""}
     ${(d.mls_comps||[]).length?`<h3 style="font-size:18px;margin:16px 0 6px">Similar homes that sold nearby${d.mls_comps_at?` <span class="muted" style="font-size:14px;font-weight:400">(updated ${fmt(d.mls_comps_at)})</span>`:""}</h3>
       ${rows(d.mls_comps.map(c=>`<tr><td>${esc(c.a)}<div class="sub">${[c.bd?`${esc(c.bd)} bed / ${esc(c.ba)} bath`:"",c.sf?`${Number(c.sf).toLocaleString()} sq ft`:"",c.dt?`sold ${fmt(c.dt)}`:"",c.dom!=null?`${c.dom} days to sell`:""].filter(Boolean).join(" · ")}</div></td><td class="r">${money(c.p)}</td></tr>`))}`:""}`)}
-  ${(()=>{ const cols=[["At your list price",d.list_price||d.price,null]];
-      if(d.cma_value && +d.cma_value!==+(d.list_price||d.price)) cols.push(["At the recommended price",d.cma_value,null]);
-      offers.filter(o=>["Received","Countered","Accepted"].includes(o.status)).forEach(o=>cols.push([`Offer ${money(o.price)}${o.buyer_agent?` (${o.buyer_agent})`:""}`,o.price,o.closing_date]));
+  ${(()=>{ const cols=[["At your list price",d.list_price||d.price,null,null]];
+      if(d.cma_value && +d.cma_value!==+(d.list_price||d.price)) cols.push(["At the recommended price",d.cma_value,null,null]);
+      offers.filter(o=>["Proposed","Received","Countered","Accepted"].includes(o.status)).forEach(o=>cols.push([o.status==="Proposed"?`Suggested counter ${money(o.price)}`:`Offer ${money(o.price)}${o.status!=="Received"?` (${o.status.toLowerCase()})`:""}`,o.price,o.closing_date,o]));
       if(!+cols[0][1]) return "";
-      const ns=cols.map(c=>[c[0],netSheet(d,c[1],c[2]||d.closing_date)]), base=ns[0][1];
-      return sec("What you'd walk away with", `<p>An estimate of your money at closing${cols.length>1?", at your price and":""}${cols.length>2?" at each offer":""}.</p>
-        ${rows(base.L.filter(([k,v])=>v!==0).map(([k,v,n])=>`<tr><td>${k}${n?`<div class="sub">${esc(n)}</div>`:""}</td><td class="r">${v==null?"—":"−"+money(v)}</td></tr>`))}
-        ${base.missing?`<p style="background:#f6f1e8;padding:10px 12px;border-radius:8px;margin-top:10px">Your agent is adding the ${base.L.filter(([,v])=>v==null).map(([k])=>k.toLowerCase()).join(" and ")}. Your bottom line shows here as soon as those are in.</p>`:rows(ns.map(([k,x])=>`<tr><td><b>${esc(k)}</b><div class="sub">Sale price ${money(cols.find(c=>c[0]===k)[1])} · costs about ${money(x.costs)}</div></td><td class="r" style="font-size:20px">${money(x.net)}</td></tr>`))}
+      const ns=cols.map(c=>netSheet(d,c[1],c[2]||d.closing_date,c[3])), base=ns[0];
+      const keys=base.L.map(([k])=>k).filter((k,i)=>ns.some(x=>x.L[i][1]!==0));
+      const cell=v=>v==null?"—":"−"+money(v);
+      return sec("What you'd walk away with", `<p>An estimate of your money at closing${cols.length>1?", side by side":""}.</p>
+        <div style="overflow-x:auto"><table class="ctable"><tbody>
+        <tr><td></td>${cols.map(c=>`<td class="r"><b>${esc(c[0])}</b></td>`).join("")}</tr>
+        <tr><td>Sale price</td>${cols.map(c=>`<td class="r">${money(c[1])}</td>`).join("")}</tr>
+        ${keys.map(k=>{ const i=base.L.findIndex(([x])=>x===k); const n=ns.map(x=>x.L[i][2]).find(Boolean); return `<tr><td>${k}${n?`<div class="sub">${esc(n)}</div>`:""}</td>${ns.map(x=>`<td class="r">${cell(x.L[i][1])}</td>`).join("")}</tr>`; }).join("")}
+        ${ns.some(x=>x.missing)?"":`<tr><td><b>You walk away with about</b></td>${ns.map(x=>`<td class="r" style="font-size:20px"><b>${money(x.net)}</b></td>`).join("")}</tr>`}
+        </tbody></table></div>
+        ${ns.some(x=>x.missing)?`<p style="background:#f6f1e8;padding:10px 12px;border-radius:8px;margin-top:10px">Your agent is adding the ${base.L.filter(([,v])=>v==null).map(([k])=>k.toLowerCase()).join(" and ")}. Your bottom line shows here as soon as those are in.</p>`:""}
         <p class="sub" style="margin-top:8px">This is an estimate for planning. Florida sellers usually pay the documentary stamp tax and, in our area, the owner's title policy. Your final numbers come from the title company's closing statement.</p>
         <p style="margin-top:6px"><a class="btn sm" href="https://title239.titlecapture.com/" target="_blank" rel="noopener">Run a seller net sheet with Title 239</a> <span class="sub">our title company's free calculator</span></p>`); })()}
   ${d.mls_market?sec("Your competition", (()=>{ const m=d.mls_market, L=(arr,f)=>rows(arr.map(c=>`<tr><td>${esc(c.a)}<div class="sub">${[c.bd?`${esc(c.bd)} bed / ${esc(c.ba)} bath`:"",c.sf?`${Number(c.sf).toLocaleString()} sq ft`:"",f(c)].filter(Boolean).join(" · ")}</div></td><td class="r">${money(c.p)}</td></tr>`));
@@ -1135,7 +1159,7 @@ function clientDeal(d){
     : `<p class="muted">No open house scheduled right now. As soon as one is set, the date and time show here.</p>`)}
   ${sec(`Open house history (${ohPast.length} held)`, ohPast.length ? rows(ohPast.slice().reverse().map(o=>`<tr><td class="d">${dt(o.start_at)}</td><td>${o.end_at?`Until ${tm(o.end_at)}. `:""}${o.note?esc(o.note):"Open house"}${o.host?` · hosted by ${esc(o.host)}`:""}<div class="sub">${o.visitors!=null||o.result?[o.visitors!=null?`${o.visitors} visitor${o.visitors==1?"":"s"}`:"",esc(o.result||"")].filter(Boolean).join(". "):"Results will be added by your agent."}</div></td></tr>`))
     : `<p class="muted">No open houses held yet. After each one you'll see how many people came and what they said.</p>`)}
-  ${sec("Offers", offers.length ? rows(offers.map(o=>`<tr><td class="d">${o.received_at?fmt(o.received_at):""}</td><td><b>${money(o.price)}</b>${o.buyer_agent?` from ${esc(o.buyer_agent)}`:""}<div class="sub">${[esc(o.financing||""),o.escrow_deposit?`${money(o.escrow_deposit)} deposit`:"",o.closing_date?`closing ${fmt(o.closing_date)}`:""].filter(Boolean).join(" · ")}</div>${o.notes?`<div class="sub">${esc(o.notes)}</div>`:""}</td><td class="r">${esc(o.status)}</td></tr>`)) : `<p class="muted">No offers yet. Every offer will be listed here.</p>`)}
+  ${sec("Offers", offers.length ? rows(offers.map(o=>`<tr><td class="d">${o.received_at?fmt(o.received_at):""}</td><td><b>${money(o.price)}</b>${o.buyer_agent?` from ${esc(o.buyer_agent)}`:""}<div class="sub">${[esc(o.financing||""),o.escrow_deposit?`${money(o.escrow_deposit)} deposit`:"",o.closing_date?`closing ${fmt(o.closing_date)}`:""].filter(Boolean).join(" · ")}</div>${o.notes?`<div class="sub">${esc(o.notes)}</div>`:""}</td><td class="r">${o.status==="Proposed"?"Suggested counter, not sent yet":esc(o.status)}</td></tr>`)) : `<p class="muted">No offers yet. Every offer will be listed here.</p>`)}
   ` : "";
   const isPartner = (d.client_email||"").toLowerCase()!==S.user;
   return `${isPartner?`<div class="card" style="background:#f6f1e8"><b>Partner view</b> <span class="small muted">You are viewing this deal as the lender or title partner: dates, documents and signatures only.</span></div>`:""}
