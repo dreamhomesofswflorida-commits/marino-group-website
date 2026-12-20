@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Closing Cost & Net Sheet Calculators | Marino Homes</title>
-<meta name="description" content="Free Southwest Florida real estate calculators: seller net sheet, sell to net, compare offers, buyer cash to close, monthly payment, affordability, rent vs buy and title insurance quote.">
+<meta name="description" content="Free Southwest Florida real estate calculators: seller net sheet, sell to net, compare offers, buyer cash to close, loan estimate, settlement statement, monthly payment, affordability, rent vs buy and title quote.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="apple-touch-icon" href="/img/app/icon-192.png">
@@ -129,6 +129,14 @@ const TABS={
    for(let m=1;m<=v.years*12;m++){ const own=pi+v.tax/12+v.ins/12+v.hoa+pmi+v.price*Math.pow(1+v.appr/100,(m-1)/12)*v.maint/100/12; const intr=bal*r; bal=Math.max(0,bal-(pi-intr)); ownCost+=own; rentCost+=rent; invested=invested*(1+v.invest/100/12)+Math.max(0,own-rent); if(m%12===0) rent*=1+v.rentUp/100; }
    const value=v.price*Math.pow(1+v.appr/100,v.years); const ownWorth=value*(1-v.sell/100)-bal; const better=ownWorth>invested;
    return `<h2>After ${v.years} years, ${better?"buying":"renting"} leaves you ahead by about</h2><div class="big">${money(Math.abs(ownWorth-invested))}</div><div class="kpis"><div class="kpi"><b>${money(ownWorth)}</b><span>Buying: your equity after selling costs</span></div><div class="kpi"><b>${money(invested)}</b><span>Renting: your savings if you invest the down payment and the monthly difference</span></div><div class="kpi"><b>${money(pi+v.tax/12+v.ins/12+v.hoa+pmi)}</b><span>Owning, first month (before upkeep)</span></div><div class="kpi"><b>${money(v.rentAmt)}</b><span>Renting, first month</span></div></div><p class="note">The longer you stay, the more buying tends to win, because selling and closing costs get spread over more years.</p>`; }},
+ le:{name:"Loan estimate",title:"Your loan estimate",sub:"Closing costs laid out the way your lender's Loan Estimate shows them, sections A to J.",
+  fields:[["price","Purchase price","485000"],["down","Down payment %","3"],["rate","Interest rate %","6.5"],["years","Loan term (years)","30"],["ltype","Loan type","Conventional",'sel:Conventional=Conventional|FHA=FHA|VA=VA'],["close","Closing date","",'date'],["tax","Annual property tax (estimate)","5800"],["ins","Homeowners insurance per year","3600"],["hoa","HOA per month","0"],
+   ["@adv"],["orig","Origination / points %","1"],["appr","Appraisal","650"],["credit","Credit report","65"],["survey","Survey","450"],["insp","Home inspection","450"],["deposit","Escrow deposit already paid","0"],["scredit","Seller credit to you","0"],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller (usual in Collier and Lee)|buyer=Buyer (usual in Sarasota and Charlotte)']],
+  run:v=>leView(v)},
+ alta:{name:"Settlement statement",title:"Settlement statement (closing disclosure)",sub:"Both sides of the closing on one page, buyer and seller, like the statement you'll sign at the title company.",
+  fields:[["price","Sale price","485000"],["loan","Buyer's loan amount (0 if cash)","470450"],["deposit","Escrow deposit","5000"],["close","Closing date","",'date'],["listPct","Listing agent commission %","3"],["buyerPct","Buyer's agent pay %","3"],["payoff","Seller's mortgage payoff","0"],["tax","Annual property tax bill","3900"],["unpaid","Last year's tax bill, if still unpaid","0"],["scredit","Seller credit to buyer","7000"],
+   ["@adv"],["bfee","Broker transaction fee (seller)","400"],["lenderFees","Buyer's lender fees","1850"],["ins","Buyer's first-year insurance","3600"],["hoa","HOA estoppel (seller)","0"],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller (usual in Collier and Lee)|buyer=Buyer (usual in Sarasota and Charlotte)']],
+  run:v=>altaView(v)},
  title:{name:"Title & closing quote",title:"Title and closing costs, buyer and seller",sub:"Florida sets title insurance rates by law. Fees below are our title company's current schedule.",
   fields:[["price","Purchase price","485000"],["loan","Loan amount (0 if cash)","470450"],["whoTitle","Owner's title policy paid by","seller",'sel:seller=Seller (usual in Collier and Lee)|buyer=Buyer (usual in Sarasota and Charlotte)']],
   run:v=>{ const o=ownerPremium(v.price), sp=v.whoTitle==="seller", L=v.loan>0;
@@ -140,6 +148,50 @@ const TABS={
    return `<h2>Owner's title policy</h2><div class="big">${money(o)}</div><table><tr><th></th><th>Buyer pays</th><th>Seller pays</th></tr>${sec("Title charges",T)}${sec("Recording and transfer taxes",R)}<tr class="total"><td>Total</td><td>${money(B)}</td><td>${money(S)}</td></tr></table><p class="note">Florida's owner's rate: $5.75 per $1,000 up to $100,000, $5.00 per $1,000 from $100,000 to $1 million, $2.50 per $1,000 from $1 million to $5 million. Who pays the owner's policy is set in the contract and follows county custom. This does not include commissions, taxes owed, loan fees or prepaid items; use the net sheet or cash-to-close tools for those.</p>`; }}
 };
 
+
+function leView(v){
+  const dp=v.price*v.down/100; let loan=v.price-dp;
+  const ffee=v.ltype==="FHA"?loan*0.0175:v.ltype==="VA"?loan*0.0215:0; loan+=ffee;
+  const sp=v.whoTitle==="seller", d=v.close?new Date(v.close+"T12:00"):new Date();
+  const days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  const A=[["Origination / points ("+v.orig+"%)",loan*v.orig/100],v.ltype!=="Conventional"?[v.ltype+" funding fee (financed)",0]:null].filter(Boolean);
+  const B=[["Appraisal",v.appr],["Credit report",v.credit],["Flood certification",15],["Tax service",85]];
+  const C=[["Title - settlement (closing) fee",FEE.settle],["Title - lender's title insurance",FEE.lender],["Title - endorsement ALTA 8.1",FEE.alta81],["Title - endorsement ALTA 9",alta9(v.price)],["Title - courier, copies and mailing",FEE.copies],["Title - e-recording",FEE.erec],sp?null:["Title - search and municipal lien search",FEE.search+FEE.lien],["Survey",v.survey]].filter(Boolean);
+  const E=[["Recording fees (deed and mortgage)",FEE.deedRec+FEE.mtgRec],["Documentary stamps on the mortgage (0.35%)",loan*0.0035],["Intangible tax on the mortgage (0.20%)",loan*0.002]];
+  const F=[["Homeowners insurance (12 months)",v.ins],["Prepaid interest ("+days+" days)",loan*v.rate/100/365*days]];
+  const G=[["Homeowners insurance (2 months)",v.ins/12*2],["Property taxes (3 months)",v.tax/12*3]];
+  const H=[sp?null:["Title - owner's title insurance (optional)",ownerPremium(v.price)],["Home inspection",v.insp],v.hoa?["HOA transfer / capital contribution",v.hoa*2]:null].filter(Boolean);
+  const S=a=>a.reduce((t,r)=>t+r[1],0); const D=S(A)+S(B)+S(C), I=S(E)+S(F)+S(G)+S(H), J=D+I;
+  const cash=J+dp-v.deposit-v.scredit; const pi=pmt(loan,v.rate,v.years); const pmi=v.ltype==="Conventional"&&v.down<20?loan*0.005/12:v.ltype==="FHA"?loan*0.0055/12:0;
+  const est=pi+pmi+v.tax/12+v.ins/12+v.hoa;
+  const sec=(t,rows,tot)=>`<tr class="sec"><td colspan="2">${t}</td></tr>`+rows.filter(r=>r[1]).map(([l,a])=>`<tr><td>${l}</td><td>${money(a)}</td></tr>`).join("")+`<tr><td><b>Total</b></td><td><b>${money(tot)}</b></td></tr>`;
+  return `<h2>Estimated cash to close</h2><div class="big">${money(cash)}</div>
+  <div class="kpis"><div class="kpi"><b>${money(loan)}</b><span>Loan amount${ffee?" (includes funding fee)":""}</span></div><div class="kpi"><b>${(+v.rate).toFixed(3)}%</b><span>Interest rate, ${v.years}-year fixed</span></div><div class="kpi"><b>${money(pi)}</b><span>Principal and interest</span></div><div class="kpi"><b>${money(est)}</b><span>Estimated total monthly payment</span></div></div>
+  <table><tr><th colspan="2" style="text-align:left">Loan costs</th></tr>${sec("A. Origination charges",A,S(A))}${sec("B. Services you cannot shop for",B,S(B))}${sec("C. Services you can shop for",C,S(C))}<tr class="total"><td>D. Total loan costs (A + B + C)</td><td>${money(D)}</td></tr></table>
+  <table><tr><th colspan="2" style="text-align:left">Other costs</th></tr>${sec("E. Taxes and other government fees",E,S(E))}${sec("F. Prepaids",F,S(F))}${sec("G. Initial escrow payment at closing",G,S(G))}${H.length?sec("H. Other",H,S(H)):""}<tr class="total"><td>I. Total other costs (E + F + G + H)</td><td>${money(I)}</td></tr><tr class="total"><td>J. Total closing costs (D + I)</td><td>${money(J)}</td></tr></table>
+  <table><tr><th colspan="2" style="text-align:left">Calculating cash to close</th></tr><tr><td>Total closing costs (J)</td><td>${money(J)}</td></tr><tr><td>Down payment</td><td>${money(dp)}</td></tr>${v.deposit?`<tr><td>Escrow deposit already paid</td><td>−${money(v.deposit).slice(1)}</td></tr>`:""}${v.scredit?`<tr><td>Seller credits</td><td>−${money(v.scredit).slice(1)}</td></tr>`:""}<tr class="total"><td>Estimated cash to close</td><td>${money(cash)}</td></tr></table>
+  <p class="note">An estimate in the same layout as the official Loan Estimate. Your lender's own Loan Estimate, due within 3 business days of applying, is the one that counts.</p>`;
+}
+function altaView(v){
+  const d=v.close?new Date(v.close+"T12:00"):new Date(), days=dayOfYear(d)-1, sp=v.whoTitle==="seller", L=v.loan>0;
+  const mdays=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
+  const rows=[ // [label, buyer debit, buyer credit, seller debit, seller credit]
+   ["@Financial"],["Sale price",v.price,0,0,v.price],["Escrow deposit",0,v.deposit,0,0],["Loan amount",0,v.loan,0,0],["Seller credit to buyer's closing costs",0,v.scredit,v.scredit,0],
+   ["@Prorations and adjustments"],["County taxes, Jan 1 to closing ("+days+" days)",0,v.tax*days/365,v.tax*days/365,0],["Last year's tax bill, if still unpaid",0,0,v.unpaid,0],
+   ["@Loan charges"],["Buyer's lender fees",L?v.lenderFees:0,0,0,0],["Documentary stamps on the mortgage",v.loan*0.0035,0,0,0],["Intangible tax on the mortgage",v.loan*0.002,0,0,0],["Prepaid interest ("+mdays+" days, estimate)",L?v.loan*0.065/365*mdays:0,0,0,0],["Homeowners insurance, first year",v.ins,0,0,0],
+   ["@Title charges"],["Settlement (closing) fee",FEE.settle,0,FEE.settle,0],["Owner's title insurance",sp?0:ownerPremium(v.price),0,sp?ownerPremium(v.price):0,0],["Lender's title insurance",L?FEE.lender:0,0,0,0],["Endorsements ALTA 8.1 and 9",L?FEE.alta81+alta9(v.price):0,0,0,0],["Title search and municipal lien search",sp?0:FEE.search+FEE.lien,0,sp?FEE.search+FEE.lien:0,0],["Courier, copies and mailing",FEE.copies,0,FEE.copies,0],
+   ["@Government recording and transfer charges"],["Recording fees (deed and mortgage)",FEE.deedRec+FEE.erec+(L?FEE.mtgRec:0),0,0,0],["Documentary stamps on the deed (0.70%)",0,0,0,v.price*0.007],
+   ["@Commissions and payoffs"],["Listing agent commission ("+v.listPct+"%)",0,0,v.price*v.listPct/100,0],["Buyer's agent pay ("+v.buyerPct+"%)",0,0,v.price*v.buyerPct/100,0],["Broker transaction fee",0,0,v.bfee,0],["Mortgage payoff",0,0,v.payoff,0],["HOA estoppel",0,0,v.hoa,0]];
+  // deed stamps are a seller debit; fix column
+  rows.forEach(r=>{ if(r[0].startsWith("Documentary stamps on the deed")){ r[3]=r[4]; r[4]=0; } });
+  const tot=[1,2,3,4].map(i=>rows.reduce((t,r)=>t+(+r[i]||0),0));
+  const f=x=>x?money(x):"";
+  let h=`<table><tr><th></th><th>Buyer debit</th><th>Buyer credit</th><th>Seller debit</th><th>Seller credit</th></tr>`;
+  for(const r of rows){ if(r[0][0]==="@"){ h+=`<tr class="sec"><td colspan="5">${r[0].slice(1)}</td></tr>`; continue; } if(!r[1]&&!r[2]&&!r[3]&&!r[4]) continue; h+=`<tr><td>${r[0]}</td>${[1,2,3,4].map(i=>`<td>${f(r[i])}</td>`).join("")}</tr>`; }
+  const buyerDue=tot[0]-tot[1], sellerNet=tot[3]-tot[2];
+  h+=`<tr class="total"><td>Subtotals</td>${tot.map(x=>`<td>${money(x)}</td>`).join("")}</tr><tr class="total"><td>Due from buyer / Due to seller</td><td colspan="2">${money(buyerDue)}</td><td colspan="2">${money(sellerNet)}</td></tr></table>`;
+  return `<h2>Seller receives about</h2><div class="big">${money(sellerNet)}</div><div class="kpis"><div class="kpi"><b>${money(buyerDue)}</b><span>Cash the buyer brings to closing</span></div><div class="kpi"><b>${money(v.price*0.007)}</b><span>Doc stamps on the deed (seller)</span></div></div>${h}<p class="note">An estimate in the layout of the settlement statement and closing disclosure. The title company prepares the final statement a few days before closing.</p>`;
+}
 function sellerNet(v){
   const d=v.close?new Date(v.close+"T12:00"):new Date(); const days=dayOfYear(d)-1;
   const rows=[
@@ -199,8 +251,8 @@ function tbl(rows,firstLabel,firstVal,buyer){
 }
 
 let cur=(location.hash.slice(1).split("?")[0])||"seller"; if(!TABS[cur]) cur="seller";
-$("#tabs").innerHTML=Object.entries(TABS).map(([k,t])=>`<button data-k="${k}">${t.name}</button>`).join("");
-$("#tabs").onclick=e=>{const b=e.target.closest("button"); if(b){cur=b.dataset.k; render(true);}};
+$("#tabs").innerHTML=Object.entries(TABS).map(([k,t])=>`<button data-k="${k}">${t.name}</button>`).join("")+`<button onclick="location.href='/check/'">Property report ›</button><button onclick="location.href='/sell/'">Home value ›</button>`;
+$("#tabs").onclick=e=>{const b=e.target.closest("button"); if(b&&b.dataset.k){cur=b.dataset.k; render(true);}};
 
 function field([k,l,def,type]){
   if(k==="@adv") return "</div><details class='adv'><summary>More costs</summary><div>";
@@ -227,7 +279,7 @@ function render(fresh){
 async function sendLead(e){ e.preventDefault(); const f=e.target, m=$("#leadMsg"), g=n=>f.querySelector(`[name=${n}]`).value.trim();
   if(!g("ln")||(!g("lp")&&!g("le"))){ m.textContent="Please add your name and a phone or email."; m.hidden=false; return; }
   const inputs={}; $("#form").querySelectorAll("input,select").forEach(i=>inputs[i.name]=i.value);
-  const seller=["seller","net","offers"].includes(cur);
+  const seller=["seller","net","offers","alta"].includes(cur);
   const row={name:g("ln"),phone:g("lp")||null,email:g("le")||null,lead_type:seller?"seller":"buyer",source:"website /calculators",address:g("la")||null,
     details:{calculator:TABS[cur].name,inputs,result:($("#out .big")||{}).textContent||null,link:location.origin+location.pathname+"#"+cur+"?"+new URLSearchParams(inputs)}};
   try{ if(LIVE){ let {error}=await sb.from("leads").insert(row); if(error&&/address/.test(error.message)){ delete row.address; row.details.address=g("la")||null; ({error}=await sb.from("leads").insert(row)); } if(error) throw error; }

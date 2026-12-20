@@ -919,6 +919,8 @@ function contactsCard(d){
     ${c.phone?`<a class="small" href="tel:${esc(String(c.phone).replace(/\D/g,""))}">${esc(c.phone)}</a> `:""}${c.email?`<a class="small" href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}</span></li>`).join("")}</ul></div>`;
 }
 
+/* Deals whose money section shows the seller net sheet only, with no extra calculators. */
+const NET_SHEET_ONLY=new Set(["c0cf075a-0b92-42d0-b702-7b50f6bcad4c"]);
 function flTitle(p){ p=+p||0; const a=Math.min(p,100000)*5.75/1000 + Math.max(0,Math.min(p,1e6)-100000)*5/1000 + Math.max(0,Math.min(p,5e6)-1e6)*2.5/1000; return Math.round(a); }
 function netSheet(d, price, closing, o){
   price=+price||0; const pct = d.commission_pct!=null ? +d.commission_pct : null;
@@ -1141,7 +1143,7 @@ function clientDeal(d){
         </tbody></table></div>
         ${ns.some(x=>x.missing)?`<p style="background:#f6f1e8;padding:10px 12px;border-radius:8px;margin-top:10px">Your agent is adding ${base.L.filter(([,v])=>v==null).map(([k])=>k.replace("Your listing agent's commission","your listing commission").replace("Mortgage payoff","your mortgage payoff")).join(" and ")}. Until then, the amount above is before those.</p>`:""}
         <p class="sub" style="margin-top:8px">This is an estimate for planning. Florida sellers usually pay the documentary stamp tax and, in our area, the owner's title policy. Your final numbers come from the title company's closing statement.</p>
-        <p style="margin-top:6px"><a class="btn sm" href="/calculators/#offers" target="_blank" rel="noopener">More seller calculators</a> <span class="sub">compare offers, sell to net, title quote</span></p>`); })()}
+        ${NET_SHEET_ONLY.has(d.id)?"":`<p style="margin-top:6px"><a class="btn sm" href="/calculators/#offers" target="_blank" rel="noopener">More seller calculators</a> <span class="sub">compare offers, sell to net, title quote</span></p>`}`); })()}
   ${d.mls_market?sec("Your competition", (()=>{ const m=d.mls_market, L=(arr,f)=>rows(arr.map(c=>`<tr><td>${esc(c.a)}<div class="sub">${[c.bd?`${esc(c.bd)} bed / ${esc(c.ba)} bath`:"",c.sf?`${Number(c.sf).toLocaleString()} sq ft`:"",f(c)].filter(Boolean).join(" · ")}</div></td><td class="r">${money(c.p)}</td></tr>`));
       return `${m.at?`<p class="sub">Homes like yours nearby, updated ${fmt(m.at)}.</p>`:""}
       ${m.active!=null?`<p>Right now there ${m.active==1?"is":"are"} <b>${m.active}</b> similar home${m.active==1?"":"s"} for sale nearby${m.avg_dom?`, on the market an average of <b>${m.avg_dom} days</b>`:""}${m.med_price?`, at a typical price of <b>${money(m.med_price)}</b>`:""}.</p>`:""}
