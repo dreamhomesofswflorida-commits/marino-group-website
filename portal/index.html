@@ -640,6 +640,11 @@ function openDeal(id){
       <button class="btn sm" id="saveD" style="align-self:end">Save</button>
       <button class="btn sm" id="invite" style="align-self:end">Copy customer invite</button>
     </div>
+    ${S.admin?`<div class="row" style="margin-top:10px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px"><label>${d.side==="seller"?"Listing agent":"Agent"}</label><select id="agSel">${(S.data.team||[]).filter(t=>t.active!==false).map(t=>`<option value="${esc((t.email||"").toLowerCase())}" ${(t.email||"").toLowerCase()===(d.agent_email||"").toLowerCase()?"selected":""}>${esc(t.full_name||t.email)}</option>`).join("")}</select></div>
+      <div style="flex:1;min-width:200px"><label>${d.side==="seller"?"Co-listing agent":"Co-agent"}</label><select id="coSel"><option value="">None</option>${(S.data.team||[]).filter(t=>t.active!==false).map(t=>`<option value="${esc((t.email||"").toLowerCase())}" ${(t.email||"").toLowerCase()===(d.co_agent_email||"").toLowerCase()?"selected":""}>${esc(t.full_name||t.email)}</option>`).join("")}</select></div>
+      <p class="small muted" style="flex-basis:100%;margin:4px 0 0">Only these agents (and admins) can see and update this deal.</p>
+    </div>`:(d.co_agent_email?`<p class="small muted">Shared with ${esc(agentOf(d.agent_email).full_name||d.agent_email)} and ${esc(agentOf(d.co_agent_email).full_name||d.co_agent_email)}.</p>`:"")}
 
     ${(()=>{ const pc=priceCheck(d); return pc?`<div class="card" style="margin-top:16px;border-color:var(--gold);background:#fbf6ec"><b>Time for a price review.</b> <span class="small">${pc.why.join(" · ")}. The seller sees a note about this in their portal. Add your recommendation in Pricing (CMA) below.</span></div>`:""; })()}
     <h3 style="margin-top:24px;font-size:18px">Who's who <span class="small muted" style="font-weight:400">shown to the customer</span></h3>
@@ -735,6 +740,7 @@ function openDeal(id){
   $("#saveD").onclick = async()=>{
     const patch = {stage:$("#stageSel").value,price:$("#priceIn").value?+$("#priceIn").value:null,closing_date:$("#closeIn").value||null,client_email:$("#cemIn").value.trim().toLowerCase()||null,
       partner_emails:$("#ptnIn").value.split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(x=>x.includes("@"))};
+    if($("#agSel")){ patch.agent_email=$("#agSel").value||d.agent_email; patch.co_agent_email=($("#coSel").value&&$("#coSel").value!==patch.agent_email)?$("#coSel").value:null; }
     try{ await db.update("deals",id,patch); Object.assign(d,patch); render(); openDeal(id); toast("Saved"); }catch(e){ toast(e.message); }
   };
   $("#invite").onclick = ()=>{
