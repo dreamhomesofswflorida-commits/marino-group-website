@@ -530,6 +530,7 @@ function renderAgent(){
     ];
     body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Bank &amp; REO</h2><span class="small muted">Team only · not on the public website</span></div>
       <p class="muted" style="margin-top:6px">How our team gets bank-owned (REO) listings and BPO work, and the bank-owned homes assigned to you.</p></div>
+    <div class="card" style="margin-top:16px"><h2 style="font-size:20px">Our team's bank programs</h2><div id="bankProg" class="small muted" style="margin-top:6px">Loading…</div></div>
     <div class="card" style="margin-top:16px"><h2 style="font-size:20px">Bank-owned homes assigned to you (${mine.length})</h2>
       ${mine.length?`<table style="margin-top:8px"><thead><tr><th>Property</th><th>Price / bid</th><th>Status</th><th></th></tr></thead><tbody>${mine.map(o=>`<tr><td>${esc(o.address)}<br><span class="small muted">${esc(o.city||"")}</span></td><td>${o.key_amount?money(o.key_amount):"—"}<br><span class="small muted">${esc(o.key_label||"")}${o.sale_date?" · "+fmt(o.sale_date):""}</span></td><td>${esc(o.status||"New")}</td><td>${o.source_url?`<a class="btn sm" href="${esc(o.source_url)}" target="_blank" rel="noopener">Open</a>`:""}</td></tr>`).join("")}</tbody></table>
       <button class="btn sm" id="reoLeads" style="margin-top:10px">Work them in Leads → Investors</button>`:`<p class="small muted" style="margin-top:6px">None right now. New bank-owned and auction homes arrive every Tuesday and show up here and in Leads → Investors.</p>`}</div>
@@ -546,6 +547,7 @@ function renderAgent(){
         <li><b>Never pay</b> anyone who promises REO listings for a fee. Real programs are run by the banks, servicers and asset managers above.</li>
         <li>Questions: call or text Jorge at (239) 776-2393.</li>
       </ul></div>`;
+    setTimeout(loadBankProg,0);
     setTimeout(()=>{ const b=document.getElementById("reoLeads"); if(b) b.onclick=()=>{S.tab="leads";S.lg="investor";render();}; },0);
   }
   if(S.tab==="appts"){
@@ -929,6 +931,24 @@ function renderClient(){
   askMarino();
 }
 
+
+const BP_STATUS=["Not started","Applied – waiting","Applied – under review","Approved","Active – Free plan","Active – PRO+","Receiving BPOs","Receiving listings","Declined"];
+async function loadBankProg(){
+  const el=document.getElementById("bankProg"); if(!el) return;
+  let rows;
+  if(!sb){ rows=[{id:"resnet",name:"RES.NET",status:"Active – Free plan",next_step:"BPO requests arrive by email."},{id:"fannie",name:"Fannie Mae (ProcureOne)",status:"Applied – waiting",next_step:"Waiting for their email."}]; }
+  else { const {data,error}=await sb.from("bank_programs").select("*").order("sort"); if(error){ el.textContent="Couldn't load: "+error.message; return; } rows=data||[]; }
+  const good=x=>/Approved|Active|Receiving/.test(x);
+  el.innerHTML=`<table><thead><tr><th>Program</th><th>Status</th><th>Next step</th><th>Updated</th></tr></thead><tbody>${rows.map(r=>`<tr>
+    <td><b>${esc(r.name)}</b></td>
+    <td>${S.admin?`<select data-bps="${esc(r.id)}">${BP_STATUS.concat(BP_STATUS.includes(r.status)?[]:[r.status]).map(x=>`<option ${x===r.status?"selected":""}>${esc(x)}</option>`).join("")}</select>`:`<span class="tag" style="${good(r.status)?"background:#e3f1e6;color:#1f6b35":""}">${esc(r.status)}</span>`}</td>
+    <td class="small">${S.admin?`<input data-bpn="${esc(r.id)}" value="${esc(r.next_step||"")}" style="width:100%">`:esc(r.next_step||"")}</td>
+    <td class="small muted">${r.updated_at?fmt(String(r.updated_at).slice(0,10)):""}</td></tr>`).join("")}</tbody></table>
+    <p class="small muted" style="margin-top:8px">${S.admin?"Changes save as you edit; agents see them right away.":"Jorge updates this as programs approve the team. When bank work comes in, it is assigned to you in Leads."}</p>`;
+  const save=async(id,patch)=>{ if(!sb) return toast("Demo mode"); patch.updated_at=new Date().toISOString(); const {error}=await sb.from("bank_programs").update(patch).eq("id",id); toast(error?error.message:"Saved"); };
+  el.querySelectorAll("[data-bps]").forEach(x=>x.onchange=()=>save(x.dataset.bps,{status:x.value}));
+  el.querySelectorAll("[data-bpn]").forEach(x=>x.onchange=()=>save(x.dataset.bpn,{next_step:x.value}));
+}
 /* ---------- Ask Marino (AI assistant) ---------- */
 const AM = {open:false, msgs:[]};
 function askMarino(){
