@@ -432,6 +432,7 @@ function renderAgent(){
   const oppN = (S.data.seller_opps||[]).filter(o=>(S.admin||String(o.agent_email||"").toLowerCase()===S.user) && o.status==="New").length;
   const tabs = [["board","Transaction board"],["leads",`Leads${(newLeads+oppN)?` (${newLeads+oppN})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
   if(S.admin) tabs.splice(tabs.length-1,0,["visitors","Website visitors"]);
+  tabs.splice(tabs.length-1,0,["appts","Appointments"]);
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -491,6 +492,10 @@ function renderAgent(){
       <ul class="list">${rs.map(r=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600;color:var(--gold)">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</b> ${esc(r.name)} <span class="small muted">${esc(r.role||"")} ${esc(r.city||"")} · ${esc(r.email||"")}</span><br>${esc(r.body)}</span>
         <span style="white-space:nowrap">${r.approved?`<span class="tag">On website</span> <button class="btn sm" data-rv="${r.id}" data-on="0">Hide</button>`:`<button class="btn sm gold" data-rv="${r.id}" data-on="1">Approve</button>`} <button class="btn sm" data-rvdel="${r.id}">Delete</button></span></li>`).join("") || "<li class='muted small'>No reviews yet. Send happy customers the link above.</li>"}</ul>
       <button class="btn sm" id="copyRv" style="margin-top:10px">Copy review request text</button></div>`;
+  }
+  if(S.tab==="appts"){
+    body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Appointments</h2><span class="small muted">Booked online at <a href="/appointments/" target="_blank">${location.host}/appointments</a>${S.admin?` · Wooden Concept estimates: <a href="/appointments/?b=wooden" target="_blank">link</a>`:""}</span></div><div id="appts" class="muted" style="margin-top:10px">Loading…</div></div>`;
+    setTimeout(loadAppts,0);
   }
   if(S.tab==="visitors" && S.admin){
     body = `<div class="row" style="gap:8px;margin-bottom:12px">${[7,30,90].map(n=>`<button class="btn sm${(S.visDays||30)===n?" gold":""}" data-visdays="${n}">Last ${n} days</button>`).join("")}</div><div id="vis" class="muted">Loading visitors…</div>`;
@@ -941,6 +946,25 @@ function contactsCard(d){
 
 /* Deals whose money section shows the seller net sheet only, with no extra calculators. */
 const NET_SHEET_ONLY=new Set(["c0cf075a-0b92-42d0-b702-7b50f6bcad4c"]);
+
+async function loadAppts(){
+  const el=document.getElementById("appts"); if(!el) return;
+  if(!sb){ el.textContent="Appointments show here once the database is connected."; return; }
+  const since=new Date(Date.now()-7*864e5).toISOString();
+  const {data,error}=await sb.from("appointments").select("*").gte("start_at",since).order("start_at");
+  if(error){ el.textContent="Couldn't load appointments: "+error.message; return; }
+  const rows=data||[], now=Date.now();
+  const fmtA=d=>new Date(d).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+  const line=a=>`<li style="align-items:start"><span class="grow"><b>${fmtA(a.start_at)}</b> · ${esc(a.kind)}${a.meet?` · ${esc(a.meet)}`:""}${a.business==="wooden"?' <span class="tag">Wooden Concept</span>':""}
+      <br>${esc(a.name)} · <a href="tel:${esc((a.phone||"").replace(/[^\d+]/g,""))}">${esc(a.phone||"")}</a>${a.email?` · ${esc(a.email)}`:""}${a.address?`<br><span class="small muted">${esc(a.address)}</span>`:""}${a.notes?`<br><span class="small muted">${esc(a.notes)}</span>`:""}
+      ${S.admin&&a.agent_email?`<br><span class="small muted">Agent: ${esc(agentOf(a.agent_email).full_name||a.agent_email)}</span>`:""}</span>
+      <span style="white-space:nowrap"><span class="tag">${esc(a.status)}</span> ${a.status==="Booked"?`<button class="btn sm" data-apst="${a.id}" data-v="Done">Done</button> <button class="btn sm" data-apst="${a.id}" data-v="Cancelled">Cancel</button>`:""}</span></li>`;
+  const up=rows.filter(a=>new Date(a.start_at).getTime()>=now-36e5), past=rows.filter(a=>new Date(a.start_at).getTime()<now-36e5);
+  el.className="";
+  el.innerHTML=`<h3 style="margin:6px 0 8px">Coming up</h3><ul class="list">${up.map(line).join("")||"<li class='muted small'>No upcoming appointments.</li>"}</ul>
+    ${past.length?`<h3 style="margin:18px 0 8px">Last 7 days</h3><ul class="list">${past.reverse().map(line).join("")}</ul>`:""}`;
+  el.querySelectorAll("[data-apst]").forEach(b=>b.onclick=async()=>{ const {error:e}=await sb.from("appointments").update({status:b.dataset.v}).eq("id",b.dataset.apst); if(e) return toast(e.message); loadAppts(); });
+}
 
 async function loadVisitors(){
   const el=document.getElementById("vis"); if(!el||!sb) return;

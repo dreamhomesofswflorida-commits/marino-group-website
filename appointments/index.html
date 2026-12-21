@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book an Appointment | Marino Group</title>
+<meta name="description" content="Book a free consultation with a Marino Group agent, or a free in-home estimate with Wooden Concept Renovations. Pick a day and time online.">
+<link rel="icon" href="/img/marino_logo_transparent_gold.png">
+<link rel="canonical" href="https://marinogroupswfl.com/appointments/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600&family=Marcellus&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f6f3ee;--surface:#fff;--sunk:#ece6dc;--fg:#1e1d1c;--muted:#655f56;--line:#ddd5c8;--gold:#b8955d;--gold-soft:#d8c3a0;--ok:#3d7a4f;--warn:#a8642a;--top:#141312;--ontop:#f3ece0;
+--display:"Jost","Futura","Century Gothic",Arial,sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1d1b19;--sunk:#25221f;--fg:#efe8dc;--muted:#a79e90;--line:#36322d;--gold:#d3b585;--gold-soft:#e3cfa9;--ok:#7fbf8e;--warn:#e0a46a;color-scheme:dark}}
+body.wooden{--bg:#f3ece1;--surface:#fbf8f2;--sunk:#e7dccb;--fg:#2b1f17;--muted:#6e5d4f;--line:#d6c7b1;--gold:#8a5a2b;--gold-soft:#e2c9a4;--top:#22180f;--ontop:#f3ece1;--display:"Marcellus",Georgia,serif;--body:"Work Sans","Segoe UI",Arial,sans-serif}
+@media (prefers-color-scheme:dark){body.wooden{--bg:#1a130d;--surface:#22190f;--sunk:#2c2117;--fg:#efe5d5;--muted:#b5a38e;--line:#3d2f22;--gold:#d29a5c;--gold-soft:#e2c9a4}}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:22px}
+p{margin:0}a{color:inherit}
+.top{background:var(--top);color:var(--ontop)}.top .wrap{display:flex;align-items:center;gap:16px;padding-block:14px}
+.top a.home{font:500 18px var(--display);letter-spacing:.08em;text-decoration:none}.top span{opacity:.75;font-size:14px}
+.top a.call{margin-left:auto;text-decoration:none;font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding-inline:20px}
+main{padding-block:32px 60px}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip,.day,.slot{font:inherit;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer}
+.chip{padding:9px 14px;border-radius:999px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:12px}
+.day{min-width:74px;padding:8px 10px;text-align:center}.day b{display:block;font:500 20px var(--display)}
+.chip.on,.day.on,.slot.on{background:var(--gold-soft);border-color:var(--gold);color:#1e1d1c}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.slot{padding:9px 6px}.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 16px var(--body);padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold-soft);border-color:var(--gold);color:#1e1d1c}.btn:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;background:var(--sunk)}
+.pill.Booked{background:#3d7a4f22;color:var(--ok)}.pill.Cancelled{background:#a8642a22;color:var(--warn)}
+.err{color:#b4472c;margin-top:10px}
+.demo{background:var(--gold-soft);color:#1e1d1c;text-align:center;font-size:13px;padding:6px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 20px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Book an Appointment","url":"https://marinogroupswfl.com/appointments/","publisher":{"@type":"RealEstateAgent","@id":"https://marinogroupswfl.com/#org","name":"Marino Group","parentOrganization":{"@type":"Organization","name":"Waterfront Realty Group, Inc."}}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" id="brand" href="/">MARINO GROUP</a><span id="sub">Appointments</span><a class="call" id="call" href="tel:+12397762393">(239) 776-2393</a></div></header>
+<div class="demo" id="demo" hidden>Demo mode. Bookings are not saved.</div>
+<main class="wrap" id="app"><p class="muted">Loading…</p></main>
+<footer id="foot"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/js/config.js?v=20261220"></script>
+<script>
+const C = window.MG_CONFIG || {};
+const LIVE = !!(C.SUPABASE_URL && C.SUPABASE_ANON_KEY && window.supabase);
+const sb = LIVE ? supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY) : null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when = d => new Date(d).toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
+const params = new URLSearchParams(location.search);
+const BIZ = params.get("b")==="wooden" ? "wooden" : "marino";
+$("#demo").hidden = LIVE;
+
+const CFG = {
+  marino:{ brand:"MARINO GROUP", sub:"Appointments", phone:"(239) 776-2393", tel:"+12397762393", home:"/",
+    eyebrow:"Marino Group", title:"Book a free consultation",
+    intro:"Pick what you need, choose your agent and a time that works for you. Times are Naples (Eastern) time.",
+    kinds:["Listing consultation","Buyer consultation","Home value review","Investor call"], minutes:30,
+    meets:["Phone call","Video call","In person"],
+    foot:`Marino Group by Jorge Marino LLC · <b>Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity · (239) 776-2393 · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>` },
+  wooden:{ brand:"WOODEN CONCEPT", sub:"Free estimates", phone:"(239) 821-9261", tel:"+12398219261", home:"/woodenconcept/",
+    eyebrow:"Wooden Concept Renovations", title:"Book a free in-home estimate",
+    intro:"Our team comes to your home, measures and talks through your project. You get a clear written estimate. Times are Naples (Eastern) time.",
+    kinds:["Kitchen estimate","Closet estimate","Wood wall / other estimate"], minutes:60, meets:null,
+    foot:`Wooden Concept Renovations LLC · Naples, FL · (239) 821-9261 · woodencor.com` }
+}[BIZ];
+if(BIZ==="wooden"){ document.body.classList.add("wooden"); document.title = "Book a Free Estimate | Wooden Concept Renovations"; $("link[rel=icon]").href="/woodenconcept/img/icon.png"; }
+$("#brand").textContent = CFG.brand; $("#brand").href = CFG.home; $("#sub").textContent = CFG.sub;
+$("#call").textContent = CFG.phone; $("#call").href = "tel:"+CFG.tel; $("#foot").innerHTML = CFG.foot;
+
+async function rpc(fn, args){ if(!LIVE) throw new Error("demo"); const {data,error} = await sb.rpc(fn,args); if(error) throw new Error(error.message); return data; }
+
+function etOffset(dateStr){
+  const d = new Date(dateStr+"T12:00:00Z");
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",timeZoneName:"shortOffset"}).formatToParts(d).find(x=>x.type==="timeZoneName").value;
+  const h = parseInt(p.replace("GMT",""),10); return (h<0?"-":"+")+String(Math.abs(h)).padStart(2,"0")+":00";
+}
+function etDate(offsetDays){ return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York"}).format(new Date(Date.now()+offsetDays*864e5)); }
+
+async function bookView(){
+  let agents = [];
+  if(BIZ==="marino"){ try{ agents = LIVE ? (await rpc("appt_agents",{})).map(a=>a.full_name) : ["Jorge Marino"]; }catch(e){ agents = []; } }
+  const pick = params.get("a");
+  const S = {kind: CFG.kinds.includes(params.get("k")) ? params.get("k") : CFG.kinds[0], meet: CFG.meets ? CFG.meets[0] : null,
+    agent: agents.find(a=>a.toLowerCase()===(pick||"").toLowerCase()) || agents[0] || "", day:null, time:null, busy:[]};
+  const days = Array.from({length:30},(_,i)=>etDate(i)).filter(d=>new Date(d+"T12:00:00").getDay()!==0);
+  async function loadBusy(){ try{ S.busy = LIVE ? await rpc("appt_busy",{p_business:BIZ,p_agent:S.agent||null}) : []; }catch(e){ S.busy=[]; } }
+  const taken = iso => { const s=new Date(iso).getTime(), e=s+CFG.minutes*6e4; return S.busy.some(b=>{const bs=new Date(b.start_at).getTime(), be=bs+b.minutes*6e4; return s<be && bs<e;}); };
+  function slotsFor(day){
+    const off = etOffset(day), out=[], step = CFG.minutes;
+    for(let m=9*60; m+CFG.minutes<=18*60; m+=step){
+      const iso = `${day}T${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}:00${off}`;
+      out.push({iso,label:new Date(iso).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}),
+        dis: new Date(iso) < new Date(Date.now()+2*36e5) || taken(iso)});
+    }
+    return out;
+  }
+  const openDay = d => slotsFor(d).some(s=>!s.dis);
+  await loadBusy();
+  S.day = days.find(openDay) || days[0];
+  function draw(){
+    $("#app").innerHTML = `<span class="eyebrow">${esc(CFG.eyebrow)}</span><h1 style="margin-top:8px">${esc(CFG.title)}</h1>
+      <p class="muted" style="margin-top:8px;max-width:640px">${esc(CFG.intro)}</p>
+      <div class="card" style="margin-top:20px">
+        <h2>1. What is it for?</h2>
+        <div class="chips">${CFG.kinds.map(k=>`<button type="button" class="chip ${k===S.kind?"on":""}" data-k="${esc(k)}">${esc(k)}</button>`).join("")}</div>
+        ${CFG.meets?`<label>How would you like to meet?</label><div class="chips" style="margin-top:0">${CFG.meets.map(m=>`<button type="button" class="chip ${m===S.meet?"on":""}" data-m="${esc(m)}">${esc(m)}</button>`).join("")}</div>`:""}
+        ${agents.length>1?`<label for="ag">Agent</label><select id="ag" style="max-width:320px">${agents.map(a=>`<option ${a===S.agent?"selected":""}>${esc(a)}</option>`).join("")}</select>`:""}
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>2. Pick a day and time</h2>
+        <div class="days">${days.map(d=>{const x=new Date(d+"T12:00:00");return `<button type="button" class="day ${d===S.day?"on":""}" data-day="${d}" ${openDay(d)?"":"disabled"}>${x.toLocaleDateString("en-US",{weekday:"short"})}<b>${x.getDate()}</b><span class="small">${x.toLocaleDateString("en-US",{month:"short"})}</span></button>`}).join("")}</div>
+        <div class="slots">${slotsFor(S.day).map(s=>`<button type="button" class="slot ${s.iso===S.time?"on":""}" data-t="${s.iso}" ${s.dis?"disabled":""}>${s.label}</button>`).join("")}</div>
+        <p class="small muted" style="margin-top:10px">${CFG.minutes} minutes · Monday to Saturday, 9 AM to 6 PM</p>
+      </div>
+      <form class="card" id="bk" style="margin-top:16px">
+        <h2>3. Your details</h2>
+        <div class="row"><div><label for="nm">Your name</label><input id="nm" required autocomplete="name" maxlength="80"></div><div><label for="ph">Mobile</label><input id="ph" type="tel" required autocomplete="tel"></div></div>
+        <div class="row"><div><label for="em">Email (optional)</label><input id="em" type="email" autocomplete="email"></div>
+          <div><label for="ad">${BIZ==="wooden"?"Address for the estimate":"Property address (optional)"}</label><input id="ad" ${BIZ==="wooden"?"required":""} autocomplete="street-address" maxlength="200"></div></div>
+        <label for="nt">${BIZ==="wooden"?"Tell us about the project (optional)":"Anything we should know? (optional)"}</label><textarea id="nt" rows="3" maxlength="1000"></textarea>
+        <p class="err" id="err" hidden></p>
+        <button class="btn gold" id="go" style="margin-top:16px">Book this time</button>
+        <p class="small muted" style="margin-top:10px">Free, no obligation. We'll call you if anything changes.</p>
+      </form>`;
+    document.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.kind=b.dataset.k;draw();});
+    document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{S.meet=b.dataset.m;draw();});
+    if($("#ag")) $("#ag").onchange = async e=>{ S.agent=e.target.value; S.time=null; await loadBusy(); S.day = days.find(openDay)||S.day; draw(); };
+    document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{S.day=b.dataset.day;S.time=null;draw();});
+    document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.time=b.dataset.t;draw();});
+    let busyNow = false;
+    $("#bk").onsubmit = async e=>{
+      e.preventDefault(); const er=$("#err"); er.hidden=true;
+      if(busyNow) return;
+      if(!S.time){ er.textContent="Pick a time above."; er.hidden=false; return; }
+      if(!LIVE){ er.textContent="Demo mode: this booking was not saved."; er.hidden=false; return; }
+      busyNow = true; $("#go").disabled = true; $("#go").textContent = "Booking…";
+      try{
+        const token = await rpc("book_appointment",{p_business:BIZ,p_kind:S.kind,p_meet:S.meet,p_agent:S.agent||null,p_start:S.time,p_minutes:CFG.minutes,
+          p_name:$("#nm").value.trim(),p_phone:$("#ph").value.trim(),p_email:$("#em").value.trim(),p_address:$("#ad").value.trim(),p_notes:$("#nt").value.trim()});
+        location.href = `?b=${BIZ}&t=${token}`;
+      }catch(x){ busyNow=false; $("#go").disabled=false; $("#go").textContent="Book this time"; er.textContent = x.message; er.hidden=false; await loadBusy(); }
+    };
+  }
+  draw();
+}
+
+function ics(a){
+  const s = new Date(a.start_at), e = new Date(s.getTime()+a.minutes*6e4), f = d=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const who = BIZ==="wooden" ? "Wooden Concept Renovations" : "Marino Group";
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//"+who+"//EN","BEGIN:VEVENT","UID:"+f(s)+"@marinogroupswfl.com","DTSTAMP:"+f(new Date()),"DTSTART:"+f(s),"DTEND:"+f(e),
+    "SUMMARY:"+a.kind+" - "+who,"DESCRIPTION:"+(a.agent_name?"With "+a.agent_name+". ":"")+"Questions: "+CFG.phone,(a.address?"LOCATION:"+a.address.replace(/[,;]/g," "):""),"END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+  return "data:text/calendar;charset=utf-8,"+encodeURIComponent(body);
+}
+
+async function statusView(token){
+  let a; try{ a = (await rpc("appt_status",{p_token:token}))[0]; }catch(e){}
+  if(!a){ $("#app").innerHTML = `<h1>Appointment not found</h1><p class="muted" style="margin-top:8px">Check your link, or call ${CFG.phone}.</p>`; return; }
+  const past = new Date(a.start_at) < new Date();
+  $("#app").innerHTML = `<span class="eyebrow">${esc(CFG.eyebrow)}</span><h1 style="margin-top:6px">${a.status==="Cancelled"?"Appointment cancelled":"You're booked"}</h1>
+    <div class="card" style="margin-top:18px"><span class="pill ${esc(a.status)}">${esc(a.status)}</span>
+      <p style="margin-top:10px;font-size:20px">${esc(a.kind)}</p>
+      <p style="margin-top:4px;font-size:18px">${when(a.start_at)} · ${a.minutes} min</p>
+      <p class="muted" style="margin-top:6px">${[a.meet, a.agent_name?"with "+a.agent_name:null, a.address].filter(Boolean).map(esc).join(" · ")}</p>
+      <p class="muted small" style="margin-top:12px">Save this page. You can come back to it to cancel.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        ${a.status==="Booked"&&!past?`<a class="btn gold" href="${ics(a)}" download="appointment.ics">Add to my calendar</a><button class="btn" id="cx">Cancel</button>`:""}
+        ${a.status==="Cancelled"?`<a class="btn gold" href="?b=${BIZ}">Pick another time</a>`:""}
+        <a class="btn" href="tel:${CFG.tel}">Call ${CFG.phone}</a>
+      </div></div>`;
+  if($("#cx")) $("#cx").onclick = async()=>{ if(!confirm("Cancel this appointment?")) return; await rpc("appt_cancel",{p_token:token}); statusView(token); };
+}
+
+if(params.get("t")) statusView(params.get("t")); else bookView();
+</script>
+<script src="/js/app-back.js"></script>
+<script src="/js/track.js" defer></script>
+</body>
+</html>
