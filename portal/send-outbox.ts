@@ -78,7 +78,7 @@ Deno.serve(async () => {
         try { ({ subject, body } = await toSpanish(subject, body)); } catch (_) { /* send the English version rather than nothing */ }
       }
       await send(m.to_email, subject, body, smtp);
-      await db.from("outbox").update({ status: "sent", sent_at: new Date().toISOString(), error: null }).eq("id", m.id);
+      await db.from("outbox").update({ status: "sent", sent_at: new Date().toISOString(), error: null, subject, body }).eq("id", m.id);
       sent++;
     } catch (e) {
       await db.from("outbox").update({ status: "failed", error: String(e).slice(0, 500) }).eq("id", m.id);
