@@ -14,6 +14,36 @@ const GMAIL_PASS = Deno.env.get("GMAIL_APP_PASSWORD");
 const RESEND = Deno.env.get("RESEND_API_KEY");
 const FROM = Deno.env.get("MAIL_FROM") || (GMAIL_USER ? `Marino Group <${GMAIL_USER}>` : "Marino Group <onboarding@resend.dev>");
 const REPLY_TO = Deno.env.get("REPLY_TO") || GMAIL_USER || "dhomeswfl@gmail.com";
+const AI_KEY = (Deno.env.get("ANTHROPIC_API_KEY") || "").replace(/\s+/g, "") || undefined;
+
+// Customers marked "Español" on their deal get their emails in Spanish. Agents and everyone else get English.
+async function wantsSpanish(to: string) {
+  const { data } = await db.from("deals").select("id").ilike("client_email", to).eq("language", "es").limit(1);
+  return !!data?.length;
+}
+async function toSpanish(subject: string, body: string) {
+  if (!AI_KEY) throw new Error("no AI key");
+  const ask = (auth: Record<string, string>) => fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { ...auth, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-haiku-5-5", max_tokens: 2000,
+      system: "Translate this real estate email from English to natural, warm Latin American Spanish for a homeowner in Florida. Use usted. " +
+        "Keep every link, email address, phone number, price, date and street address exactly as written. Keep company names (Marino Group, " +
+        "Jorge Marino LLC, Waterfront Realty Group, Inc., Title 239 LLC) unchanged. Never use the word 'cliente' for the reader. " +
+        "Reply with JSON only: {\"subject\": \"...\", \"body\": \"...\"}.",
+      messages: [{ role: "user", content: JSON.stringify({ subject, body }) }],
+    }),
+  });
+  let r = await ask({ "x-api-key": AI_KEY });
+  if (r.status === 401) r = await ask({ "Authorization": `Bearer ${AI_KEY}` });
+  if (!r.ok) throw new Error(`AI ${r.status}`);
+  const j = await r.json();
+  const txt = (j.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
+  const out = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+  if (!out.subject || !out.body || String(out.body).length < 20) throw new Error("bad translation");
+  return { subject: String(out.subject), body: String(out.body) };
+}
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 const html = (body: string) =>
@@ -43,7 +73,11 @@ Deno.serve(async () => {
   let sent = 0;
   for (const m of rows) {
     try {
-      await send(m.to_email, m.subject, m.body, smtp);
+      let subject = m.subject, body = m.body;
+      if (await wantsSpanish(m.to_email)) {
+        try { ({ subject, body } = await toSpanish(subject, body)); } catch (_) { /* send the English version rather than nothing */ }
+      }
+      await send(m.to_email, subject, body, smtp);
       await db.from("outbox").update({ status: "sent", sent_at: new Date().toISOString(), error: null }).eq("id", m.id);
       sent++;
     } catch (e) {

@@ -272,6 +272,11 @@ async function enter(email, demoRole){
   S.admin = S.role==="agent" && (demoRole || S.data.team.some(a=>a.email.toLowerCase()===S.user && (a.role||"admin")==="admin"));
   $("#who").hidden = false; $("#whoName").textContent = S.role==="agent" ? agentOf(S.user).full_name : S.user;
   S.tab = S.role==="agent" ? "board" : null;
+  // Customers whose agent marked them as Spanish speakers see the portal in Spanish (they can still switch).
+  if(S.role==="client" && !demoRole){
+    try{ const es=(S.data.deals||[]).some(d=>d.language==="es");
+      if(es && !localStorage.getItem("mg_lang")){ localStorage.setItem("mg_lang","es"); location.reload(); return; } }catch(e){}
+  }
   render();
 }
 $("#signOut").onclick = async ()=>{ if(LIVE) await sb.auth.signOut(); S.user=null; MEM=demoData(); $("#who").hidden=true; renderLogin(); };
@@ -650,7 +655,7 @@ function renderAgent(){
     if(ex){ openDeal(ex.id); return; }
     const g = webGroup(l);
     const row = {address:l.address || `Home search · ${l.name||em}`, side: g==="seller"?"seller":"buyer", stage:"Lead",
-      client_name:l.name||null, client_email:em, agent_email:(S.admin && l.agent_email) ? l.agent_email.toLowerCase() : S.user, price:null, partner_emails:[]};
+      client_name:l.name||null, client_email:em, language:/^(es|spanish|espa)/i.test(l.language||"")?"es":"en", agent_email:(S.admin && l.agent_email) ? l.agent_email.toLowerCase() : S.user, price:null, partner_emails:[]};
     try{ const deal = await db.insert("deals",row); await loadAll(); render(); openDeal(deal.id);
       toast("Customer portal created. Use \"Copy customer invite\" to send it personally."); }catch(e){ toast("Could not create: "+e.message); }
   });
@@ -707,6 +712,7 @@ function openDeal(id){
     </div>
     <div class="row" style="margin-top:10px;flex-wrap:wrap">
       <div style="flex:1;min-width:200px"><label>Customer email</label><input id="cemIn" type="email" value="${esc(d.client_email??"")}"></div>
+      <div style="min-width:130px"><label>Customer language</label><select id="langSel"><option value="en"${d.language==="es"?"":" selected"}>English</option><option value="es"${d.language==="es"?" selected":""}>Español</option></select></div>
       <div style="flex:1;min-width:240px"><label>Lender / title emails</label><input id="ptnIn" value="${esc((d.partner_emails||[]).join(", "))}" placeholder="comma separated"></div>
       <button class="btn sm" id="saveD" style="align-self:end">Save</button>
       <button class="btn sm" id="invite" style="align-self:end">Copy customer invite</button>
@@ -809,7 +815,7 @@ function openDeal(id){
   const close = ()=>{ el.remove(); S.openDeal=null; };
   $("#closeD").onclick = close; el.onclick = e=>{ if(e.target===el) close(); };
   $("#saveD").onclick = async()=>{
-    const patch = {stage:$("#stageSel").value,price:$("#priceIn").value?+$("#priceIn").value:null,closing_date:$("#closeIn").value||null,client_email:$("#cemIn").value.trim().toLowerCase()||null,
+    const patch = {stage:$("#stageSel").value,price:$("#priceIn").value?+$("#priceIn").value:null,closing_date:$("#closeIn").value||null,client_email:$("#cemIn").value.trim().toLowerCase()||null, language:$("#langSel").value,
       partner_emails:$("#ptnIn").value.split(/[,;\s]+/).map(x=>x.trim().toLowerCase()).filter(x=>x.includes("@"))};
     if($("#agSel")){ patch.agent_email=$("#agSel").value||d.agent_email; patch.co_agent_email=($("#coSel").value&&$("#coSel").value!==patch.agent_email)?$("#coSel").value:null; }
     try{ await db.update("deals",id,patch); Object.assign(d,patch); render(); openDeal(id); toast("Saved"); }catch(e){ toast(e.message); }
@@ -1404,6 +1410,7 @@ function homeDash(h){
 
 start();
 </script>
+<script src="/js/i18n.js?v=4" data-bottom="80"></script>
 <script src="/js/app-back.js?v=2" defer></script>
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#8a8379;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity. Market values, net sheets and payment figures are estimates for planning only, not an appraisal or legal, tax or financial advice. Information is deemed reliable but not guaranteed.</div>
