@@ -289,7 +289,21 @@ function renderLogin(){
         <input id="em" type="email" required placeholder="you@email.com" autocomplete="email">
         <button class="btn gold" style="margin-top:12px;width:100%;justify-content:center">Email me a sign-in code</button>
         <p class="small muted" style="margin:10px 0 0">No password needed. Use the email your agent has on file.</p>
-      </form>` : `
+      </form>
+      <div id="signupBox" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+        <b>New here?</b> <span class="small muted">Create your free home search portal: saved homes, new listings and a local agent for your area.</span>
+        <button type="button" class="btn" id="showSignup" style="margin-top:10px;width:100%;justify-content:center">Create my free portal</button>
+        <form id="signupForm" hidden>
+          <label for="su_nm">Your name</label><input id="su_nm" required autocomplete="name" maxlength="80">
+          <label for="su_em">Email</label><input id="su_em" type="email" required autocomplete="email">
+          <label for="su_ph">Mobile (optional)</label><input id="su_ph" type="tel" autocomplete="tel">
+          <label for="su_ar">Where are you looking?</label>
+          <select id="su_ar" required><option value="">Pick an area</option>${["Naples","Golden Gate Estates","Marco Island","Bonita Springs","Estero","Fort Myers","Lehigh Acres","Cape Coral","Port Charlotte","Punta Gorda","North Port"].map(a=>`<option>${a}</option>`).join("")}</select>
+          <label for="su_lg">Language</label><select id="su_lg"><option>English</option><option>Spanish</option><option>Russian</option></select>
+          <button class="btn gold" id="su_go" style="margin-top:12px;width:100%;justify-content:center">Create my portal</button>
+          <p class="small muted" style="margin:10px 0 0">We'll email you a sign-in code. A local Marino Group agent for your area will be there to help.</p>
+        </form>
+      </div>` : `
       <b>Preview the portal</b>
       <p class="small muted" style="margin:4px 0 0">Logins turn on once the database is connected. Pick a view to explore with sample data:</p>
       <div class="demo-pick">
@@ -302,6 +316,16 @@ function renderLogin(){
     <p class="small muted" style="margin-top:18px">Questions? Call ${OFFICE.phone}</p>
   </div>`;
   if(LIVE){
+    $("#showSignup").onclick = ()=>{ $("#signupForm").hidden=false; $("#showSignup").hidden=true; $("#su_nm").focus(); };
+    let signing = false;
+    $("#signupForm").onsubmit = async e=>{
+      e.preventDefault(); if(signing) return; signing = true;
+      const go=$("#su_go"); go.disabled=true; go.textContent="Creating your portal…";
+      const email=$("#su_em").value.trim();
+      const {error} = await sb.rpc("portal_signup",{p_name:$("#su_nm").value.trim(),p_email:email,p_phone:$("#su_ph").value.trim(),p_area:$("#su_ar").value,p_language:$("#su_lg").value});
+      if(error){ signing=false; go.disabled=false; go.textContent="Create my portal"; return toast(error.message); }
+      $("#signupBox").hidden = true; $("#em").value = email; $("#loginForm").requestSubmit();
+    };
     let sending = false;
     $("#loginForm").onsubmit = async e=>{
       e.preventDefault();
