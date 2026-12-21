@@ -142,14 +142,32 @@ If the request mentions safety, crime, demographics, "families", "kids" or schoo
         const since = new Date(Date.now() - 7 * 864e5).toISOString();
         const [{ data: sh }, { data: of }] = await Promise.all([
           admin.from("showings").select("start_at,status,fb_interest,fb_price,fb_comment").eq("deal_id", d.id).gte("start_at", since),
-          admin.from("offers").select("price,status").eq("deal_id", d.id),
+          admin.from("offers").select("price,status,received_at").eq("deal_id", d.id).order("received_at", { ascending: false }),
         ]);
+        const { data: hist } = await admin.from("listing_history").select("title,created_at").eq("deal_id", d.id).gte("created_at", since).order("created_at", { ascending: false }).limit(5);
+        const money = (n: unknown) => n ? "$" + Number(n).toLocaleString("en-US") : "";
+        const first = String(d.client_name || "").trim().split(/\s+/)[0] || "there";
+        const shown = (sh || []).filter((s) => s.status === "Confirmed").length;
+        const fb = (sh || []).filter((s) => s.fb_interest || s.fb_comment);
+        const live = (of || []).filter((o) => !/terminated|withdrawn|rejected|closed/i.test(String(o.status || "")));
+        const offerLine = live.length ? live.map((o) => `${o.status} ${money(o.price)}`.trim()).join("; ") : "none active";
         const facts = `Home: ${d.address}. List price: ${d.list_price || d.price || "n/a"}. Listed: ${d10(d.list_date)}. Stage: ${d.stage}.
 Showings in the last 7 days: ${(sh || []).filter((s) => s.status === "Confirmed").length}. Feedback: ${(sh || []).filter((s) => s.fb_interest || s.fb_comment).map((s) => `interest ${s.fb_interest}/5, price ${s.fb_price}, "${s.fb_comment || ""}"`).join("; ") || "none yet"}.
-Offers so far: ${(of || []).length}.`;
+Active offers (newest first): ${offerLine}.
+What happened this week: ${(hist || []).map((h) => h.title).join("; ") || "no changes"}.`;
         const text = await claude(RULES + "\nWrite a short weekly update email body (plain text, under 120 words) to the seller. Start with 'Hi <first name>,'. Use only these facts. End with: 'Questions? Reply here or open your Customer Portal.' Do not add a signature.",
-          [{ role: "user", content: `Seller name: ${d.client_name}.\n${facts}` }], 400);
-        await admin.rpc("queue_mail", { p_kind: "ai_seller_week_" + week, p_rel: d.id, p_to: d.client_email, p_subject: "Your weekly listing update: " + String(d.address).split(",")[0], p_body: text });
+          [{ role: "user", content: `Seller name: ${d.client_name}.\n${facts}` }], 400).catch(() => "");
+        // Never send an empty or broken update: fall back to a plain factual note.
+        let body = String(text || "").replace(/^HANDOFF:.*$/gim, "").trim();
+        if (body.length < 80 || !/^hi\b/i.test(body)) {
+          body = `Hi ${first},\n\nHere is this week's update on ${String(d.address).split(",")[0]}.\n\n` +
+            `- List price: ${money(d.list_price || d.price) || "n/a"}\n` +
+            `- Showings in the last 7 days: ${shown}${fb.length ? ` (${fb.length} with feedback)` : ""}\n` +
+            `- Offers: ${offerLine}\n` +
+            ((hist || []).length ? `- This week: ${(hist || []).map((h) => h.title).join("; ")}\n` : "") +
+            `\nQuestions? Reply here or open your Customer Portal.`;
+        }
+        await admin.rpc("queue_mail", { p_kind: "ai_seller_week_" + week, p_rel: d.id, p_to: d.client_email, p_subject: "Your weekly listing update: " + String(d.address).split(",")[0], p_body: body });
         n++;
       }
       return reply({ ok: true, sellers: n });
