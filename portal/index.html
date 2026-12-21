@@ -457,6 +457,7 @@ function renderAgent(){
   const tabs = [["board","Transaction board"],["leads",`Leads${(newLeads+oppN)?` (${newLeads+oppN})`:""}`],["reviews",`Reviews${S.data.reviews.filter(r=>!r.approved).length?` (${S.data.reviews.filter(r=>!r.approved).length})`:""}`],["alerts","Emails"],["showings",`Showings${pendingShows?` (${pendingShows})`:""}`],["tasks","My tasks"],["activity","Listing activity"],["homes","Homeowners"],["new","+ New deal"]];
   if(S.admin) tabs.splice(tabs.length-1,0,["visitors","Website visitors"]);
   tabs.splice(tabs.length-1,0,["appts","Appointments"]);
+  tabs.splice(tabs.length-1,0,["reo","Bank & REO"]);
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -516,6 +517,36 @@ function renderAgent(){
       <ul class="list">${rs.map(r=>`<li style="align-items:start"><span class="grow"><b style="font-weight:600;color:var(--gold)">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</b> ${esc(r.name)} <span class="small muted">${esc(r.role||"")} ${esc(r.city||"")} · ${esc(r.email||"")}</span><br>${esc(r.body)}</span>
         <span style="white-space:nowrap">${r.approved?`<span class="tag">On website</span> <button class="btn sm" data-rv="${r.id}" data-on="0">Hide</button>`:`<button class="btn sm gold" data-rv="${r.id}" data-on="1">Approve</button>`} <button class="btn sm" data-rvdel="${r.id}">Delete</button></span></li>`).join("") || "<li class='muted small'>No reviews yet. Send happy customers the link above.</li>"}</ul>
       <button class="btn sm" id="copyRv" style="margin-top:10px">Copy review request text</button></div>`;
+  }
+  if(S.tab==="reo"){
+    const mine = (S.data.seller_opps||[]).filter(o=>(S.admin||String(o.agent_email||"").toLowerCase()===S.user) && o.opp_type==="Bank-owned / auction");
+    const P = [
+      ["RES.NET","Most banks and loan servicers use it to send BPO requests and REO listings to agents.","Each agent","Free plan: BPOs and offers. PRO+ ($700/yr) is required to receive REO listing assignments. Start free.","https://agent.res.net/registration/AccountStep"],
+      ["Fannie Mae (HomePath)","Fannie Mae's own foreclosed homes. Listing agents and vendors register in its supplier system, ProcureOne.","Agent or company","Needs a W-9. Registering does not guarantee assignments.","https://procureone.fanniemae.com/"],
+      ["VRM Mortgage Services","VA-owned homes. Free to join.","Broker (Waterfront)","Waterfront registers as the broker; our agents work the listings under Waterfront.","https://www.vrmco.com/join-our-network/"],
+      ["HUD Home Store","FHA homes. Offers are submitted with the brokerage's HUD NAID number.","Broker (Waterfront)","Ask Jorge for Waterfront's NAID before submitting a HUD offer.","https://www.hudhomestore.gov"],
+      ["Auction.com · Xome","Bank and servicer auctions; agents can register buyers and earn on closed sales.","Each agent","Free agent accounts. Check each auction's terms before registering a buyer.","https://www.auction.com"],
+      ["Altisource · Hubzu","Servicer-owned homes and online auctions.","Agent or company","Vendor registration on the Altisource site.","https://www.altisource.com"]
+    ];
+    body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Bank &amp; REO</h2><span class="small muted">Team only · not on the public website</span></div>
+      <p class="muted" style="margin-top:6px">How our team gets bank-owned (REO) listings and BPO work, and the bank-owned homes assigned to you.</p></div>
+    <div class="card" style="margin-top:16px"><h2 style="font-size:20px">Bank-owned homes assigned to you (${mine.length})</h2>
+      ${mine.length?`<table style="margin-top:8px"><thead><tr><th>Property</th><th>Price / bid</th><th>Status</th><th></th></tr></thead><tbody>${mine.map(o=>`<tr><td>${esc(o.address)}<br><span class="small muted">${esc(o.city||"")}</span></td><td>${o.key_amount?money(o.key_amount):"—"}<br><span class="small muted">${esc(o.key_label||"")}${o.sale_date?" · "+fmt(o.sale_date):""}</span></td><td>${esc(o.status||"New")}</td><td>${o.source_url?`<a class="btn sm" href="${esc(o.source_url)}" target="_blank" rel="noopener">Open</a>`:""}</td></tr>`).join("")}</tbody></table>
+      <button class="btn sm" id="reoLeads" style="margin-top:10px">Work them in Leads → Investors</button>`:`<p class="small muted" style="margin-top:6px">None right now. New bank-owned and auction homes arrive every Tuesday and show up here and in Leads → Investors.</p>`}</div>
+    <div class="card" style="margin-top:16px"><h2 style="font-size:20px">Where banks give listings to agents</h2>
+      <table style="margin-top:8px"><thead><tr><th>Program</th><th>What it is</th><th>Who signs up</th><th>Notes</th><th></th></tr></thead><tbody>
+      ${P.map(r=>`<tr><td><b>${r[0]}</b></td><td class="small">${r[1]}</td><td class="small">${r[2]}</td><td class="small">${r[3]}</td><td><a class="btn sm" href="${r[4]}" target="_blank" rel="noopener">Open</a></td></tr>`).join("")}</tbody></table>
+      <p class="small muted" style="margin-top:8px">No program guarantees listings. Asset managers usually start new agents with BPOs and give listings to the agents who deliver fast, accurate work.</p></div>
+    <div class="card" style="margin-top:16px"><h2 style="font-size:20px">How to win bank work</h2>
+      <ul style="margin:8px 0 0 18px;line-height:1.7">
+        <li><b>Talk to Jorge first</b> before signing up anywhere that asks for the brokerage, so Waterfront Realty Group, Inc. can approve it.</li>
+        <li><b>Have ready:</b> your license number, Waterfront's office (3066 Tamiami Trail N, Suite 202, Naples, FL 34103), a W-9, and proof of E&amp;O insurance.</li>
+        <li><b>BPOs first:</b> accept them quickly, visit the property, use solid nearby comps and submit on time. Speed and accuracy are what get you listings.</li>
+        <li><b>Sell our strengths:</b> English, Spanish and Russian; agents across Collier, Lee and Charlotte; live seller portals for every listing.</li>
+        <li><b>Never pay</b> anyone who promises REO listings for a fee. Real programs are run by the banks, servicers and asset managers above.</li>
+        <li>Questions: call or text Jorge at (239) 776-2393.</li>
+      </ul></div>`;
+    setTimeout(()=>{ const b=document.getElementById("reoLeads"); if(b) b.onclick=()=>{S.tab="leads";S.lg="investor";render();}; },0);
   }
   if(S.tab==="appts"){
     body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Appointments</h2><span class="small muted">Booked online at <a href="/appointments/" target="_blank">${location.host}/appointments</a>${S.admin?` · Wooden Concept estimates: <a href="/appointments/?b=wooden" target="_blank">link</a>`:""}</span></div><div id="appts" class="muted" style="margin-top:10px">Loading…</div></div>`;
