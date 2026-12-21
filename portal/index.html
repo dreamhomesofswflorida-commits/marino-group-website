@@ -141,9 +141,9 @@ function demoData(){
   return {
     team_members:[{email:"dhomeswfl@gmail.com",full_name:"Jorge Marino",phone:"(239) 776-2393"}],
     deals:[
-      {id:d1,address:"2728 Randall Blvd, Naples, FL 34120",side:"seller",stage:"Inspection",client_name:"Sample Seller",client_email:"client@example.com",agent_email:"dhomeswfl@gmail.com",price:625000,contract_date:addDays(t,-12),closing_date:addDays(t,23)},
-      {id:d2,address:"298 Castaways St, Marco Island, FL 34145",side:"seller",stage:"Showing / Listing Prep",client_name:"Sample Owner",client_email:"owner@example.com",agent_email:"dhomeswfl@gmail.com",price:3350000,list_price:3350000,list_date:addDays(t,-18),listing_status:"Active",mls_number:"226000000",showings_open:true,showing_approval:"seller",showing_notes:"Lockbox on the front door, code 1234. Please remove shoes.",cma_low:3200000,cma_high:3450000,cma_value:3350000,cma_date:addDays(t,-20),cma_note:"Recent sales on Castaways support the current price. We will review again after 30 days on market."},
-      {id:d3,address:"5622 Deauville Ct, Cape Coral, FL",side:"buyer",stage:"Financing & Appraisal",client_name:"Sample Buyer",client_email:"buyer@example.com",agent_email:"dhomeswfl@gmail.com",price:410000,contract_date:addDays(t,-24),closing_date:addDays(t,11)},
+      {id:d1,address:"100 Sample Oak Ln, Naples, FL 34120",side:"seller",stage:"Inspection",client_name:"Sample Seller",client_email:"client@example.com",agent_email:"dhomeswfl@gmail.com",price:625000,contract_date:addDays(t,-12),closing_date:addDays(t,23)},
+      {id:d2,address:"200 Sample Bay Dr, Marco Island, FL 34145",side:"seller",stage:"Showing / Listing Prep",client_name:"Sample Owner",client_email:"owner@example.com",agent_email:"dhomeswfl@gmail.com",price:3350000,list_price:3350000,list_date:addDays(t,-18),listing_status:"Active",mls_number:"226000000",showings_open:true,showing_approval:"seller",showing_notes:"Lockbox on the front door, code 1234. Please remove shoes.",cma_low:3200000,cma_high:3450000,cma_value:3350000,cma_date:addDays(t,-20),cma_note:"Recent sales on Castaways support the current price. We will review again after 30 days on market."},
+      {id:d3,address:"300 Sample Palm Ct, Cape Coral, FL",side:"buyer",stage:"Financing & Appraisal",client_name:"Sample Buyer",client_email:"buyer@example.com",agent_email:"dhomeswfl@gmail.com",price:410000,contract_date:addDays(t,-24),closing_date:addDays(t,11)},
       {id:d4,address:"Golden Gate Estates lot, Naples",side:"buyer",stage:"Lead",client_name:"New Lead",client_email:"",agent_email:"dhomeswfl@gmail.com",price:null}
     ],
     milestones:[...ms(d1,addDays(t,-12),2),...ms(d3,addDays(t,-24),4)],
@@ -973,11 +973,16 @@ const NET_SHEET_ONLY=new Set(["c0cf075a-0b92-42d0-b702-7b50f6bcad4c"]);
 
 async function loadAppts(){
   const el=document.getElementById("appts"); if(!el) return;
-  if(!sb){ el.textContent="Appointments show here once the database is connected."; return; }
+  let rows;
+  if(!sb){ const d=n=>new Date(Date.now()+n*36e5).toISOString();
+    rows=[{id:"x1",business:"marino",kind:"Listing consultation",meet:"In person",start_at:d(20),status:"Booked",name:"Sample Homeowner",phone:"(239) 555-0150",email:"home@example.com",address:"400 Sample Pine St, Naples, FL",notes:"Thinking of selling in spring",agent_email:S.user},
+          {id:"x2",business:"marino",kind:"Buyer consultation",meet:"Video call",start_at:d(46),status:"Booked",name:"Sample Buyer",phone:"(239) 555-0151",agent_email:S.user}];
+  } else {
   const since=new Date(Date.now()-7*864e5).toISOString();
   const {data,error}=await sb.from("appointments").select("*").gte("start_at",since).order("start_at");
   if(error){ el.textContent="Couldn't load appointments: "+error.message; return; }
-  const rows=data||[], now=Date.now();
+  rows=data||[]; }
+  const now=Date.now();
   const fmtA=d=>new Date(d).toLocaleString("en-US",{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"America/New_York"});
   const line=a=>`<li style="align-items:start"><span class="grow"><b>${fmtA(a.start_at)}</b> · ${esc(a.kind)}${a.meet?` · ${esc(a.meet)}`:""}${a.business==="wooden"?' <span class="tag">Wooden Concept</span>':""}
       <br>${esc(a.name)} · <a href="tel:${esc((a.phone||"").replace(/[^\d+]/g,""))}">${esc(a.phone||"")}</a>${a.email?` · ${esc(a.email)}`:""}${a.address?`<br><span class="small muted">${esc(a.address)}</span>`:""}${a.notes?`<br><span class="small muted">${esc(a.notes)}</span>`:""}
@@ -987,7 +992,7 @@ async function loadAppts(){
   el.className="";
   el.innerHTML=`<h3 style="margin:6px 0 8px">Coming up</h3><ul class="list">${up.map(line).join("")||"<li class='muted small'>No upcoming appointments.</li>"}</ul>
     ${past.length?`<h3 style="margin:18px 0 8px">Last 7 days</h3><ul class="list">${past.reverse().map(line).join("")}</ul>`:""}`;
-  el.querySelectorAll("[data-apst]").forEach(b=>b.onclick=async()=>{ const {error:e}=await sb.from("appointments").update({status:b.dataset.v}).eq("id",b.dataset.apst); if(e) return toast(e.message); loadAppts(); });
+  el.querySelectorAll("[data-apst]").forEach(b=>b.onclick=async()=>{ if(!sb) return toast("Demo mode"); const {error:e}=await sb.from("appointments").update({status:b.dataset.v}).eq("id",b.dataset.apst); if(e) return toast(e.message); loadAppts(); });
 }
 
 async function loadVisitors(){
