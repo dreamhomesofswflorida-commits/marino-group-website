@@ -932,6 +932,18 @@ function renderClient(){
     const {data,error}=await sb.functions.invoke("marino-ai",{body:{mode:"doc",document_id:b.dataset.sum}});
     box.textContent = data?.summary || data?.message || data?.error || (error&&"Could not explain this file right now.") || "";
     b.disabled=false; });
+  document.querySelectorAll("[data-savephone]").forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.savephone, ph=$("#ph-"+id).value.trim(), ok=$("#sms-"+id).checked, st=$("#phs-"+id);
+    const digits=ph.replace(/\D/g,"");
+    if(digits.length<10){ st.textContent="Please enter a 10-digit phone number."; return; }
+    if(!LIVE){ st.textContent="Saved (demo)."; return; }
+    b.disabled=true;
+    const {error}=await sb.rpc("set_my_contact",{p_deal:id,p_phone:ph,p_sms_opt_in:ok});
+    b.disabled=false;
+    if(error){ st.textContent="Could not save right now. Please try again."; return; }
+    const d=S.data.deals.find(x=>x.id===id); if(d){ d.client_phone=ph; d.sms_opt_in=ok; }
+    st.textContent = ok ? "Saved. Text updates are on." : "Saved. Text updates are off.";
+  });
   bindTaskBoxes();
   bindPayCalc();
   askMarino();
@@ -1368,6 +1380,13 @@ function clientDeal(d){
         <ul class="list">${mine.map(x=>`<li><input type="checkbox" data-task="${x.id}" ${x.done?"checked":""}><span class="grow ${x.done?"done":""}">${esc(x.title)}</span><span class="small ${!x.done&&x.due_date&&x.due_date<t?"late":"muted"}">${fmt(x.due_date)}</span></li>`).join("") || "<li class='muted small'>Nothing for you right now.</li>"}</ul></div>
       <div class="card"><h2 style="font-size:18px">Documents</h2>
         <ul class="list">${docsOf(d.id).filter(x=>x.client_visible).map(x=>`<li style="flex-wrap:wrap"><span class="grow">${esc(x.name)}</span>${/\.pdf$/i.test(x.path)&&!x.ai_summary?`<button class="btn sm" data-sum="${x.id}">Explain it</button>`:""}<button class="btn sm" data-open="${esc(x.path)}">Open</button>${x.ai_summary?`<div class="ai-sum" style="flex-basis:100%">${esc(x.ai_summary)}</div>`:`<div class="ai-sum" id="sum-${x.id}" style="flex-basis:100%" hidden></div>`}</li>`).join("") || "<li class='muted small'>No documents yet.</li>"}</ul></div>
+      <div class="card"><h2 style="font-size:18px">Your phone and text updates</h2>
+        <p class="small muted">Add your cell phone so we can text you about your home: showings, offers and closing updates.</p>
+        <label class="small">Cell phone</label>
+        <input id="ph-${d.id}" type="tel" inputmode="tel" autocomplete="tel" placeholder="(239) 555-1234" value="${esc(d.client_phone||"")}" style="width:100%;max-width:280px">
+        <label class="small" style="display:flex;gap:8px;align-items:flex-start;margin-top:10px"><input id="sms-${d.id}" type="checkbox" ${d.sms_opt_in?"checked":""} style="margin-top:3px"><span>I agree to receive text messages from Marino Group (Marino Homes), Waterfront Realty Group, Inc., at this number about my home and my deal, such as showings, offers and closing updates. Message frequency varies. Message and data rates may apply. Reply STOP to stop or HELP for help. Agreeing is not required to buy or sell.</span></label>
+        <div style="margin-top:10px"><button class="btn sm" data-savephone="${d.id}">Save</button> <span id="phs-${d.id}" class="small muted">${d.sms_opt_in?"Text updates are on.":""}</span></div>
+      </div>
       ${(()=>{ const me=S.user, hide=/^(login_code|portal_reminder|sender_test|test_)/;
         const ms=(S.data.outbox||[]).filter(o=>String(o.to_email||"").toLowerCase()===me && o.status==="sent" && !hide.test(o.kind||"") && (!o.related_id || o.related_id===d.id || !S.data.deals.some(x=>x.id===o.related_id))).slice(0,30);
         return `<div class="card"><h2 style="font-size:18px">Messages</h2>${ms.length?`<ul class="list">${ms.map(o=>`<li style="display:block"><details><summary style="cursor:pointer"><b style="font-weight:600">${esc(o.subject||"")}</b> <span class="small muted">· ${fmt(String(o.sent_at||o.created_at).slice(0,10))}</span></summary><div class="small" style="white-space:pre-wrap;margin-top:8px">${esc(o.body||"").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div></details></li>`).join("")}</ul>`:`<p class="muted small">Every email and message between you and our team is saved here, so nothing gets lost.</p>`}</div>`; })()}
@@ -1413,7 +1432,7 @@ function homeDash(h){
 
 start();
 </script>
-<script src="/js/i18n.js?v=7" data-bottom="80"></script>
+<script src="/js/i18n.js?v=8" data-bottom="80"></script>
 <script src="/js/app-back.js?v=2" defer></script>
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#8a8379;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity. Market values, net sheets and payment figures are estimates for planning only, not an appraisal or legal, tax or financial advice. Information is deemed reliable but not guaranteed.</div>
