@@ -1,0 +1,22 @@
+{
+  "_help": "Slides for the moving banner (website + app). from/to are New York dates (or date+time); a slide shows only between them. Holiday slides are automatic, see js/banner.js. Themes for notices: sign (closed sign), sold (just closed), plain.",
+  "hours": {
+    "title": "Holiday office hours.",
+    "eyebrow": "Announcement",
+    "text": "Waterfront Realty Group, Inc. office, 3066 Tamiami Trail N, Naples.",
+    "days": [
+      {"date": "2026-12-23", "label": "Closes at 1 PM"},
+      {"date": "2026-12-24", "label": "Closed"},
+      {"date": "2026-12-25", "label": "Closed"},
+      {"date": "2026-12-30", "label": "Closes at 1 PM"},
+      {"date": "2026-12-31", "label": "Closed"},
+      {"date": "2027-01-01", "label": "Closed"}
+    ]
+  },
+  "notices": [],
+  "homes": [
+    {"street": "2728 Randall", "mls": "226036872", "photos": ["/media/banner/randall-front.jpg", "/media/banner/randall-kitchen.jpg"],
+     "open": {"text": "Sat, Jan 9 and Sun, Jan 10 · 11 AM to 2 PM", "to": "2027-01-10T14:00"}},
+    {"street": "81 Emerald Woods", "mls": "226027075", "photos": ["/media/banner/emerald-pool.jpg", "/media/banner/emerald-front.jpg"]}
+  ]
+}
