@@ -1388,7 +1388,7 @@ function clientDeal(d){
         <div style="margin-top:10px"><button class="btn sm" data-savephone="${d.id}">Save</button> <span id="phs-${d.id}" class="small muted">${d.sms_opt_in?"Text updates are on.":""}</span></div>
       </div>
       ${(()=>{ const me=S.user, hide=/^(login_code|portal_reminder|sender_test|test_)/;
-        const ms=(S.data.outbox||[]).filter(o=>String(o.to_email||"").toLowerCase()===me && o.status==="sent" && !hide.test(o.kind||"") && (!o.related_id || o.related_id===d.id || !S.data.deals.some(x=>x.id===o.related_id))).slice(0,30);
+        const ms=(S.data.outbox||[]).filter(o=>String(o.to_email||"").toLowerCase()===me && (o.status==="sent"||o.status==="portal") && !hide.test(o.kind||"") && (!o.related_id || o.related_id===d.id || !S.data.deals.some(x=>x.id===o.related_id))).slice(0,30);
         return `<div class="card"><h2 style="font-size:18px">Messages</h2>${ms.length?`<ul class="list">${ms.map(o=>`<li style="display:block"><details><summary style="cursor:pointer"><b style="font-weight:600">${esc(o.subject||"")}</b> <span class="small muted">· ${fmt(String(o.sent_at||o.created_at).slice(0,10))}</span></summary><div class="small" style="white-space:pre-wrap;margin-top:8px">${esc(o.body||"").replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}</div></details></li>`).join("")}</ul>`:`<p class="muted small">Every email and message between you and our team is saved here, so nothing gets lost.</p>`}</div>`; })()}
     </div>
   </div>`;
