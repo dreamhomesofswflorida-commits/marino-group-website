@@ -921,6 +921,7 @@ function renderClient(){
   const [kind,item] = items.find(([k,x])=>x.id===S.tab);
   const tabs = items.length>1 ? `<div class="tabs">${items.map(([k,x])=>`<button data-tab="${x.id}" class="${S.tab===x.id?"on":""}">${esc(x.address.split(",")[0])}</button>`).join("")}</div>` : "";
   $("#app").innerHTML = tabs + (kind==="d" ? clientDeal(item) : homeDash(item));
+  if(kind==="d") portalCategories();
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();});
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{ try{ const u=await db.fileUrl(b.dataset.open); if(u) window.open(u,"_blank"); else toast("Demo document"); }catch(e){toast(e.message);} });
   document.querySelectorAll("[data-sok]").forEach(b=>b.onclick=()=>setShowing(S.data.showings.find(s=>s.id===b.dataset.sok),"Confirmed"));
@@ -1208,6 +1209,35 @@ function matchesCard(d){
   return `<div class="card clear" style="margin-bottom:20px">${head}<p class="small muted" style="margin-top:4px">Checked ${d.mls_matches_at?fmt(d.mls_matches_at):"recently"}. Tap "Tour it" and we'll set up a showing.</p>
   <ul class="list" style="margin-top:10px">${m.slice(0,12).map(h=>`<li><span class="grow"><b>${money(h.p)}</b> · ${esc(h.a||"")}<br><span class="small muted">${[h.bd&&h.bd+" bd",h.ba&&h.ba+" ba",h.sf&&Number(h.sf).toLocaleString()+" sq ft",h.dt?"listed "+fmt(h.dt):"",h.note||""].filter(Boolean).map(esc).join(" · ")}</span></span><a class="btn sm gold" href="mailto:dhomeswfl@gmail.com?subject=${encodeURIComponent("Tour request: "+(h.a||""))}&body=${encodeURIComponent("I'd like to see "+(h.a||"")+".")}">Tour it</a></li>`).join("")}</ul></div>`;
 }
+// Customer portal sections: groups the cards into categories (Overview, Listing, Showings, Open houses, Offers, ...)
+function portalCategories(){
+  const app=$("#app"); if(!app) return;
+  const CATS=[["all","Everything"],["overview","Overview"],["search","Home search"],["listing","Listing"],["showings","Showings"],["openhouses","Open houses"],["offers","Offers"],["closing","Contract & closing"],["documents","Documents"],["messages","Messages"]];
+  const pick=t=>{ t=(t||"").toLowerCase();
+    if(/showing requests waiting|at a glance|coming up|congratulations|ready for your signature|your to-dos|time to review your price/.test(t)) return "overview";
+    if(/new homes that fit/.test(t)) return "search";
+    if(/open house/.test(t)) return "openhouses";
+    if(/what buyers said|showing/.test(t)) return "showings";
+    if(/offer/.test(t)) return "offers";
+    if(/your price|online interest|marketing|competition|history of your listing|walk away/.test(t)) return "listing";
+    if(/timeline|contract|closing|contacts|your team/.test(t)) return "closing";
+    if(/document/.test(t)) return "documents";
+    if(/message|phone and text/.test(t)) return "messages";
+    return "overview"; };
+  const cards=[...app.querySelectorAll(".card")].filter(c=>!c.closest(".tabs") && !c.parentElement.closest(".card"));
+  if(cards.length<4) return;
+  cards.forEach(c=>{ const h=c.querySelector("h2"); c.dataset.cat=pick(h?h.textContent:""); });
+  const have=new Set(cards.map(c=>c.dataset.cat));
+  const list=CATS.filter(([k])=>k==="all"||have.has(k));
+  if(!S.cat || !list.some(([k])=>k===S.cat)) S.cat="all";
+  const bar=document.createElement("div"); bar.className="tabs portal-cats"; bar.style.cssText="flex-wrap:wrap;gap:6px;margin-bottom:16px";
+  bar.innerHTML=list.map(([k,l])=>`<button data-cat="${k}" class="${S.cat===k?"on":""}">${l}</button>`).join("");
+  const first=cards[0]; const host=first.parentElement.closest("#app>*")||first; app.insertBefore(bar, app.querySelector(".tabs:not(.portal-cats)") ? app.querySelector(".tabs:not(.portal-cats)").nextSibling : app.firstChild);
+  const apply=()=>{ cards.forEach(c=>{ c.style.display=(S.cat==="all"||c.dataset.cat===S.cat)?"":"none"; }); bar.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.cat===S.cat)); };
+  bar.querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.cat=b.dataset.cat; apply(); window.scrollTo({top:0,behavior:"smooth"}); });
+  apply();
+}
+
 function clientDeal(d){
   const ms = msOf(d.id), t = today();
   const nextIdx = ms.findIndex(m=>!m.done);
@@ -1432,7 +1462,7 @@ function homeDash(h){
 
 start();
 </script>
-<script src="/js/i18n.js?v=8" data-bottom="80"></script>
+<script src="/js/i18n.js?v=9" data-bottom="80"></script>
 <script src="/js/app-back.js?v=2" defer></script>
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#8a8379;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity. Market values, net sheets and payment figures are estimates for planning only, not an appraisal or legal, tax or financial advice. Information is deemed reliable but not guaranteed.</div>
