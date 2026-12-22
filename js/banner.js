@@ -127,6 +127,14 @@
       var m = homes.filter(function (x) { return !x.rent && x.photo && same(x.street, o.address); })[0]; if (!m) return;
       S.push('<div class="b-bg b-ink"></div>' + words({ eyebrow: "Open house", title: nice(m.street) + ", " + m.city, big: openText(OH.filter(function (x) { return same(x.address, o.address); })), text: m.price + " · " + fit(m), href: "/open-houses/", cta: "See open houses" }) + trio([m]));
     });
+    // the places we cover (real photos, credits on /photo-credits/)
+    var M = "/media/cities/", pic = function (l) { return '<div class="b-trio" aria-hidden="true">' + l.map(function (c) { return '<figure><img src="' + M + c[0] + '.jpg" alt="" loading="lazy"><figcaption><b>' + c[1] + "</b></figcaption></figure>"; }).join("") + "</div>"; };
+    var naples = '<div class="b-bg b-photo" style="background-image:url(' + M + 'naples-pier.jpg)"></div><div class="b-shade"></div>' + words({ eyebrow: "Where we live and work", title: "This is Naples.", text: "Gulf beaches, downtown on Fifth Avenue South and dinner by the water.", href: "/areas/naples/", cta: "Explore Naples", extra: '<p class="b-note">The Naples Pier before Hurricane Ian. The city is rebuilding it now.</p>' }) + pic([["naples-beach", "Naples Beach"], ["naples-downtown", "Downtown"], ["tin-city", "Tin City"]]);
+    var row = function (l, k) { var one = function (dup) { return l.map(function (c) { return '<a href="/areas/' + c[0] + '/"' + (dup ? ' tabindex="-1" aria-hidden="true"' : "") + '><img src="' + M + (c[0] === "naples" ? "naples-beach" : c[0]) + '.jpg" alt="" loading="lazy"><b>' + c[1] + "</b></a>"; }).join(""); }; return '<div class="b-row b-r' + k + '">' + one(0) + one(1) + "</div>"; };
+    var cities = '<div class="b-bg b-ink"></div>' + words({ eyebrow: "Areas we cover", title: "Naples to North Port.", text: "Tap a city to see homes and local information.", href: "/areas/", cta: "See all areas" }) + '<div class="b-cities">' +
+      row([["naples", "Naples"], ["marco-island", "Marco Island"], ["bonita-springs", "Bonita Springs"], ["estero", "Estero"], ["fort-myers", "Fort Myers"], ["golden-gate-estates", "Golden Gate Estates"]], 0) +
+      row([["cape-coral", "Cape Coral"], ["lehigh-acres", "Lehigh Acres"], ["port-charlotte", "Port Charlotte"], ["punta-gorda", "Punta Gorda"], ["north-port", "North Port"]], 1) + "</div>";
+    var at = (h ? 1 : 0) + (days.length ? 1 : 0); S.splice(Math.min(S.length, at + 1), 0, naples); S.push(cities);
     var F = homes.filter(function (x) { return !x.rent && x.photo && x.beds && !(A.homes || []).some(function (a) { return same(a.street, x.street); }); });
     if (F.length > 2) { // three different homes every day
       var d0 = Math.floor(Date.parse(TODAY + "T00:00Z") / 864e5) * 3, pick = [0, 1, 2].map(function (k) { return F[(d0 + k) % F.length]; });
@@ -197,6 +205,20 @@
 .b-trio figure:nth-child(1){left:0;top:110px}.b-trio figure:nth-child(2){left:34%;top:60px}.b-trio figure:nth-child(3){left:68%;top:120px}.b-trio figure:only-child{left:22%;top:50px;width:330px}
 .on .b-trio figure{opacity:1;transform:rotate(-4deg);transition:opacity .6s .25s,transform 1.1s .25s cubic-bezier(.16,1,.3,1)}.on .b-trio figure:nth-child(2){transform:rotate(4deg);transition-delay:.45s}.on .b-trio figure:nth-child(3){transform:rotate(-1deg);transition-delay:.65s}
 .b-trio img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}.b-trio figcaption{padding:8px 4px 9px;font-size:12.5px;line-height:1.3;display:grid;white-space:nowrap;overflow:hidden}.b-trio b{font:500 18px var(--display)}
+/* places */
+.b-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,14,.6),rgba(18,10,14,.15))}
+#mg-banner .b-note{font-size:13px;color:#f3dfc6}
+.b-cities{position:absolute;z-index:2;right:0;top:46%;transform:translateY(-50%);width:max(50%,calc(50% + 40px));display:grid;gap:14px;overflow:hidden;opacity:0;transition:opacity .4s;-webkit-mask:linear-gradient(90deg,transparent,#000 9%);mask:linear-gradient(90deg,transparent,#000 9%)}
+.on .b-cities{opacity:1;transition:opacity .9s .25s}
+.b-row{display:flex;width:max-content;animation:b-left 46s linear infinite}.b-r1{animation-direction:reverse;animation-duration:42s}
+.b-row:hover,.b-row:focus-within{animation-play-state:paused}
+.b-row a{position:relative;display:block;width:262px;height:188px;margin-right:14px;border-radius:8px;overflow:hidden;color:#fff;text-decoration:none}
+.b-row img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}.b-row a:hover img{transform:scale(1.06)}
+.b-row a::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(10,13,16,.78))}
+.b-row b{position:absolute;z-index:1;left:14px;bottom:9px;font:500 19px var(--display)}
+.b-row a:focus-visible{outline:3px solid #f0d9ae;outline-offset:-3px}
+@keyframes b-left{to{transform:translateX(-50%)}}
+.b-line a{color:inherit}
 /* controls: progress bars, pause, line under it */
 .b-ctl{position:absolute;z-index:5;left:max(20px,calc((100% - 1140px)/2));right:max(20px,calc((100% - 1140px)/2));bottom:16px;display:flex;align-items:center;gap:8px}
 .b-ctl::before{content:"";position:absolute;inset:-46px -100vw -16px;z-index:-1;background:linear-gradient(transparent,rgba(10,13,16,.6));pointer-events:none}
@@ -232,6 +254,7 @@
 #mg-banner[data-app] .b-signwrap{bottom:66px}#mg-banner[data-app] .b-sign{width:180px;padding:14px 10px 12px}#mg-banner[data-app] .b-sign i{display:none}#mg-banner[data-app] .b-sign b{font-size:30px}
 .b-hours li{padding:7px 0;font-size:15px}
 .b-trio{top:auto;bottom:92px;left:14px;right:14px;width:auto;height:150px;transform:none}.b-trio figure{width:32%;padding:4px 4px 0}.b-trio figure:nth-child(1){left:0;top:14px}.b-trio figure:nth-child(2){left:34%;top:0}.b-trio figure:nth-child(3){left:68%;top:18px}.b-trio figure:only-child{left:calc(50% - 105px);top:-20px;width:210px}.b-trio figcaption{padding:4px 3px 5px;font-size:0}.b-trio b{font-size:15px}
+.b-cities{top:auto;bottom:86px;left:0;width:100%;transform:none;gap:8px;-webkit-mask:none;mask:none}.b-row a{width:150px;height:104px;margin-right:8px}.b-row b{font-size:15px;left:10px;bottom:6px}#mg-banner .b-note{font-size:12px}
 .b-wall{top:auto;bottom:-6%;right:-4%;width:108%;height:62%}#mg-banner[data-app] .b-wall{height:54%}
 .b-ctl::before{display:none}.b-ctl{left:0;right:0;bottom:0;padding:26px 16px 10px;flex-wrap:wrap;gap:4px 7px;background:linear-gradient(transparent,rgba(10,13,16,.86) 55%)}
 .b-dot{width:26px}.b-line{margin:0;width:100%;text-align:left;font-size:10.5px;line-height:1.35}
@@ -246,7 +269,7 @@
     root.style.setProperty("--hold", HOLD + "ms");
     root.innerHTML = S.map(function (s) { return '<div class="b-slide">' + s + "</div>"; }).join("") +
       '<div class="b-ctl"><button class="b-pause" type="button"></button>' + S.map(function (_, i) { return '<button class="b-dot" type="button" aria-label="Slide ' + (i + 1) + '"><span><i></i></span></button>'; }).join("") +
-      '<span class="b-line">Marino Group by Jorge Marino LLC, brokered by Waterfront Realty Group, Inc. · Equal Housing Opportunity</span></div>';
+      '<span class="b-line">Marino Group by Jorge Marino LLC, brokered by Waterfront Realty Group, Inc. · Equal Housing Opportunity · <a href="/photo-credits/">Photo credits</a></span></div>';
     var sl = root.querySelectorAll(".b-slide"), dots = root.querySelectorAll(".b-dot"), pb = root.querySelector(".b-pause"), i = -1, t, left = HOLD, t0, off = CALM, hid = false;
     function go(n) {
       i = (n + sl.length) % sl.length;
