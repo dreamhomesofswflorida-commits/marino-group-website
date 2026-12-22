@@ -18,11 +18,13 @@
     b.style.cssText = "position:fixed;left:16px;bottom:calc(" + bottom + "px + env(safe-area-inset-bottom));z-index:2147481999;" +
       "padding:10px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.15);background:#fff;color:#1e1d1c;font:600 14px/1 system-ui,-apple-system,Segoe UI,Arial,sans-serif;" +
       "box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer";
+    var slot = document.getElementById("mg-lang-slot"); // the app keeps this button in its top bar
+    if (slot) b.style.cssText = "padding:0 14px;min-height:44px;margin:-6px 0;border-radius:999px;border:1px solid rgba(243,236,224,.4);background:transparent;color:inherit;font:500 14px/1 inherit;font-family:inherit;cursor:pointer";
     b.onclick = function () {
       try { localStorage.setItem(KEY, lang === "es" ? "en" : "es"); } catch (e) {}
       var u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString();
     };
-    document.body.appendChild(b);
+    (slot || document.body).appendChild(b);
   }
 
   if (lang !== "es") { if (document.body) button(); else document.addEventListener("DOMContentLoaded", button); return; }
@@ -76,7 +78,7 @@
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
   }
-  fetch("/i18n/es.json?v=12").then(function (r) { return r.json(); }).then(function (j) {
+  fetch("/i18n/es.json?v=13").then(function (r) { return r.json(); }).then(function (j) {
     D = j.dict || {}; R = (j.rules || []).map(function (x) { return [new RegExp(x[0]), x[1]]; });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }).catch(function () { button(); });

@@ -25,8 +25,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01
 p{margin:0}a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 .bar{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--on-ink);padding:calc(env(safe-area-inset-top) + 12px) 18px 12px;display:flex;align-items:center;gap:12px}
-.bar svg{width:108px;height:auto}
-.bar a{margin-left:auto;color:var(--gold-soft);font:500 14px var(--display)}
+.bar svg{width:108px;height:auto}@media (max-width:360px){.bar{gap:8px;padding-inline:12px}.bar svg{width:80px}}
+.bar a{white-space:nowrap;margin-left:auto;color:var(--gold-soft);font:500 14px var(--display)}
 main{max-width:560px;margin:0 auto;padding:22px 18px calc(96px + env(safe-area-inset-bottom))}
 .view{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 .actions>*,.row>*{min-width:0}
@@ -205,6 +205,7 @@ document.addEventListener("DOMContentLoaded",function(){if(!document.documentEle
 <header class="bar">
   <svg viewBox="0 0 1200 520" role="img" aria-label="Marino Homes"><use href="#mg-logo"/></svg>
   <a href="tel:+12397762393">(239) 776-2393</a>
+  <span id="mg-lang-slot"></span>
 </header>
 
 <main>
@@ -543,6 +544,6 @@ fetch('/listings/listings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <script src="/js/track.js" defer></script>
 <script src="/js/banner.js?v=3" defer></script>
-<script src="/js/i18n.js?v=1" data-bottom="80"></script>
+<script src="/js/i18n.js?v=13" data-bottom="80"></script>
 </body>
 </html>

@@ -56,7 +56,7 @@ def page(title, desc, canon, body, ld):
 <script src="/js/leads.js"></script>
 <script src="/js/wa.js?v=1" defer data-bottom="16"></script>
 <script src="/js/track.js" defer></script>
-<script src="/js/i18n.js?v=1" data-bottom="16"></script>
+<script src="/js/i18n.js?v=13" data-bottom="16"></script>
 </body>
 </html>
 '''

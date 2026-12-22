@@ -74,6 +74,14 @@ footer .fine{grid-column:1/-1;border-top:1px solid #2e2b27;padding-top:20px;disp
 <meta property="og:image" content="https://marinogroupswfl.com/img/share-marino-group.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<style id="city-photo">
+@media (min-width:901px) and (max-width:1060px){.top .wrap{gap:14px}.nav{gap:11px;font-size:14px;letter-spacing:.01em}.nav a{white-space:nowrap}.logo{width:104px}}
+.pagehead.has-photo::after{display:none}.has-photo .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:28px 56px;align-items:center}
+.has-photo figure{margin:0}.has-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.has-photo figcaption{font-size:14px;line-height:1.45;color:#bdb3a3;margin-top:10px}.has-photo figcaption a{color:#e7dfd2}
+.photo-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}.photo-row img{border-radius:10px}.photo-row span{display:block;font-size:13px;line-height:1.35;color:#cfc6b8;margin-top:6px}
+@media (max-width:900px){.has-photo .wrap{grid-template-columns:1fr}.pagehead.has-photo{padding-block:40px 44px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -91,12 +99,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid #2e2b27;padding-top:20px;disp
 </div></header>
 <main>
 
-<section class="pagehead"><div class="wrap">
+<section class="pagehead has-photo"><div class="wrap"><div>
   <div class="crumbs"><a href="/">Home</a> / <a href="/areas/">Areas</a> / Estero</div>
   <span class="eyebrow" style="display:block;margin-top:14px">Lee County · Shopping, university and community living</span>
   <h1>Living in Estero</h1>
   <p class="lead">Estero is a fast-growing village in southern Lee County with planned communities, shopping at Coconut Point and Miromar Outlets, and Florida Gulf Coast University and Hertz Arena close by.</p>
-  <div class="ctas"><a class="btn btn-gold" href="/homes/?area=Estero">See homes in Estero</a><a class="btn btn-ghost" href="/sell/">What's my home worth?</a></div>
+  <div class="ctas"><a class="btn btn-gold" href="/homes/?area=Estero">See homes in Estero</a><a class="btn btn-ghost" href="/sell/">What's my home worth?</a></div></div>
+  <figure><img src="/media/cities/large/estero.jpg" alt="Bella Terra, Estero" width="1200" height="900" fetchpriority="high"><figcaption><span>Bella Terra, Estero</span> · <span data-noi18n>Garrett</span> · <a href="/photo-credits/">Photo credits</a></figcaption></figure>
 </div></section>
 <section><div class="wrap two">
   <div class="card"><span class="eyebrow">Lifestyle</span><h2 style="font-size:28px;margin-top:8px">Why people love Estero</h2><ul class="ticks"><li>Shopping and dining at Coconut Point and Miromar Outlets</li><li>Near Florida Gulf Coast University and Hertz Arena</li><li>Amenity-rich gated communities</li><li>Close to the Fort Myers airport</li></ul></div>
@@ -158,6 +167,6 @@ document.getElementById("lead").addEventListener("submit",e=>{e.preventDefault()
 <script src="/js/leads.js"></script>
 <script src="/js/wa.js?v=1" defer data-bottom="16"></script>
 <script src="/js/track.js" defer></script>
-<script src="/js/i18n.js?v=1" data-bottom="16"></script>
+<script src="/js/i18n.js?v=13" data-bottom="16"></script>
 </body>
 </html>
