@@ -76,7 +76,7 @@
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
   }
-  fetch("/i18n/es.json?v=6").then(function (r) { return r.json(); }).then(function (j) {
+  fetch("/i18n/es.json?v=7").then(function (r) { return r.json(); }).then(function (j) {
     D = j.dict || {}; R = (j.rules || []).map(function (x) { return [new RegExp(x[0]), x[1]]; });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }).catch(function () { button(); });
