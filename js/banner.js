@@ -95,7 +95,15 @@
   function nice(t) { return t.replace(/\b(BLVD|DR|LN|AVE|ST|PL|CT|WAY|RD|CIR|TER)\b/g, function (w) { return w[0] + w.slice(1).toLowerCase(); }); }
   function fit(h) { var f = []; if (h.beds != null) f.push(h.beds + " bd" + (h.den ? " + den" : "")); if (h.baths) f.push(h.baths + " ba"); if (h.sqft) f.push(h.sqft + " sq ft"); return f.join(" · "); }
   function sign(top, l1, l2) { return '<div class="b-signwrap" aria-hidden="true"><div class="b-sign"><i></i><small>' + esc(top) + "</small><b>" + esc(l1) + "</b>" + (l2 ? "<small>" + esc(l2) + "</small>" : "") + "</div></div>"; }
-  function build(A, homes) {
+  /* open houses come from the MLS sync (open_houses_public), so new ones show up without anyone touching this file */
+  function openText(list) {
+    var o = { timeZone: "America/New_York" }, day = function (x) { return new Date(x).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: o.timeZone }); }, t = function (x) { return new Date(x).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: o.timeZone }).replace(":00", ""); };
+    var h = function (x) { return t(x.start_at) + " to " + t(x.end_at); }, a = list[0], b = list[1];
+    return b && h(a) === h(b) ? day(a.start_at) + " and " + day(b.start_at) + " · " + h(a) : day(a.start_at) + " · " + h(a);
+  }
+  function same(street, addr) { var k = function (x) { return String(x).toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ").slice(0, 2).join(" "); }; return k(street) === k(addr); }
+  function trio(l) { return '<div class="b-trio" aria-hidden="true">' + l.map(function (h) { return '<figure><img src="/' + esc(h.photo) + '" alt=""><figcaption><b>' + esc(h.price) + "</b>" + esc(nice(h.street)) + "</figcaption></figure>"; }).join("") + "</div>"; }
+  function build(A, homes, OH) {
     var S = [], h = holiday();
     if (h) S.push('<div class="b-bg" style="background:' + skyTop(h.theme) + '">' + scene(h.theme) + '</div><div class="b-shade"></div>' + words({ eyebrow: "Marino Group", title: h.title, text: h.text }));
     var hr = A.hours, days = hr ? hr.days.filter(function (d) { return d.date >= TODAY && d.date <= add(TODAY, 5); }) : [];
@@ -109,10 +117,21 @@
     });
     (A.homes || []).forEach(function (a) {
       var m = homes.filter(function (x) { return !x.rent && x.street.toLowerCase().indexOf(a.street.toLowerCase()) === 0; })[0]; if (!m) return; // sold or off the market: the slide goes away by itself
-      var op = a.open && NOW <= a.open.to;
+      var db = OH.filter(function (o) { return same(m.street, o.address); }), op = db.length ? openText(db) : a.open && NOW <= a.open.to ? a.open.text : "";
       S.push('<div class="b-bg b-blur" style="background-image:url(' + a.photos[0] + ')"></div><div class="b-shade"></div>' +
-        words({ eyebrow: op ? "Open house" : "For sale", title: nice(m.street) + ", " + m.city, big: op ? a.open.text : "", text: m.price + " · " + fit(m), href: "/marino-homes/#home=" + a.mls, cta: "See this home" }) + card(a.photos, m.price));
+        words({ eyebrow: op ? "Open house" : "For sale", title: nice(m.street) + ", " + m.city, big: op, text: m.price + " · " + fit(m), href: "/marino-homes/#home=" + a.mls, cta: "See this home" }) + card(a.photos, m.price));
     });
+    var shown = (A.homes || []).map(function (a) { return a.street; });
+    OH.forEach(function (o, i) { // open house at a home without its own big photos
+      if (shown.some(function (x) { return same(x, o.address); })) return; shown.push(o.address);
+      var m = homes.filter(function (x) { return !x.rent && x.photo && same(x.street, o.address); })[0]; if (!m) return;
+      S.push('<div class="b-bg b-ink"></div>' + words({ eyebrow: "Open house", title: nice(m.street) + ", " + m.city, big: openText(OH.filter(function (x) { return same(x.address, o.address); })), text: m.price + " · " + fit(m), href: "/open-houses/", cta: "See open houses" }) + trio([m]));
+    });
+    var F = homes.filter(function (x) { return !x.rent && x.photo && x.beds && !(A.homes || []).some(function (a) { return same(a.street, x.street); }); });
+    if (F.length > 2) { // three different homes every day
+      var d0 = Math.floor(Date.parse(TODAY + "T00:00Z") / 864e5) * 3, pick = [0, 1, 2].map(function (k) { return F[(d0 + k) % F.length]; });
+      S.push('<div class="b-bg b-ink"></div>' + words({ eyebrow: "For sale", title: "Homes on the market today.", text: "Listed by Marino Group with Waterfront Realty Group, Inc.", href: APP ? "/marino-homes/" : "#listings", cta: "See them all" }) + trio(pick));
+    }
     var W = homes.filter(function (x) { return x.photo; });
     if (W.length > 5) {
       var col = function (k) { var l = W.filter(function (_, i) { return i % 3 === k; }), t = l.map(function (x) { return '<img src="/' + esc(x.photo) + '" alt="" loading="lazy">'; }).join(""); return '<div class="b-col b-k' + k + '"><div>' + t + t + "</div></div>"; };
@@ -172,6 +191,12 @@
 .b-col{overflow:hidden}.b-col>div{display:grid;animation:b-up 34s linear infinite}.b-k1>div{animation-direction:reverse}
 .b-col img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;margin-bottom:12px;animation:none!important}
 @keyframes b-up{to{transform:translateY(-50%)}}
+/* three homes of the day */
+.b-trio{position:absolute;z-index:2;right:max(20px,calc((100% - 1140px)/2));top:46%;transform:translateY(-50%);width:min(50%,580px);height:400px}
+.b-trio figure{position:absolute;margin:0;width:32%;background:#fff;color:#1e1d1c;padding:7px 7px 0;border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.42);opacity:0;transform:translateY(120px) rotate(14deg);transition:opacity .35s,transform .4s}
+.b-trio figure:nth-child(1){left:0;top:110px}.b-trio figure:nth-child(2){left:34%;top:60px}.b-trio figure:nth-child(3){left:68%;top:120px}.b-trio figure:only-child{left:22%;top:50px;width:330px}
+.on .b-trio figure{opacity:1;transform:rotate(-4deg);transition:opacity .6s .25s,transform 1.1s .25s cubic-bezier(.16,1,.3,1)}.on .b-trio figure:nth-child(2){transform:rotate(4deg);transition-delay:.45s}.on .b-trio figure:nth-child(3){transform:rotate(-1deg);transition-delay:.65s}
+.b-trio img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}.b-trio figcaption{padding:8px 4px 9px;font-size:12.5px;line-height:1.3;display:grid;white-space:nowrap;overflow:hidden}.b-trio b{font:500 18px var(--display)}
 /* controls: progress bars, pause, line under it */
 .b-ctl{position:absolute;z-index:5;left:max(20px,calc((100% - 1140px)/2));right:max(20px,calc((100% - 1140px)/2));bottom:16px;display:flex;align-items:center;gap:8px}
 .b-ctl::before{content:"";position:absolute;inset:-46px -100vw -16px;z-index:-1;background:linear-gradient(transparent,rgba(10,13,16,.6));pointer-events:none}
@@ -206,6 +231,7 @@
 .b-signwrap{right:0;left:0;top:auto;bottom:84px;display:grid;justify-items:center}.b-sign{width:220px;margin:0;padding:20px 14px 16px;transform-origin:50% -40px}.b-sign i{top:-50px;height:52px;width:110px;margin-left:-55px}.b-sign b{font-size:36px}.b-sign small{font-size:11px}
 #mg-banner[data-app] .b-signwrap{bottom:66px}#mg-banner[data-app] .b-sign{width:180px;padding:14px 10px 12px}#mg-banner[data-app] .b-sign i{display:none}#mg-banner[data-app] .b-sign b{font-size:30px}
 .b-hours li{padding:7px 0;font-size:15px}
+.b-trio{top:auto;bottom:92px;left:14px;right:14px;width:auto;height:150px;transform:none}.b-trio figure{width:32%;padding:4px 4px 0}.b-trio figure:nth-child(1){left:0;top:14px}.b-trio figure:nth-child(2){left:34%;top:0}.b-trio figure:nth-child(3){left:68%;top:18px}.b-trio figure:only-child{left:calc(50% - 105px);top:-20px;width:210px}.b-trio figcaption{padding:4px 3px 5px;font-size:0}.b-trio b{font-size:15px}
 .b-wall{top:auto;bottom:-6%;right:-4%;width:108%;height:62%}#mg-banner[data-app] .b-wall{height:54%}
 .b-ctl::before{display:none}.b-ctl{left:0;right:0;bottom:0;padding:26px 16px 10px;flex-wrap:wrap;gap:4px 7px;background:linear-gradient(transparent,rgba(10,13,16,.86) 55%)}
 .b-dot{width:26px}.b-line{margin:0;width:100%;text-align:left;font-size:10.5px;line-height:1.35}
@@ -239,5 +265,12 @@
     icon(); root.classList.toggle("paused", off); requestAnimationFrame(function () { requestAnimationFrame(function () { go(0); }); });
   }
   function j(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); }
-  Promise.all([j("/announcements.json"), j("/listings/listings.json")]).then(function (r) { run(build(r[0] || {}, (r[1] && r[1].homes) || [])); });
+  function openHouses() {
+    var cfg = window.MG_CONFIG ? Promise.resolve() : new Promise(function (ok) { var c = document.createElement("script"); c.src = "/js/config.js?v=20261215"; c.onload = c.onerror = ok; document.head.appendChild(c); });
+    var get = cfg.then(function () { var C = window.MG_CONFIG || {}; if (!C.SUPABASE_URL) return [];
+      return fetch(C.SUPABASE_URL + "/rest/v1/open_houses_public?select=address,start_at,end_at&order=start_at", { headers: { apikey: C.SUPABASE_ANON_KEY, Authorization: "Bearer " + C.SUPABASE_ANON_KEY } }).then(function (r) { return r.ok ? r.json() : []; }); })
+      .then(function (l) { return l.filter(function (o) { return o.address && o.end_at && new Date(o.end_at) > Date.now(); }); }).catch(function () { return []; });
+    return Promise.race([get, new Promise(function (ok) { setTimeout(function () { ok([]); }, 2500); })]); // never hold the banner back
+  }
+  Promise.all([j("/announcements.json"), j("/listings/listings.json"), openHouses()]).then(function (r) { run(build(r[0] || {}, (r[1] && r[1].homes) || [], r[2] || [])); });
 })();
