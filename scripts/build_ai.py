@@ -7,7 +7,8 @@ from html.parser import HTMLParser
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + "/..")
 B = "https://marinogroupswfl.com"
 CITIES = {"naples": "Naples", "golden-gate-estates": "Golden Gate Estates", "marco-island": "Marco Island", "bonita-springs": "Bonita Springs", "estero": "Estero",
-  "fort-myers": "Fort Myers", "lehigh-acres": "Lehigh Acres", "cape-coral": "Cape Coral", "port-charlotte": "Port Charlotte", "punta-gorda": "Punta Gorda", "north-port": "North Port"}
+  "fort-myers": "Fort Myers", "lehigh-acres": "Lehigh Acres", "cape-coral": "Cape Coral", "port-charlotte": "Port Charlotte", "punta-gorda": "Punta Gorda", "north-port": "North Port",
+  "east-naples": "East Naples", "golden-gate-city": "Golden Gate City", "north-naples": "North Naples", "ave-maria": "Ave Maria", "immokalee": "Immokalee", "fort-myers-beach": "Fort Myers Beach", "sanibel-captiva": "Sanibel and Captiva", "north-fort-myers": "North Fort Myers", "babcock-ranch": "Babcock Ranch", "englewood": "Englewood", "labelle": "LaBelle", "clewiston": "Clewiston"}
 j = json.load(open("i18n/es.json", encoding="utf-8")); D = j["dict"]; R = [(re.compile(a), b) for a, b in j["rules"]]
 def norm(s): return re.sub(r"\s+", " ", s).strip()
 def tr(s):
@@ -114,8 +115,10 @@ for k, v in missing.items(): print("NOT TRANSLATED:", v, "|", k)
 
 # ---------- Spanish start page
 exec(open("scripts/es_home.py", encoding="utf-8").read())
+exec(open("scripts/en_home.py", encoding="utf-8").read())
 
 # ---------- 4. sitemap
 s = open("sitemap.xml", encoding="utf-8").read(); s = re.sub(r"\s*<url><loc>%s/es/.*?</url>" % B, "", s, flags=re.S)
-s = s.replace("</urlset>", "".join(f"  <url><loc>{B}/es/{p}</loc></url>\n" for p in [""] + PAGES) + "</urlset>"); open("sitemap.xml", "w", encoding="utf-8").write(s)
+s = s.replace("</urlset>", "".join(f"  <url><loc>{B}/es/{p}</loc></url>\n" for p in [""] + PAGES) + "</urlset>")
+if "/naples-real-estate-agent/" not in s: s = s.replace("</urlset>", f"  <url><loc>{B}/naples-real-estate-agent/</loc></url>\n</urlset>"); open("sitemap.xml", "w", encoding="utf-8").write(s)
 print("done", len(PAGES), "Spanish pages")
