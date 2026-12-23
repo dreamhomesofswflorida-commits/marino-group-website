@@ -9,6 +9,9 @@
   try { if (q === "es" || q === "en") localStorage.setItem(KEY, q); } catch (e) {}
   var lang = "en"; try { lang = localStorage.getItem(KEY) || "en"; } catch (e) {}
 
+  // Pages under /es/ are written in Spanish already; their button goes to the English page.
+  var ES = /^\/es\//.test(location.pathname); if (ES) { lang = "es"; try { localStorage.setItem(KEY, "es"); } catch (e) {} }
+
   function button() {
     var b = document.createElement("button");
     b.type = "button"; b.id = "mg-lang";
@@ -22,7 +25,7 @@
     if (slot) b.style.cssText = "padding:0 14px;min-height:44px;margin:-6px 0;border-radius:999px;border:1px solid rgba(243,236,224,.4);background:transparent;color:inherit;font:500 14px/1 inherit;font-family:inherit;cursor:pointer";
     b.onclick = function () {
       try { localStorage.setItem(KEY, lang === "es" ? "en" : "es"); } catch (e) {}
-      var u = new URL(location.href); u.searchParams.delete("lang"); location.href = u.toString();
+      var u = new URL(location.href); u.searchParams.delete("lang"); if (ES) u.pathname = u.pathname.replace(/^\/es/, ""); location.href = u.toString();
     };
     (slot || document.body).appendChild(b);
   }
@@ -78,7 +81,7 @@
       });
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "aria-label", "title"] });
   }
-  fetch("/i18n/es.json?v=13").then(function (r) { return r.json(); }).then(function (j) {
+  fetch("/i18n/es.json?v=14").then(function (r) { return r.json(); }).then(function (j) {
     D = j.dict || {}; R = (j.rules || []).map(function (x) { return [new RegExp(x[0]), x[1]]; });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   }).catch(function () { button(); });
