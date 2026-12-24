@@ -463,6 +463,7 @@ function renderAgent(){
   if(S.admin) tabs.splice(tabs.length-1,0,["visitors","Website visitors"]);
   tabs.splice(tabs.length-1,0,["appts","Appointments"]);
   tabs.splice(tabs.length-1,0,["reo","Bank & REO"]);
+  tabs.splice(1,0,["help","How-to video"]);
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -555,6 +556,14 @@ function renderAgent(){
     setTimeout(loadBankProg,0);
     setTimeout(()=>{ const b=document.getElementById("reoLeads"); if(b) b.onclick=()=>{S.tab="leads";S.lg="investor";render();}; },0);
   }
+  if(S.tab==="help"){
+    body = `<div class="card" style="max-width:980px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">How to use your portal</h2><span class="small muted">Team only · 3 min 18 sec · sample data</span></div>
+      <p class="muted" style="margin:6px 0 14px">Sign in, update your deals, work your leads, and handle showings, tasks and appointments.</p>
+      <video id="helpVid" controls playsinline preload="metadata" style="width:100%;aspect-ratio:16/9;background:#141312;border-radius:10px;display:block"></video>
+      <p class="small muted" id="helpMsg" style="margin:10px 0 0">Loading the video…</p>
+      <p style="margin:14px 0 0"><a class="btn" href="/portal/guide/">Read the written guide</a></p></div>`;
+    setTimeout(loadHelp,0);
+  }
   if(S.tab==="appts"){
     body = `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">Appointments</h2><span class="small muted">Booked online at <a href="/appointments/" target="_blank">${location.host}/appointments</a>${S.admin?` · Wooden Concept estimates: <a href="/appointments/?b=wooden" target="_blank">link</a>`:""}</span></div><div id="appts" class="muted" style="margin-top:10px">Loading…</div></div>`;
     setTimeout(loadAppts,0);
@@ -625,7 +634,7 @@ function renderAgent(){
         <button class="btn gold" style="margin-top:14px">Create deal</button>
       </form></div>`;
   }
-  $("#app").innerHTML = `<div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${S.tab!=="leads"?oppsBanner():""}${body}`;
+  $("#app").innerHTML = `<div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${S.tab===k?"on":""}">${l}</button>`).join("")}</div>${S.tab==="board"?helpBanner():""}${S.tab!=="leads"?oppsBanner():""}${body}`;
   document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render();});
   if(S.tab==="leads"){ bindOpps(); document.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>{S.lg=b.dataset.lg;render();}); }
   document.querySelectorAll("[data-deal]").forEach(b=>b.onclick=()=>openDeal(b.dataset.deal));
@@ -734,7 +743,7 @@ function openDeal(id){
     <form id="msAdd" class="row"><input name="name" placeholder="Add milestone" required><input name="due" type="date" style="width:160px"><button class="btn sm">Add</button></form>
 
     <h3 style="margin-top:24px;font-size:18px">Tasks</h3>
-    <ul class="list">${tasksOf(id).map(x=>`<li><input type="checkbox" data-task="${x.id}" ${x.done?"checked":""}><span class="grow ${x.done?"done":""}">${esc(x.title)} <span class="tag">${x.owner}</span></span>
+    <ul class="list">${tasksOf(id).map(x=>`<li><input type="checkbox" data-task="${x.id}" ${x.done?"checked":""}><span class="grow ${x.done?"done":""}">${esc(x.title)} <span class="tag">${x.owner==="client"?"customer":esc(x.owner)}</span></span>
       <span class="small ${!x.done&&x.due_date&&x.due_date<t?"late":"muted"}">${fmt(x.due_date)}</span><button class="btn sm" data-deltask="${x.id}" title="Remove">×</button></li>`).join("") || "<li class='muted small'>No tasks.</li>"}</ul>
     <form id="taskAdd" class="row" style="flex-wrap:wrap"><input name="title" placeholder="New task" required style="flex:2;min-width:180px"><select name="owner" style="width:110px"><option value="agent">Agent</option><option value="client">Customer</option></select><input name="due" type="date" style="width:150px"><button class="btn sm">Add</button></form>
 
@@ -1047,6 +1056,26 @@ const isCollier=a=>/\b(naples|marco island|immokalee|ave maria|everglades city|g
 const buyerPaysTitle=d=>isCollier(d.address) && !SELLER_PAYS_TITLE.has(d.id);
 /* Deals where the agent asked to show documentary stamps as the only closing cost. */
 const STAMPS_ONLY=new Set(["93adbaa6-d8b2-49db-8385-384d69866897"]);
+
+/* Team how-to video: private file, only signed-in agents can get the link. */
+const HELP_VIDEO = "team/Agent_Portal_Demo.mp4";
+const helpSeen = () => { try{ return localStorage.getItem("mg_help_v1")==="1"; }catch(e){ return false; } };
+function helpBanner(){
+  if(helpSeen()) return "";
+  return `<div class="card" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div><b>New: how to use your portal</b><br><span class="small muted">A 3-minute video that walks you through every tab.</span></div>
+    <button class="btn gold" data-tab="help">Watch the video</button></div>`;
+}
+async function loadHelp(){
+  const v=document.getElementById("helpVid"), m=document.getElementById("helpMsg"); if(!v) return;
+  if(!sb){ m.textContent="The video plays in the live portal."; return; }
+  const {data,error}=await sb.storage.from("deal-docs").createSignedUrl(HELP_VIDEO,6*3600);
+  if(error||!data){ m.textContent="The video could not load. Please refresh the page, or read the written guide below."; return; }
+  v.onloadedmetadata=()=>{ m.hidden=true; };
+  v.onerror=()=>{ m.hidden=false; m.textContent="The video could not load. Please refresh the page, or read the written guide below."; };
+  v.onplay=()=>{ try{ localStorage.setItem("mg_help_v1","1"); }catch(e){} };
+  v.src=data.signedUrl;
+}
 
 async function loadAppts(){
   const el=document.getElementById("appts"); if(!el) return;
