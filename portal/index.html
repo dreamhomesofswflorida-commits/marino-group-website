@@ -761,7 +761,7 @@ function openDeal(id){
       <div style="flex:1;min-width:120px"><label>MLS #</label><input id="lsMls" value="${esc(d.mls_number??"")}"></div>
       <div style="flex:1;min-width:120px"><label>List price</label><input id="lsPrice" type="number" value="${d.list_price??""}"></div>
       <div style="flex:1;min-width:140px"><label>List date</label><input id="lsDate" type="date" value="${d.list_date??""}"></div>
-      <div style="flex:1;min-width:140px"><label>Status</label><select id="lsStatus">${["Coming soon","Active","Pending","Sold","Off market"].map(x=>`<option ${x===(d.listing_status||"Coming soon")?"selected":""}>${x}</option>`).join("")}</select></div>
+      <div style="flex:1;min-width:140px"><label>Status</label><select id="lsStatus">${[...new Set(["Coming soon","Active","Pending With Contingencies","Pending","Sold","Expired","Withdrawn","Off market",d.listing_status||"Coming soon"])].map(x=>`<option ${x===(d.listing_status||"Coming soon")?"selected":""}>${x}</option>`).join("")}</select></div>
     </div>
     <label>Photo link (shown on the booking page)</label><input id="lsPhoto" value="${esc(d.photo_url??"")}" placeholder="https://...">
     <label>Virtual tour link (Matterport, video, 3D tour)</label><input id="lsTour" value="${esc(d.virtual_tour_url??"")}" placeholder="https://...">
