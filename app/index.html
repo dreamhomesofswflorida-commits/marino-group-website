@@ -538,12 +538,12 @@ fetch('/listings/listings.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).
   const e=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const yr=new Date().getFullYear();
   document.getElementById('shelf').innerHTML=j.homes.filter(h=>!h.rent).map(h=>{ const f=[]; if(h.beds!=null)f.push(h.beds+(h.den?'+den':'')+' bd'); if(h.baths)f.push(h.baths+' ba'); if(h.sqft)f.push(h.sqft+' sq ft'); if(h.acres)f.push(h.acres+' acres');
-    return `<a class="sh-card" href="https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45" target="_blank" rel="noopener"><span class="sh-photo">${h.photo?`<img src="/${e(h.photo)}" alt="" loading="lazy">`:''}<span class="sh-tag">${e(h.built&&+h.built>=yr?'New construction':(h.type||'For sale'))}</span></span><span class="sh-price">${e(h.price)}</span><span class="sh-facts">${e(f.join(' · '))}</span><span class="sh-addr">${e(h.street)}, ${e(h.city)}</span></a>`; }).join('');
+    return `<a class="sh-card" href="https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45" target="_blank" rel="noopener"><span class="sh-photo">${h.photo?`<img src="/${e(h.photo)}" alt="" loading="lazy">`:''}<span class="sh-tag">${e(h.status==='Under contract'?'Under contract':h.built&&+h.built>=yr?'New construction':(h.type||'For sale'))}</span></span><span class="sh-price">${e(h.price)}</span><span class="sh-facts">${e(f.join(' · '))}</span><span class="sh-addr">${e(h.street)}, ${e(h.city)}</span></a>`; }).join('');
   document.getElementById('shelfWrap').hidden=false; }).catch(()=>{});
 </script>
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <script src="/js/track.js" defer></script>
-<script src="/js/banner.js?v=3" defer></script>
+<script src="/js/banner.js?v=4" defer></script>
 <script src="/js/i18n.js?v=15" data-bottom="80"></script>
 </body>
 </html>

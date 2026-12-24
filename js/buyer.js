@@ -68,7 +68,7 @@
     const el = $("#lgrid"); if(!el) return;
     if(!S.homes.length){ el.innerHTML = `<p class="lead">Our listings will appear here.</p>`; return; }
     el.innerHTML = S.homes.map(h=>`<div class="lcard">
-      <img src="/${esc(h.photo)}" alt="${esc(h.street)}" loading="lazy">${h.rent?`<span class="rent">For rent</span>`:""}
+      <img src="/${esc(h.photo)}" alt="${esc(h.street)}" loading="lazy">${h.status==="Under contract"?`<span class="rent">Under contract</span>`:h.rent?`<span class="rent">For rent</span>`:""}
       <button class="heart" data-fav="${esc(h.id)}" aria-pressed="${S.favs.has(String(h.id))}" aria-label="Save ${esc(h.street)}">${heart}</button>
       <div class="t"><span class="p">${esc(h.price)}${h.rent?"/mo":""}</span><span>${esc(h.street)}, ${esc(h.city)} ${esc(h.zip)}</span>
         <span class="m">${[h.beds!=null&&h.beds+" bd",h.baths&&h.baths+" ba",h.sqft&&h.sqft+" sq ft",h.acres&&h.acres+" ac",h.type].filter(Boolean).map(esc).join(" · ")}</span></div>

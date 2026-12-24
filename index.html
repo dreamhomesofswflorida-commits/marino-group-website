@@ -366,7 +366,7 @@ h2{letter-spacing:-.03em;line-height:1}
     var facts=[]; if(h.beds!=null) facts.push(h.beds+(h.den?'+den':'')+' bd'); if(h.baths) facts.push(h.baths+' ba'); if(h.sqft) facts.push(h.sqft+' sq ft'); if(h.acres) facts.push(h.acres+' acres');
     return '<a class="lst-card" href="'+IDX+'" target="_blank" rel="noopener">'+
       '<span class="lst-photo">'+(h.photo?'<img src="'+esc(h.photo)+'" alt="'+esc(h.street+', '+h.city)+'" loading="lazy">':'')+
-      '<span class="lst-tag">'+esc(h.rent?'For rent':(h.built && +h.built>=new Date().getFullYear()?'New construction':(h.type||'For sale')))+'</span></span>'+
+      '<span class="lst-tag">'+esc(h.status==='Under contract'?'Under contract':h.rent?'For rent':(h.built && +h.built>=new Date().getFullYear()?'New construction':(h.type||'For sale')))+'</span></span>'+
       '<span class="lst-price">'+esc(h.price)+(h.rent?'<small>/mo</small>':'')+'</span>'+
       '<span class="lst-facts">'+esc(facts.join(' · '))+'</span>'+
       '<span class="lst-addr">'+esc(h.street)+'<br>'+esc(h.city)+(h.zip?', FL '+esc(h.zip):'')+'</span></a>';
@@ -755,7 +755,7 @@ $("contact-form").addEventListener("submit",e=>{e.preventDefault();send(e.target
 })();
 </script>
 <script src="/js/app-back.js" defer></script>
-<script src="/js/banner.js?v=3" defer></script>
+<script src="/js/banner.js?v=4" defer></script>
 <script src="/js/leads.js"></script>
 <script src="/js/wa.js?v=1" defer data-bottom="16"></script>
 <script src="/js/track.js" defer></script>

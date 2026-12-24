@@ -135,7 +135,7 @@
       row([["naples", "Naples"], ["marco-island", "Marco Island"], ["bonita-springs", "Bonita Springs"], ["estero", "Estero"], ["fort-myers", "Fort Myers"], ["golden-gate-estates", "Golden Gate Estates"]], 0) +
       row([["cape-coral", "Cape Coral"], ["lehigh-acres", "Lehigh Acres"], ["port-charlotte", "Port Charlotte"], ["punta-gorda", "Punta Gorda"], ["north-port", "North Port"]], 1) + "</div>";
     var at = (h ? 1 : 0) + (days.length ? 1 : 0); S.splice(Math.min(S.length, at + 1), 0, naples); S.push(cities);
-    var F = homes.filter(function (x) { return !x.rent && x.photo && x.beds && !(A.homes || []).some(function (a) { return same(a.street, x.street); }); });
+    var F = homes.filter(function (x) { return !x.rent && x.status !== "Under contract" && x.photo && x.beds && !(A.homes || []).some(function (a) { return same(a.street, x.street); }); });
     if (F.length > 2) { // three different homes every day
       var d0 = Math.floor(Date.parse(TODAY + "T00:00Z") / 864e5) * 3, pick = [0, 1, 2].map(function (k) { return F[(d0 + k) % F.length]; });
       S.push('<div class="b-bg b-ink"></div>' + words({ eyebrow: "For sale", title: "Homes on the market today.", text: "Listed by Marino Group with Waterfront Realty Group, Inc.", href: APP ? "/marino-homes/" : "#listings", cta: "See them all" }) + trio(pick));

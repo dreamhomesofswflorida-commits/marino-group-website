@@ -389,7 +389,7 @@ function apply(){
   $("#f-max").classList.toggle("on",!!f.max); $("#f-beds").classList.toggle("on",!!f.beds);
   $("#clearBtn").hidden = !(extra || f.max || f.beds || f.q);
 }
-const badge = l => ["New","Price cut","Open house"].includes(l.status) ? `<span class="badge">${l.status}</span>` : "";
+const badge = l => ["New","Price cut","Open house","Under contract"].includes(l.status) ? `<span class="badge">${l.status}</span>` : "";
 /* ---------- match score: how well a home fits the buyer's must-haves ---------- */
 const MUST_FEATS = ["Pool","No HOA","Impact windows","Garage","Waterfront","New construction","Single story","Gated"];
 let MUST = (()=>{ try{ return JSON.parse(localStorage.getItem("mh_must")||"null"); }catch(e){ return null; } })();

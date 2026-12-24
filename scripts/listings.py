@@ -101,6 +101,10 @@ def sync_marino_homes(homes):
                  "hoa": None, "order": 99, "status": "Active", "feats": [], "broker": "Waterfront Realty Group Inc", "desc": ""}
         elif h["priceNum"] < l["price"]:
             l["status"] = "Price cut"
+        if h.get("status"):
+            l["status"] = h["status"]
+        elif l.get("status") == "Under contract":  # back on the market
+            l["status"] = "Active"
         l["price"] = h["priceNum"]
         l["photos"] = ["/" + h["photo"]]
         out.append(l)
@@ -114,6 +118,13 @@ def main():
     if not homes:
         print("No listings found; leaving the current files alone.")
         return 1
+    try:  # homes with a signed contract (the MLS page still lists them), by street
+        uc = [norm(x) for x in json.load(open(os.path.join(ROOT, "under-contract.json")))["streets"]]
+    except Exception:
+        uc = []
+    for h in homes:
+        if norm(h["street"]) in uc:
+            h["status"] = "Under contract"
     os.makedirs(os.path.join(ROOT, "img"), exist_ok=True)
     keep = set()
     for h in homes:
