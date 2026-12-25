@@ -60,7 +60,8 @@ begin
   if not found then raise exception 'Not your home'; end if;
 end $f$;
 
-create or replace function home_sales(p_id uuid) returns table(address text, unit text, city text, sold date, price int, sqft int, year int, beds int, baths numeric, pool boolean, lat numeric, lon numeric, mi numeric)
+drop function if exists home_sales(uuid);
+create function home_sales(p_id uuid) returns table(address text, unit text, city text, sold date, price int, sqft int, year int, beds int, baths numeric, pool boolean, water boolean, lat numeric, lon numeric, mi numeric)
 language plpgsql stable security definer set search_path = public as $f$
 #variable_conflict use_column
 declare h homes; d jsonb; u text; la numeric; lo numeric; sf int; geo boolean;
@@ -83,9 +84,10 @@ begin
     from c left join lateral (select x.* from prop_parcels x where c.sqft is null and x.addr_key = c.address || '|' || coalesce(c.unit,'') || '|' || c.zip) p on true
            left join lateral (select x.* from prop_facts x where c.sqft is null and x.addr_key = c.address || '|' || coalesce(c.unit,'') || '|' || c.zip) f on true
     where c.sqft is null or c.sqft between sf * 0.75 and sf * 1.33)
-  select z.address, z.unit, z.city, z.sold, z.price, z.sf2, z.y2, z.b2, z.ba2, z.pool, z.lat, z.lon, z.m
-  from z where z.sf2 between sf * 0.75 and sf * 1.33 and z.price::numeric / z.sf2 between 40 and 5000
-  order by (z.address = d->>'address') desc, coalesce(z.m, 0) + abs(z.sf2 - sf)::numeric / sf * 2 + least(abs(coalesce(z.y2, 2000) - coalesce((d->>'year')::int, z.y2, 2000)), 40)::numeric / 20 limit 40;
+  select z.address, z.unit, z.city, z.sold, z.price, z.sf2, z.y2, z.b2, z.ba2, z.pool, z.water, z.lat, z.lon, z.m
+  from (select z.*, row_number() over (partition by coalesce(z.water, false) order by (z.address = d->>'address') desc, coalesce(z.m, 0) + abs(z.sf2 - sf)::numeric / sf * 2 + least(abs(coalesce(z.y2, 2000) - coalesce((d->>'year')::int, z.y2, 2000)), 40)::numeric / 20) rn
+        from z where z.sf2 between sf * 0.75 and sf * 1.33 and z.price::numeric / z.sf2 between 40 and 5000) z where z.rn <= 40
+  order by (z.address = d->>'address') desc, coalesce(z.m, 0) + abs(z.sf2 - sf)::numeric / sf * 2 + least(abs(coalesce(z.y2, 2000) - coalesce((d->>'year')::int, z.y2, 2000)), 40)::numeric / 20;
 end $f$;
 
 revoke all on function clean_home(jsonb), home_label(jsonb), add_my_home(jsonb), set_my_home(uuid,jsonb), home_sales(uuid), home_signup(text,text,text,text,jsonb) from public, anon, authenticated;
