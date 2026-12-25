@@ -10,6 +10,7 @@
   const first = await fetch("/Select/Listing").then(r => r.text());
   let ids = [...new Set([...first.matchAll(/Listings\/Management\/(\d+)/g)].map(m => m[1]))];
   if (!ids.length) ids = [...document.querySelectorAll("#listingSelectList option")].map(o => o.value).filter(v => /^\d+$/.test(v));
+  if (!ids.length) return "0 listings: open any listing first (Listing Setup, click a row), then run this again on that page";
   const data = {};
   for (const id of ids) {
     const h = await fetch("/Reports/ListingActivityReportAgent/" + id).then(r => r.text());
