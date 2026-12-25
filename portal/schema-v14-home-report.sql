@@ -76,12 +76,13 @@ begin
     select s.*, case when geo and s.lat is not null then round((69 * sqrt(power(s.lat - la, 2) + power((s.lon - lo) * cos(radians(la)), 2)))::numeric, 2) end m
     from county_sales s
     where s.use = u and s.sold > current_date - 365 and s.price > 20000 and s.qualified is not false and s.vacant is not true and (s.year is null or extract(year from s.sold) >= s.year)
-      and case when geo then s.lat between la - 0.075 and la + 0.075 and s.lon between lo - 0.083 and lo + 0.083 else s.zip = d->>'zip' end
+      and case when geo then s.lat between la - 0.058 and la + 0.058 and s.lon between lo - 0.065 and lo + 0.065 else s.zip = d->>'zip' end
       and not (s.address = d->>'address' and coalesce(s.unit,'') = coalesce(d->>'unit',''))),
   z as (
     select c.*, coalesce(c.sqft, f.sqft, case when u = 'condo' then p.sqft else round(p.sqft / 1.2)::int end) sf2, coalesce(c.year, p.year, f.year) y2, coalesce(c.beds, f.beds) b2, coalesce(c.baths, f.baths_full) ba2
-    from c left join prop_parcels p on p.addr_key = c.address || '|' || coalesce(c.unit,'') || '|' || c.zip and c.sqft is null
-           left join prop_facts f on f.addr_key = c.address || '|' || coalesce(c.unit,'') || '|' || c.zip and c.sqft is null)
+    from c left join lateral (select x.* from prop_parcels x where c.sqft is null and x.addr_key = c.address || '|' || coalesce(c.unit,'') || '|' || c.zip) p on true
+           left join lateral (select x.* from prop_facts x where c.sqft is null and x.addr_key = c.address || '|' || coalesce(c.unit,'') || '|' || c.zip) f on true
+    where c.sqft is null or c.sqft between sf * 0.75 and sf * 1.33)
   select z.address, z.unit, z.city, z.sold, z.price, z.sf2, z.y2, z.b2, z.ba2, z.pool, z.lat, z.lon, z.m
   from z where z.sf2 between sf * 0.75 and sf * 1.33 and z.price::numeric / z.sf2 between 40 and 5000
   order by (z.address = d->>'address') desc, coalesce(z.m, 0) + abs(z.sf2 - sf)::numeric / sf * 2 + least(abs(coalesce(z.y2, 2000) - coalesce((d->>'year')::int, z.y2, 2000)), 40)::numeric / 20 limit 40;

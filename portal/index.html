@@ -299,6 +299,7 @@ function renderLogin(){
       <div id="signupBox" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
         <b>New here?</b> <span class="small muted">Create your free home search portal: saved homes, new listings and a local agent for your area.</span>
         <button type="button" class="btn" id="showSignup" style="margin-top:10px;width:100%;justify-content:center">Create my free portal</button>
+        <a class="btn" href="/portal/home/" style="margin-top:10px;width:100%;justify-content:center">I own a home: see its value</a>
         <form id="signupForm" hidden>
           <label for="su_nm">Your name</label><input id="su_nm" required autocomplete="name" maxlength="80">
           <label for="su_em">Email</label><input id="su_em" type="email" required autocomplete="email">
@@ -615,10 +616,10 @@ function renderAgent(){
         <span class="small ${x.due_date && x.due_date<t?"late":"muted"}">${fmt(x.due_date)}</span></li>`}).join("") || "<li class='muted'>Nothing open.</li>"}</ul></div>`;
   }
   if(S.tab==="homes"){
-    body = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Past customers' homes</h2><button class="btn sm" id="addHome">+ Add home</button></div>
+    body = `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:22px">Homeowners</h2><button class="btn sm" id="addHome">+ Add home</button></div>
       <p class="small muted">Each owner sees a dashboard with value, equity and Florida home reminders. Update the value whenever you run a CMA.</p>
       <table><tr><th>Owner</th><th>Address</th><th>Bought</th><th>Value</th><th>Updated</th><th></th></tr>
-      ${S.data.homes.map(h=>`<tr><td>${esc(h.client_name)}<br><span class="small muted">${esc(h.client_email)}</span></td><td>${esc(h.address)}</td><td>${money(h.purchase_price)}<br><span class="small muted">${fmt(h.purchase_date)}</span></td><td>${money(h.current_value)}</td><td class="small">${fmt(h.value_updated)}</td><td><button class="btn sm" data-edithome="${h.id}">Edit</button></td></tr>`).join("")}
+      ${S.data.homes.map(h=>`<tr><td>${esc(h.client_name)}<br><span class="small muted">${esc(h.client_email)}</span></td><td>${esc(h.address)}<br><span class="small muted">${h.source==="self"?"Signed up online · ":""}<a href="/portal/home/#${h.id}">Home report</a></span></td><td>${money(h.purchase_price)}<br><span class="small muted">${fmt(h.purchase_date)}</span></td><td>${money(h.current_value)}</td><td class="small">${fmt(h.value_updated)}</td><td><button class="btn sm" data-edithome="${h.id}">Edit</button></td></tr>`).join("")}
       </table></div><div id="homeForm"></div>`;
   }
   if(S.tab==="new"){
@@ -1502,9 +1503,10 @@ function homeDash(h){
     {d:nextDate("11","01"),t:"Property tax bills",n:"Tax bills go out in November; paying in November earns the largest early-payment discount."}
   ].sort((a,b)=>a.d.localeCompare(b.d));
   const appraiser = /lee county|cape coral|fort myers|lehigh|bonita/i.test(h.address) ? ["Lee County Property Appraiser","https://www.leepa.org/"] : ["Collier County Property Appraiser","https://www.collierappraiser.com/"];
+  const rep = `<div class="card" style="margin-bottom:20px"><h2 style="font-size:20px">My interactive home report</h2><p class="small muted">See the homes that sold near yours on a map, choose which ones count, and see what you could walk away with.</p><a class="btn gold" href="/portal/home/#${h.id}">Open my home report</a></div>`;
   return `
   <div class="hero-deal"><div><div class="eyebrow">Your home</div><h1 class="big">${esc(h.address)}</h1></div></div>
-  <div class="stats">
+  ${rep}<div class="stats" ${h.source==="self"&&!h.current_value?"hidden":""}>
     <div class="stat"><b>${money(h.current_value)}</b><span class="small muted">Estimated value · ${fmt(h.value_updated)}</span></div>
     <div class="stat"><b>${money(h.purchase_price)}</b><span class="small muted">Purchased ${fmt(h.purchase_date)}</span></div>
     <div class="stat"><b>${eq!==null?(eq>=0?"+":"")+money(Math.abs(eq)).replace("$", eq<0?"-$":"$"):"—"}</b><span class="small muted">Change in value${pct?` (${pct}%)`:""}</span></div>
@@ -1517,7 +1519,7 @@ function homeDash(h){
     <div style="display:grid;gap:20px;align-content:start">
       ${agentBlock(h.agent_email)}
       <div class="card"><h2 style="font-size:18px">Thinking about your next move?</h2>
-        <p class="small muted">The estimate above comes from your agent's market analysis, not an automated model. Ask for a fresh one anytime.</p>
+        <p class="small muted">${h.source==="self"&&!h.current_value?"A local agent can give you an exact value, free and with no obligation.":"The estimate above comes from your agent's market analysis, not an automated model. Ask for a fresh one anytime."}</p>
         <a class="btn gold" href="mailto:${esc(agentOf(h.agent_email).email)}?subject=${encodeURIComponent("Updated value for "+h.address)}">Request an updated value</a>
         <p class="small" style="margin-top:12px"><a href="${appraiser[1]}" target="_blank" rel="noopener">${appraiser[0]}</a> · assessed value and tax records</p>
       </div>

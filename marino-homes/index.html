@@ -587,11 +587,12 @@ async function drawHome(){
     <div class="two"><label class="f">Condition<select id="hCond">${Object.keys(CONDS).map(c=>`<option ${c===H.cond?"selected":""}>${c}</option>`).join("")}</select></label>
       <label class="f">What you still owe (optional, stays on this device)<input id="hOwe" type="number" min="0" step="1000" value="${esc(H.owe)}" placeholder="Loan balance"></label></div>
     ${est && owe ? `<div class="stats"><div class="stat good"><small>Estimated equity</small><b>${money(Math.max(0,est.lo-owe))} – ${money(Math.max(0,est.hi-owe))}</b></div><div class="stat"><small>Loan to value</small><b>${Math.round(owe/mid*100)}%</b></div>${owe/mid<=.8?`<div class="stat"><small>Could borrow up to (80%)</small><b>${money(Math.max(0,Math.round((mid*.8-owe)/1000)*1000))}</b></div>`:""}</div>`:""}
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="/check/?address=${encodeURIComponent(hAddr(h))}">Flood zone, taxes &amp; schools</a><button class="btn sm" id="hSell">Get an exact value</button>${h.ptype==="Multifamily"?`<button class="btn sm" id="hInv">Run rental numbers</button>`:""}<button class="btn sm" id="hClear">Change address</button></div></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="/check/?address=${encodeURIComponent(hAddr(h))}">Flood zone, taxes &amp; schools</a><a class="btn sm" id="hRep" href="/portal/home/">See the sales near me</a><button class="btn sm" id="hSell">Get an exact value</button>${h.ptype==="Multifamily"?`<button class="btn sm" id="hInv">Run rental numbers</button>`:""}<button class="btn sm" id="hClear">Change address</button></div></div>`;
   $("#hCond").onchange=e=>{ H.cond=e.target.value; store.set("mh_cond",H.cond); drawHome(); };
   $("#hOwe").onchange=e=>{ H.owe=e.target.value; store.set("mh_owe",H.owe); drawHome(); };
   $("#hSell").onclick=()=>{ $("#sAddr").value=hAddr(h); $("#sellBox").scrollIntoView({behavior:"smooth"}); };
   $("#hClear").onclick=()=>{ H.home=null; store.set("mh_home",null); $("#hAddr").value=""; drawHome(); $("#hAddr").focus(); };
+  $("#hRep").onclick=()=>{ try{ const p=JSON.parse(localStorage.getItem("mg_pending_home")||"{}"); localStorage.setItem("mg_pending_home",JSON.stringify({...p,home:h})); }catch(e){} };
   if($("#hInv")) $("#hInv").onclick=()=>{ dealFrom({address:hAddr(h), units:h.units}); go("invest"); };
   $("#sAddr").value ||= hAddr(h);
 }
