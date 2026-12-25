@@ -1,0 +1,251 @@
+{
+"to": "December 2026",
+"a": [
+{
+"slug": "naples",
+"name": "Naples, beach side",
+"county": "Collier",
+"homes": "Beach condos and older homes being rebuilt as luxury homes, near downtown",
+"house": [
+2100000,
+5000000,
+8200000,
+327
+],
+"condo": [
+500000,
+1025000,
+2000000,
+666
+]
+},
+{
+"slug": "north-naples",
+"name": "North Naples",
+"county": "Collier",
+"homes": "Gated golf communities, beach-area condos and single-family streets",
+"house": [
+665000,
+970000,
+1800000,
+1289
+],
+"condo": [
+340000,
+550000,
+1100000,
+1474
+]
+},
+{
+"slug": "east-naples",
+"name": "East Naples",
+"county": "Collier",
+"homes": "Condos, golf communities and single-family homes close to downtown",
+"house": [
+500000,
+740000,
+1200000,
+583
+],
+"condo": [
+225000,
+320000,
+450000,
+901
+]
+},
+{
+"slug": "golden-gate-estates",
+"name": "Golden Gate Estates",
+"county": "Collier",
+"homes": "Homes on an acre or more, most with no HOA, well and septic common",
+"house": [
+460000,
+570000,
+765000,
+1219
+],
+"condo": [
+325000,
+440000,
+565000,
+119
+]
+},
+{
+"slug": "golden-gate-city",
+"name": "Golden Gate City",
+"county": "Collier",
+"homes": "City-size lots, duplexes and freshwater canals, most streets with no HOA",
+"house": [
+410000,
+490000,
+575000,
+132
+],
+"condo": [
+140000,
+185000,
+220000,
+60
+]
+},
+{
+"slug": "marco-island",
+"name": "Marco Island",
+"county": "Collier",
+"homes": "Island homes on canals and Gulf-front condos",
+"house": [
+1035000,
+1500000,
+2345000,
+355
+],
+"condo": [
+405000,
+600000,
+960000,
+495
+]
+},
+{
+"slug": "bonita-springs",
+"name": "Bonita Springs",
+"county": "Lee",
+"homes": "Beach condos, golf communities and homes east of I-75",
+"house": [
+465000,
+680000,
+975000,
+1166
+],
+"condo": [
+325000,
+475000,
+1050000,
+1067
+]
+},
+{
+"slug": "estero",
+"name": "Estero",
+"county": "Lee",
+"homes": "Planned communities near shopping and the airport",
+"house": [
+450000,
+580000,
+725000,
+1089
+],
+"condo": [
+260000,
+335000,
+460000,
+326
+]
+},
+{
+"slug": "fort-myers",
+"name": "Fort Myers",
+"county": "Lee",
+"homes": "Riverfront condos, established streets and newer planned communities",
+"house": [
+315000,
+425000,
+600000,
+3702
+],
+"condo": [
+165000,
+230000,
+310000,
+2103
+]
+},
+{
+"slug": "cape-coral",
+"name": "Cape Coral",
+"county": "Lee",
+"homes": "Canal homes, dry-lot homes and a lot of new construction, most with no HOA",
+"house": [
+310000,
+380000,
+540000,
+5338
+],
+"condo": [
+155000,
+205000,
+280000,
+532
+]
+},
+{
+"slug": "lehigh-acres",
+"name": "Lehigh Acres",
+"county": "Lee",
+"homes": "Newer single-family homes inland, most with no HOA",
+"house": [
+265000,
+305000,
+340000,
+3461
+],
+"condo": [
+125000,
+160000,
+195000,
+135
+]
+},
+{
+"slug": "port-charlotte",
+"name": "Port Charlotte",
+"county": "Charlotte",
+"homes": "Single-family homes, some on canals to Charlotte Harbor",
+"house": [
+250000,
+300000,
+380000,
+2690
+],
+"condo": [
+90000,
+125000,
+170000,
+208
+]
+},
+{
+"slug": "punta-gorda",
+"name": "Punta Gorda",
+"county": "Charlotte",
+"homes": "Harbor-side homes, canals and communities inland",
+"house": [
+305000,
+405000,
+575000,
+2582
+],
+"condo": [
+195000,
+245000,
+320000,
+727
+]
+},
+{
+"slug": "north-port",
+"name": "North Port",
+"county": "Sarasota",
+"homes": "Newer single-family homes and large lots inland",
+"house": [
+275000,
+325000,
+375000,
+1821
+]
+}
+]
+}

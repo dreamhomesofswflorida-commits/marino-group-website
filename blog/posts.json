@@ -1,32 +1,249 @@
 [
- {"slug":"florida-homestead-exemption-march-1-2027","date":"2026-12-20","title":"Florida homestead exemption: file by March 1, 2027","desc":"Bought a home you live in during 2026? File for the Florida homestead exemption by March 1, 2027. What it saves, who qualifies and where to apply in Collier, Lee and Charlotte.","tag":"Homeowners","body":[
-  ["p","If you bought a home in Southwest Florida in 2026 and it is your permanent residence, the most valuable thing you can do this winter takes about fifteen minutes: file for the homestead exemption. The deadline is March 1, 2027."],
-  ["h2","What it saves you"],
-  ["ul",["Up to $50,000 off your home's assessed value. The first $25,000 applies to all property taxes, including school taxes; the second $25,000 applies to the assessed value between $50,000 and $75,000, and not to school taxes.","The \"Save Our Homes\" cap: once you have homestead, your assessed value can rise no more than 3% a year (or the change in inflation, if lower), even when market values jump.","Portability: when you sell a homestead and buy another in Florida, you can usually carry up to $500,000 of that saved difference to the new home, if you apply in time."]],
-  ["h2","Who qualifies"],
-  ["p","You must own the home and make it your permanent residence as of January 1 of the tax year. You will typically need a Florida driver license or ID with the property address, your vehicle registration and voter registration (if registered) at that address, and Social Security numbers for owners who live there."],
-  ["h2","Where to apply"],
-  ["ul",["Collier County (Naples, Golden Gate Estates, Marco Island): Collier County Property Appraiser","Lee County (Bonita Springs, Estero, Fort Myers, Lehigh Acres, Cape Coral): Lee County Property Appraiser","Charlotte County (Port Charlotte, Punta Gorda): Charlotte County Property Appraiser","Sarasota County (North Port): Sarasota County Property Appraiser"]],
-  ["p","Each office has an online application. Missing March 1 usually means waiting a full year for the savings, so put it on your calendar now."],
-  ["h2","Selling a homestead?"],
-  ["p","If you sold a homestead in 2026 and bought another Florida home, ask for portability on the same application. It can lower your new tax bill by thousands of dollars a year. Not sure what your new taxes will look like? Our free <a href=\"/calculators/#monthly\">monthly payment calculator</a> includes taxes, insurance and HOA."],
-  ["note","General information, not legal or tax advice. Rules and amounts are set by Florida law and your county Property Appraiser; confirm with them before you file."]
- ]},
- {"slug":"cost-to-sell-a-home-southwest-florida","date":"2026-12-20","title":"How much does it cost to sell a home in Southwest Florida?","desc":"A line-by-line example of a seller's closing costs in Southwest Florida: commissions, Florida doc stamps, owner's title insurance, title company fees and taxes.","tag":"Sellers","body":[
-  ["p","Most sellers know the price they want. Fewer know what they will actually walk away with. Here is a real example for a $485,000 home in Collier County closing in late January, with the seller paying the owner's title policy, which is the custom in Collier and Lee."],
-  ["table",[["Sale price","$485,000"],["Listing agent commission (3%)","−$14,550"],["Buyer's agent pay (3%)","−$14,550"],["Florida documentary stamps on the deed (0.70%)","−$3,395"],["Owner's title insurance (Florida rate)","−$2,500"],["Title search and municipal lien search","−$225"],["Settlement (closing) fee","−$550"],["Courier, copies and mailing","−$100"],["Broker transaction fee","−$400"],["Property taxes January 1 to closing (prorated)","about −$200"],["Before any mortgage payoff","about $448,530"]]],
-  ["h2","The costs people forget"],
-  ["ul",["Doc stamps: Florida charges 0.70% of the price on the deed, and the seller pays it.","Owner's title insurance: in Collier and Lee the seller usually pays. Florida sets the rate by law, so it is the same at every title company.","Last year's tax bill: Florida taxes are paid in arrears. If the bill that went out in November is still unpaid at closing, it comes out of your proceeds.","Seller credits: buyers often ask for help with closing costs. A $7,000 credit is $7,000 less at closing."]],
-  ["h2","Run your own numbers"],
-  ["p","Use our free <a href=\"/calculators/#seller\">seller net sheet</a> to plug in your price, payoff and closing date, or <a href=\"/calculators/#offers\">compare up to three offers</a> side by side. The highest price is not always the best net."],
-  ["note","Example only. Your final figures come from the title company's settlement statement. Commissions are negotiable and are set in your listing agreement."]
- ]},
- {"slug":"cash-to-close-buying-a-home-naples-2027","date":"2026-12-20","title":"How much cash do you need to buy a $400,000 home in Naples?","desc":"Down payment, lender fees, Florida mortgage taxes, title fees and prepaid items: a realistic cash-to-close example for a $400,000 home in Naples in 2027.","tag":"Buyers","body":[
-  ["p","The down payment is only part of the cash you bring to closing. Here is an example for a $400,000 single-family home in Naples with 5% down on a conventional 30-year loan at 6.5%, closing mid-month, with the seller paying the owner's title policy."],
-  ["table",[["Down payment (5%)","$20,000"],["Lender fees (origination, appraisal, credit)","about $1,850"],["Florida doc stamps on the mortgage (0.35%)","$1,330"],["Florida intangible tax on the mortgage (0.20%)","$760"],["Lender's title policy and endorsements","about $300"],["Settlement fee, copies, recording","about $860"],["Inspection, survey, wind mitigation","about $1,000"],["First year of homeowners insurance","about $3,600"],["Escrow setup (insurance and taxes)","about $1,800"],["Prepaid interest","about $1,000"],["Total cash to close","about $32,500"]]],
-  ["h2","Ways to bring less cash"],
-  ["ul",["Ask the seller for a credit toward your closing costs. In this market, many sellers agree.","Check first-time buyer and down payment assistance programs; some cover part of the closing costs.","A wind mitigation inspection and impact windows can lower your insurance premium, which also lowers the escrow you prepay."]],
-  ["p","Want your own numbers? Try our free <a href=\"/calculators/#buyer\">cash-to-close calculator</a> or the <a href=\"/calculators/#le\">loan estimate</a>, or <a href=\"/mortgage/\">get pre-approved</a> with a lender we trust."],
-  ["note","Example only, not a loan offer. Your lender's Loan Estimate gives your real figures. Insurance varies a lot by roof age, windows and flood zone."]
- ]}
+ {
+  "slug": "florida-homestead-exemption-march-1-2027",
+  "date": "2026-12-20",
+  "title": "Florida homestead exemption: file by March 1, 2027",
+  "desc": "File for the Florida homestead exemption by March 1, 2027. The new, larger exemption after Amendment 3, who gets it, and where to apply in Collier, Lee, Charlotte and Sarasota.",
+  "tag": "Homeowners",
+  "body": [
+   [
+    "p",
+    "Updated December 25, 2026 with the new amounts."
+   ],
+   [
+    "p",
+    "If you bought a home in Southwest Florida in 2026 and it is your permanent residence, the most valuable thing you can do this winter takes about fifteen minutes: file for the homestead exemption. The deadline is March 1, 2027."
+   ],
+   [
+    "h2",
+    "What it saves you"
+   ],
+   [
+    "ul",
+    [
+     "A larger exemption. Voters passed Amendment 3 in November 2026. For taxes other than school taxes, the exemption goes up to $150,000 in 2027 and up to $250,000 in 2028. For school taxes it stays at $25,000.",
+     "The \"Save Our Homes\" cap: once you have homestead, your assessed value can rise no more than 3% a year (or the change in inflation, if lower), even when market values jump.",
+     "Portability: when you sell a homestead and buy another in Florida, you can usually carry up to $500,000 of that saved difference to the new home, if you apply in time."
+    ]
+   ],
+   [
+    "h2",
+    "The December 31, 2026 residency date"
+   ],
+   [
+    "ul",
+    [
+     "If you are a permanent Florida resident by December 31, 2026, you can get the larger exemption, even if you buy your home later.",
+     "If you become a Florida resident after that date, you start with up to $50,000 and move to the larger amount in the fifth year.",
+     "The larger exemption first shows on the November 2027 tax bill. If you already have homestead, ask your county office whether you need to do anything."
+    ]
+   ],
+   [
+    "h2",
+    "Who qualifies"
+   ],
+   [
+    "p",
+    "You must own the home and make it your permanent residence as of January 1 of the tax year. You will typically need a Florida driver license or ID with the property address, your vehicle registration and voter registration (if registered) at that address, and Social Security numbers for owners who live there."
+   ],
+   [
+    "h2",
+    "Where to apply"
+   ],
+   [
+    "ul",
+    [
+     "Collier County (Naples, Golden Gate Estates, Marco Island): Collier County Property Appraiser",
+     "Lee County (Bonita Springs, Estero, Fort Myers, Lehigh Acres, Cape Coral): Lee County Property Appraiser",
+     "Charlotte County (Port Charlotte, Punta Gorda): Charlotte County Property Appraiser",
+     "Sarasota County (North Port): Sarasota County Property Appraiser"
+    ]
+   ],
+   [
+    "p",
+    "Check your county office's website for how to file. Missing March 1 usually means waiting a full year for the savings, so put it on your calendar now."
+   ],
+   [
+    "h2",
+    "Selling a homestead?"
+   ],
+   [
+    "p",
+    "If you sold a homestead in 2026 and bought another Florida home, ask for portability on the same application. It can lower your new tax bill by thousands of dollars a year. Not sure what your new taxes will look like? Our free <a href=\"/calculators/#monthly\">monthly payment calculator</a> includes taxes, insurance and HOA."
+   ],
+   [
+    "note",
+    "General information, not legal or tax advice. Rules and amounts are set by Florida law and your county Property Appraiser; confirm with them before you file."
+   ]
+  ]
+ },
+ {
+  "slug": "cost-to-sell-a-home-southwest-florida",
+  "date": "2026-12-20",
+  "title": "How much does it cost to sell a home in Southwest Florida?",
+  "desc": "A line-by-line example of a seller's closing costs in Southwest Florida: commissions, Florida doc stamps, owner's title insurance, title company fees and taxes.",
+  "tag": "Sellers",
+  "body": [
+   [
+    "p",
+    "Most sellers know the price they want. Fewer know what they will actually walk away with. Here is a real example for a $485,000 home in Collier County closing in late January, with the seller paying the owner's title policy, which is the custom in Collier and Lee."
+   ],
+   [
+    "table",
+    [
+     [
+      "Sale price",
+      "$485,000"
+     ],
+     [
+      "Listing agent commission (3%)",
+      "−$14,550"
+     ],
+     [
+      "Buyer's agent pay (3%)",
+      "−$14,550"
+     ],
+     [
+      "Florida documentary stamps on the deed (0.70%)",
+      "−$3,395"
+     ],
+     [
+      "Owner's title insurance (Florida rate)",
+      "−$2,500"
+     ],
+     [
+      "Title search and municipal lien search",
+      "−$225"
+     ],
+     [
+      "Settlement (closing) fee",
+      "−$550"
+     ],
+     [
+      "Courier, copies and mailing",
+      "−$100"
+     ],
+     [
+      "Broker transaction fee",
+      "−$400"
+     ],
+     [
+      "Property taxes January 1 to closing (prorated)",
+      "about −$200"
+     ],
+     [
+      "Before any mortgage payoff",
+      "about $448,530"
+     ]
+    ]
+   ],
+   [
+    "h2",
+    "The costs people forget"
+   ],
+   [
+    "ul",
+    [
+     "Doc stamps: Florida charges 0.70% of the price on the deed, and the seller pays it.",
+     "Owner's title insurance: in Collier and Lee the seller usually pays. Florida sets the rate by law, so it is the same at every title company.",
+     "Last year's tax bill: Florida taxes are paid in arrears. If the bill that went out in November is still unpaid at closing, it comes out of your proceeds.",
+     "Seller credits: buyers often ask for help with closing costs. A $7,000 credit is $7,000 less at closing."
+    ]
+   ],
+   [
+    "h2",
+    "Run your own numbers"
+   ],
+   [
+    "p",
+    "Use our free <a href=\"/calculators/#seller\">seller net sheet</a> to plug in your price, payoff and closing date, or <a href=\"/calculators/#offers\">compare up to three offers</a> side by side. The highest price is not always the best net."
+   ],
+   [
+    "note",
+    "Example only. Your final figures come from the title company's settlement statement. Commissions are negotiable and are set in your listing agreement."
+   ]
+  ]
+ },
+ {
+  "slug": "cash-to-close-buying-a-home-naples-2027",
+  "date": "2026-12-20",
+  "title": "How much cash do you need to buy a $400,000 home in Naples?",
+  "desc": "Down payment, lender fees, Florida mortgage taxes, title fees and prepaid items: a realistic cash-to-close example for a $400,000 home in Naples in 2027.",
+  "tag": "Buyers",
+  "body": [
+   [
+    "p",
+    "The down payment is only part of the cash you bring to closing. Here is an example for a $400,000 single-family home in Naples with 5% down on a conventional 30-year loan at 6.5%, closing mid-month, with the seller paying the owner's title policy."
+   ],
+   [
+    "table",
+    [
+     [
+      "Down payment (5%)",
+      "$20,000"
+     ],
+     [
+      "Lender fees (origination, appraisal, credit)",
+      "about $1,850"
+     ],
+     [
+      "Florida doc stamps on the mortgage (0.35%)",
+      "$1,330"
+     ],
+     [
+      "Florida intangible tax on the mortgage (0.20%)",
+      "$760"
+     ],
+     [
+      "Lender's title policy and endorsements",
+      "about $300"
+     ],
+     [
+      "Settlement fee, copies, recording",
+      "about $860"
+     ],
+     [
+      "Inspection, survey, wind mitigation",
+      "about $1,000"
+     ],
+     [
+      "First year of homeowners insurance",
+      "about $3,600"
+     ],
+     [
+      "Escrow setup (insurance and taxes)",
+      "about $1,800"
+     ],
+     [
+      "Prepaid interest",
+      "about $1,000"
+     ],
+     [
+      "Total cash to close",
+      "about $32,500"
+     ]
+    ]
+   ],
+   [
+    "h2",
+    "Ways to bring less cash"
+   ],
+   [
+    "ul",
+    [
+     "Ask the seller for a credit toward your closing costs. In this market, many sellers agree.",
+     "Check first-time buyer and down payment assistance programs; some cover part of the closing costs.",
+     "A wind mitigation inspection and impact windows can lower your insurance premium, which also lowers the escrow you prepay."
+    ]
+   ],
+   [
+    "p",
+    "Want your own numbers? Try our free <a href=\"/calculators/#buyer\">cash-to-close calculator</a> or the <a href=\"/calculators/#le\">loan estimate</a>, or <a href=\"/mortgage/\">get pre-approved</a> with a lender we trust."
+   ],
+   [
+    "note",
+    "Example only, not a loan offer. Your lender's Loan Estimate gives your real figures. Insurance varies a lot by roof age, windows and flood zone."
+   ]
+  ]
+ }
 ]

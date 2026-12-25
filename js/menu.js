@@ -4,7 +4,7 @@
   function add() {
     var bar = document.querySelector(".top .wrap"), top = document.querySelector(".top");
     if (!bar || !bar.querySelector(".nav") || document.getElementById("mg-menu-btn")) return;
-    var LINKS = [["/#buy", "Buy"], ["/homes/", "Search Homes"], ["/areas/", "Areas"], ["/#sell", "Sell"], ["/sell/", "Home Value"], ["/#build", "Build"], ["/open-houses/", "Open Houses"], ["/market/", "Market"], ["/off-market/", "Off-Market"], ["/by-owner/", "By Owner"], ["/#showings", "Showings"], ["/agents/", "Our Team"], ["/blog/", "News"], ["/#contact", "Contact"]];
+    var LINKS = [["/#buy", "Buy"], ["/homes/", "Search Homes"], ["/areas/", "Areas"], ["/relocate/", "Moving here"], ["/#sell", "Sell"], ["/sell/", "Home Value"], ["/#build", "Build"], ["/open-houses/", "Open Houses"], ["/market/", "Market"], ["/off-market/", "Off-Market"], ["/by-owner/", "By Owner"], ["/#showings", "Showings"], ["/agents/", "Our Team"], ["/blog/", "News"], ["/#contact", "Contact"]];
     var st = document.createElement("style");
     st.textContent = "#mg-menu-btn,#mg-menu{display:none}@media (max-width:900px){.top .wrap{gap:14px}#mg-menu-btn{display:grid;place-items:center;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0;border:0;background:none;color:inherit;cursor:pointer;flex:none}" +
       "#mg-menu-btn i{display:block;grid-area:1/1;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}#mg-menu-btn i:nth-child(1){transform:translateY(-7px)}#mg-menu-btn i:nth-child(3){transform:translateY(7px)}" +
