@@ -1,0 +1,12 @@
+{
+ "_help": "Full property websites made by our photographers, shown as a button on the homepage cards and in the Marino Homes app. Key = start of the street address in lower case. Use the link without ?branding=false so it shows Jorge's name and the showing form. Delete a line to remove the button.",
+ "sites": {
+  "2728 randall": "https://media.propertygeeks.com/2728_randall_blvd-5019",
+  "2348 72nd": "https://media.propertygeeks.com/2348_72nd_ave_ne-5648",
+  "81 emerald woods": "https://view.spiro.media/81_emerald_woods_dr-5581",
+  "4050 ice castle": "https://view.spiro.media/4050_ice_castle_way-1462",
+  "6005 star grass": "https://view.spiro.media/6005_star_grass_ln-1663",
+  "529 kilgour": "https://singlepropertywebsite.jcsmoothmedia.com/529_kilgour_ave_s-2661",
+  "4236 16th": "https://view.spiro.media/4236_16th_ave_se-6613"
+ }
+}

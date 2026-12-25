@@ -270,6 +270,7 @@ h2{letter-spacing:-.03em;line-height:1}
 .lst-price small{font-size:16px;color:var(--muted);margin-left:2px}
 .lst-facts{font-weight:600;font-size:15px}
 .lst-addr{color:var(--muted);font-size:15px;line-height:1.4}
+.lst-more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;color:var(--fg);text-decoration:none}.lst-more:hover{border-color:var(--gold)}
 .lst-empty{color:var(--muted)}
 .lst-foot{margin-top:30px;color:var(--muted);font-size:15px}.lst-foot a{color:var(--fg);font-weight:600}
 
@@ -359,23 +360,26 @@ h2{letter-spacing:-.03em;line-height:1}
 <script>
 /* Listing cards (Nov 27 2026, Refero: photo-first home cards). Data comes from listings/listings.json, refreshed daily by .github/workflows/listings.yml */
 (function(){
-  var grid=document.getElementById('lst-grid'), data=[], mode='sale';
+  var grid=document.getElementById('lst-grid'), data=[], sites={}, mode='sale';
   var IDX='https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45';
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function siteOf(h){var a=String(h.street||'').toLowerCase(),k=Object.keys(sites).filter(function(x){return a.indexOf(x)===0;})[0];return k?sites[k]:'';}
   function card(h){
     var facts=[]; if(h.beds!=null) facts.push(h.beds+(h.den?'+den':'')+' bd'); if(h.baths) facts.push(h.baths+' ba'); if(h.sqft) facts.push(h.sqft+' sq ft'); if(h.acres) facts.push(h.acres+' acres');
-    return '<a class="lst-card" href="'+IDX+'" target="_blank" rel="noopener">'+
+    var site=siteOf(h);
+    return '<div><a class="lst-card" href="'+IDX+'" target="_blank" rel="noopener">'+
       '<span class="lst-photo">'+(h.photo?'<img src="'+esc(h.photo)+'" alt="'+esc(h.street+', '+h.city)+'" loading="lazy">':'')+
       '<span class="lst-tag">'+esc(h.status==='Under contract'?'Under contract':h.rent?'For rent':(h.built && +h.built>=new Date().getFullYear()?'New construction':(h.type||'For sale')))+'</span></span>'+
       '<span class="lst-price">'+esc(h.price)+(h.rent?'<small>/mo</small>':'')+'</span>'+
       '<span class="lst-facts">'+esc(facts.join(' · '))+'</span>'+
-      '<span class="lst-addr">'+esc(h.street)+'<br>'+esc(h.city)+(h.zip?', FL '+esc(h.zip):'')+'</span></a>';
+      '<span class="lst-addr">'+esc(h.street)+'<br>'+esc(h.city)+(h.zip?', FL '+esc(h.zip):'')+'</span></a>'+(site?'<a class="lst-more" href="'+esc(site)+'" target="_blank" rel="noopener" aria-label="See all photos and floor plan: '+esc(h.street)+'">See all photos and floor plan</a>':'')+'</div>';
   }
   function draw(){
     var list=data.filter(function(h){return mode==='rent'?h.rent:!h.rent;});
     grid.innerHTML=list.length?list.map(card).join(''):'<p class="lst-empty">No homes in this list right now. Call or text (239) 776-2393.</p>';
   }
   document.querySelectorAll('[data-lst]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.lst;document.querySelectorAll('[data-lst]').forEach(function(x){x.setAttribute('aria-selected',x===b);});draw();});});
+  fetch('listings/property-sites.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){sites=j.sites||{};if(data.length)draw();}).catch(function(){});
   fetch('listings/listings.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){data=j.homes||[];draw();})
   .catch(function(){grid.innerHTML='<iframe src="'+IDX+'" title="Marino Group listings from the SWFL MLS" style="width:100%;height:900px;border:0;display:block;grid-column:1/-1" loading="lazy"></iframe>';});
 })();
