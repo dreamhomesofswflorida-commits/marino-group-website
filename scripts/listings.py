@@ -3,7 +3,7 @@
 Reads the Marino Group MLS listings page (SWFL MLS IDX), saves each home's main photo
 into listings/img/, and writes listings/listings.json for the photo cards on the homepage.
 Standard library only. Usage: listings.py [saved_page.html]   (no argument = download the page)"""
-import html, json, os, re, sys, urllib.parse, urllib.request
+import html, json, os, re, shutil, sys, urllib.parse, urllib.request
 
 IDX_URL = "https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45"
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "listings")
@@ -58,6 +58,11 @@ def parse(page):
 
 MH = os.path.join(ROOT, "..", "marino-homes", "listings.json")
 
+def gallery(key):
+    """Extra photos saved in listings/gallery/<listing id>/ (01.jpg is the main photo)."""
+    d = os.path.join(ROOT, "gallery", key)
+    return [f"/listings/gallery/{key}/{f}" for f in sorted(os.listdir(d)) if f.endswith(".jpg") and f != "01.jpg"] if os.path.isdir(d) else []
+
 def norm(addr):
     return re.sub(r"[^a-z0-9]", "", addr.lower())[:12]
 
@@ -106,7 +111,8 @@ def sync_marino_homes(homes):
         elif l.get("status") == "Under contract":  # back on the market
             l["status"] = "Active"
         l["price"] = h["priceNum"]
-        l["photos"] = ["/" + h["photo"]]
+        l["photos"] = ["/" + h["photo"]] + gallery(h["id"])
+        h["app"], h["photos"] = str(l["id"]), len(l["photos"])  # homepage button to the photo gallery
         out.append(l)
     if out:
         json.dump(out, open(MH, "w"), indent=1)
@@ -149,10 +155,14 @@ def main():
     for f in os.listdir(os.path.join(ROOT, "img")):
         if f not in keep:
             os.remove(os.path.join(ROOT, "img", f))
+    gdir = os.path.join(ROOT, "gallery")  # photos of homes that left the market
+    for k in os.listdir(gdir) if os.path.isdir(gdir) else []:
+        if k not in {h["id"] for h in homes}:
+            shutil.rmtree(os.path.join(gdir, k))
     homes.sort(key=lambda h: (h["rent"], -h["priceNum"]))
+    sync_marino_homes(homes)
     json.dump({"source": IDX_URL, "count": len(homes), "homes": homes}, open(os.path.join(ROOT, "listings.json"), "w"), indent=1)
     print(f"{len(homes)} listings saved")
-    sync_marino_homes(homes)
     return 0
 
 if __name__ == "__main__":

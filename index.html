@@ -372,7 +372,7 @@ h2{letter-spacing:-.03em;line-height:1}
       '<span class="lst-tag">'+esc(h.status==='Under contract'?'Under contract':h.rent?'For rent':(h.built && +h.built>=new Date().getFullYear()?'New construction':(h.type||'For sale')))+'</span></span>'+
       '<span class="lst-price">'+esc(h.price)+(h.rent?'<small>/mo</small>':'')+'</span>'+
       '<span class="lst-facts">'+esc(facts.join(' · '))+'</span>'+
-      '<span class="lst-addr">'+esc(h.street)+'<br>'+esc(h.city)+(h.zip?', FL '+esc(h.zip):'')+'</span></a>'+(site?'<a class="lst-more" href="'+esc(site)+'" target="_blank" rel="noopener" aria-label="See all photos and floor plan: '+esc(h.street)+'">See all photos and floor plan</a>':'')+'</div>';
+      '<span class="lst-addr">'+esc(h.street)+'<br>'+esc(h.city)+(h.zip?', FL '+esc(h.zip):'')+'</span></a>'+(site?'<a class="lst-more" href="'+esc(site)+'" target="_blank" rel="noopener" aria-label="See all photos and floor plan: '+esc(h.street)+'">See all photos and floor plan</a>':h.photos>1?'<a class="lst-more" href="/marino-homes/#home='+esc(h.app)+'" aria-label="See all photos: '+esc(h.street)+'">See all photos</a>':'')+'</div>';
   }
   function draw(){
     var list=data.filter(function(h){return mode==='rent'?h.rent:!h.rent;});

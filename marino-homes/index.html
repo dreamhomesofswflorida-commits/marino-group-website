@@ -116,6 +116,7 @@ details p{color:var(--muted);margin-top:8px}
 .dbar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:9px 14px}
 .dbar button{background:none;border:0;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:14px;font-weight:500}.dbar .sp{flex:1}
 .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
+.gwrap{position:relative}.gwrap button{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(20,19,18,.72);color:#fff;font-size:24px;line-height:1;cursor:pointer}.gwrap .gp{left:12px}.gwrap .gn{right:12px}.gwrap span{position:absolute;right:12px;bottom:12px;background:rgba(20,19,18,.72);color:#fff;font-size:13px;padding:5px 11px;border-radius:999px}.gallery img.tall{object-fit:contain;background:var(--bg)}
 .gallery img{flex:none;width:min(100%,720px);aspect-ratio:16/10;object-fit:cover;scroll-snap-align:start}
 .dwrap{max-width:1040px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:40px;align-items:start}
 .dmain{display:grid;gap:26px}
@@ -755,7 +756,7 @@ function openDetail(id){ logEvent(id,"view");
   history.replaceState(null,"","#home="+id);
   const d=$("#detail");
   d.innerHTML=`<div class="dbar"><button id="dBack">‹ Back</button><span class="sp"></span><button id="dShare">Share</button><button id="dSave">${S.saved.includes(id)?"♥ Saved":"♡ Save"}</button></div>
-    <div class="gallery">${l.photos.map(p=>`<img src="${photo(p)}" alt="" loading="lazy">`).join("")}</div>
+    <div class="gwrap"><div class="gallery">${l.photos.map((p,i)=>`<img src="${photo(p)}" alt="${esc(l.addr)}, ${i+1} / ${l.photos.length}" loading="lazy" onload="if(this.naturalWidth<this.naturalHeight*1.15)this.classList.add('tall')">`).join("")}</div>${l.photos.length>1?`<button type="button" class="gp" aria-label="Previous photo">‹</button><button type="button" class="gn" aria-label="Next photo">›</button><span>1 / ${l.photos.length}</span>`:""}</div>
     <div class="dwrap"><div class="dmain">
       <div><div class="dprice">${priceOf(l)}</div>
         <div style="font-size:16px">${factsOf(l)}</div>
@@ -786,6 +787,9 @@ function openDetail(id){ logEvent(id,"view");
   d.hidden=false; d.scrollTop=0;
   const calc=()=>{ $("#payOut").textContent=money(monthly(l.price,+$("#pDown").value||0,+$("#pRate").value||0,+$("#pTerm").value)+(l.hoa||0))+"/mo"; };
   ["#pDown","#pRate","#pTerm"].forEach(s=>$(s).addEventListener("input",calc)); calc();
+  const G=$("#detail .gallery"), gn=$("#detail .gn"); if(gn){ const im=[...G.children], at=()=>G.scrollLeft+G.clientWidth>=G.scrollWidth-4?im.length-1:Math.max(0,im.findIndex(x=>x.offsetLeft-G.offsetLeft>=G.scrollLeft-20));
+    const mv=n=>{ const i=at(), t=n>0&&i===im.length-1?0:Math.max(0,Math.min(im.length-1,i+n)); G.scrollTo({left:im[t].offsetLeft-G.offsetLeft,behavior:Math.abs(t-i)>1?"auto":"smooth"}); };
+    gn.onclick=()=>mv(1); $("#detail .gp").onclick=()=>mv(-1); G.addEventListener("scroll",()=>{ $("#detail .gwrap span").textContent=`${at()+1} / ${im.length}`; },{passive:true}); }
   $("#dBack").onclick=closeDetail;
   $("#dSave").onclick=()=>{ toggleSave(id); $("#dSave").textContent=S.saved.includes(id)?"♥ Saved":"♡ Save"; };
   $("#dShare").onclick=async()=>{ const url=location.href; try{ if(navigator.share) await navigator.share({title:`${l.addr}, ${l.city}`,url}); else { await navigator.clipboard.writeText(url); toast("Link copied"); } }catch(_){} };
