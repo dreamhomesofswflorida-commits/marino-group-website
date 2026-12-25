@@ -45,7 +45,7 @@ sel = "".join(f'<label class="field"><span>{T(l)}</span><select id="c{i}">{opts(
 body = f'''<section class="pagehead"><div class="wrap"><div class="crumbs"><a href="/">Home</a> / {T("Moving here|Mudarse aquí")}</div>
 <span class="eyebrow" style="display:block;margin-top:14px">{T("Relocation guide|Guía para mudarse")}</span><h1>{T("Moving to Southwest Florida|Mudarse al suroeste de Florida")}</h1>
 <p class="lead" style="margin-top:12px">{T("Compare areas and prices, learn what taxes and insurance really look like, and buy with confidence even from another state.|Compare zonas y precios, conozca cómo son de verdad los impuestos y el seguro, y compre con confianza aunque viva en otro estado.")}</p>
-<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-dark" href="#compare">{T("Compare areas|Comparar zonas")}</a><a class="btn btn-ghost" href="#talk">{T("Plan my move with an agent|Planear mi mudanza con un agente")}</a></p></div></section>
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="#compare">{T("Compare areas|Comparar zonas")}</a><a class="btn btn-ghost" href="#talk">{T("Plan my move with an agent|Planear mi mudanza con un agente")}</a></p></div></section>
 <section id="compare" style="padding:34px 0 0"><div class="wrap"><h2>{T("Compare three areas|Compare tres zonas")}</h2>
 {P("Typical prices from recorded sales in the last 12 months. Half of the homes sold inside the usual range.|Precios típicos de ventas registradas en los últimos 12 meses. La mitad de las casas se vendió dentro del rango usual.")}
 <div class="cmpsel">{sel}</div><div class="cmpgrid" id="cmp" aria-live="polite"></div>
