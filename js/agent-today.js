@@ -26,14 +26,15 @@ function draw(){ const el=$("#tdy"); if(!el) return; const t=ny(Date.now()), D=i
   const mineLead=l=>S.admin||String(l.agent_email||"").toLowerCase()===S.user;
   const leads=S.data.leads.filter(l=>l.status==="New"&&mineLead(l)).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).map(l=>li(esc(l.name||l.email||"New lead"),`New lead · ${dt(l.created_at)}${l.address?` · ${esc(short(l.address))}`:""}`,`${l.phone?`<a class="btn sm" href="tel:${esc(l.phone.replace(/[^\d+]/g,""))}">Call</a>`:""}<button class="btn sm" data-tlead="${l.id}">Write message</button>`));
   const guests=[]; T.rows.forEach(r=>(r.data&&r.data.guests||[]).forEach((g,i)=>{ if(!g.done&&!g.agent&&(g.phone||g.email)&&Date.now()-new Date(r.report_date+"T12:00:00")<45*DAY) guests.push(li(esc(g.name||g.phone||g.email),`Visited ${esc(short(r.address))}, ${fmt(r.report_date)}`,`${g.phone?`<a class="btn sm" href="tel:${esc(g.phone.replace(/[^\d+]/g,""))}">Call</a>`:""}<button class="btn sm" data-tguest="${r.id}|${i}">Write message</button><button class="btn sm" data-gdone="${r.id}|${i}">Done</button>`)); }));
+  const opps=myOpps().filter(o=>o.status==="New").length, oppRow=opps?[li(`${opps} new opportunit${opps===1?"y":"ies"}`,"From the weekly report",`<button class="btn sm" data-tab2="leads">Open leads</button>`)]:[];
   const n=stale.length+req.length+oh.length+leads.length+guests.length+due.filter(x=>x.on<=t).length, m=T.msg||{};
   el.innerHTML=`<style>.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}@media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}}.tday .btn{min-height:40px}.tq{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}.tq .btn{min-height:44px}.btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}</style>
   <h1 class="big">${n?`${n} thing${n===1?"":"s"} need${n===1?"s":""} you`:"You're all caught up"}</h1>
   <div class="tq"><button class="btn on" data-q="open_house">Open house report</button><button class="btn" data-q="showing">Showing feedback</button><button class="btn" data-q="buyer_tour">Buyer tour</button><button class="btn" data-q="progress">Deal update</button><button class="btn" data-tab2="new">New deal</button></div>
   <div class="tgrid">
-  ${card("Customers waiting for an update",stale,"Every customer heard from you in the last 7 days.","No new report, document or listing update in their portal for 7 days.")}
+  ${card("Customers waiting for an update",stale,"Every customer has something new in their portal from the last 7 days.","No new report, document or listing update in their portal for 7 days.")}
   ${card("Due now and in the next 7 days",dues,"Nothing due this week.",older?`Plus ${older} older open item${older===1?"":"s"} in your deals.`:"")}
-  ${card("Leads and visitors to contact",[...leads,...guests],"No one is waiting for a call.")}
+  ${card("Leads and visitors to contact",[...leads,...guests,...oppRow],"No one is waiting for a call.")}
   ${card("Showings and open houses",[...oh,...shows],"No requests or reports waiting.","Next 2 days, requests to answer and open houses that still need a report.")}
   </div>
   <div class="card" style="margin-top:20px" id="tmsg"><h2 style="font-size:20px">Write a message with AI</h2><p class="small muted" style="margin:4px 0 8px">The AI drafts it. You check it and send it from your own phone or email.</p>
