@@ -10,14 +10,12 @@
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="apple-touch-icon" href="/img/app/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-/* Green is the Electrides app lime. */
-:root{--bg:#fff;--soft:#f5f6f4;--fg:#131512;--muted:#6c716b;--line:#e9ebe7;--green:#b6ea52;--green-ink:#4a7a0c;--on-green:#16240a;
---display:"Jost","Futura","Century Gothic",Arial,sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif;--bar:56px;--tabs:56px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10120f;--soft:#1a1d18;--fg:#eef1ec;--muted:#9aa197;--line:#272b24;--green-ink:#b6ea52;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10120f;--soft:#1a1d18;--fg:#eef1ec;--muted:#9aa197;--line:#272b24;--green-ink:#b6ea52;color-scheme:dark}
+/* Dec 25 2026: same look as the new home page. The --green names stay, but hold the navy and Gulf blue. */
+:root{color-scheme:only light;--bg:#fff;--soft:#f8f7f3;--fg:#17233a;--muted:#55617a;--line:#dfe4ea;--green:#14264a;--green-ink:#23649c;--on-green:#fff;--ink:#14264a;
+--display:Cinzel,Georgia,serif;--body:Inter,system-ui,sans-serif;--bar:56px;--tabs:56px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);overflow:hidden}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em}
@@ -136,6 +134,14 @@ details p{color:var(--muted);margin-top:8px}
   .page{padding:26px 16px 36px}.title{font-size:26px}
   .dwrap{grid-template-columns:1fr;gap:26px;padding:20px 16px 50px}.side{position:static}.dprice{font-size:32px}
 }
+.brand{font-family:var(--body);color:var(--ink)}.brand b{color:#c79a4b}
+.title{font-size:31px;font-weight:400;letter-spacing:0;line-height:1.14;color:var(--ink);text-wrap:balance}.sec h2,.sheet h2{color:var(--ink);letter-spacing:0}
+.eyebrow{font-size:14px;letter-spacing:0;text-transform:none;font-weight:500}.big,.dprice{font-weight:400;color:var(--ink)}.stat b{font-weight:400}
+.price{font:400 21px/1.2 var(--display);color:var(--ink)}
+.searchbox input,.pill,.card figure,.badge,.btn,input,select,textarea,.chip,.model figure,.aclist,.aclist li,.hcard,.stat,.verdict,.seg,.seg button,.empty,.side,.sheet,.gwrap span,.maptoggle,.pin,.row,#mustFeats label{border-radius:0!important}
+input[type=checkbox],input[type=radio]{border-radius:revert!important}form input,form select,form textarea,.ac input{border-color:#8b96a8}.heart.on svg{fill:#c79a4b;stroke:#fff}
+.maptoggle,.pill.on,.chip.on{border-color:var(--ink)}.maptoggle,.chip.on{background:var(--ink);color:#fff}
+@media (max-width:860px){.title{font-size:27px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://marinogroupswfl.com/#org", "name": "Marino Group", "url": "https://marinogroupswfl.com/", "telephone": "+1-239-776-2393", "parentOrganization": {"@type": "Organization", "name": "Waterfront Realty Group, Inc."}, "areaServed": ["Collier County, FL", "Lee County, FL", "Charlotte County, FL"]}, {"@type": "WebApplication", "name": "Marino Homes | Southwest Florida Home Search", "url": "https://marinogroupswfl.com/marino-homes/", "publisher": {"@id": "https://marinogroupswfl.com/#org"}, "description": "Marino Homes: search homes for sale across Southwest Florida on a map, save favorites and book a tour with a local Marino Group agent.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
 </head>
@@ -815,6 +821,6 @@ addEventListener("keydown",e=>{ if(e.key==="Escape"){ const sh=$("#sheetHost .sc
 <script src="/js/app-back.js" defer></script>
 <script src="/js/wa.js?v=1" defer data-bottom="76"></script>
 <script src="/js/track.js" defer></script>
-<script src="/js/i18n.js?v=15" data-bottom="76"></script>
+<script src="/js/i18n.js?v=16" data-bottom="76"></script>
 </body>
 </html>
