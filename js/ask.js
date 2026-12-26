@@ -1,7 +1,7 @@
 /* Ask Marino: the question box on the home page. Answers come from the "ask-marino" function (portal/ask-marino.ts).
    Hidden from the public until LIVE is true AND the setting ask_marino_live is '1'. Preview: open the page once with ?ask=<preview key>. */
 (function () {
-  var LIVE = false, C = window.MG_CONFIG || {}, box = document.getElementById("ask"), key = "";
+  var LIVE = true, C = window.MG_CONFIG || {}, box = document.getElementById("ask"), key = "";
   if (!box || !C.SUPABASE_URL) return;
   var u = new URLSearchParams(location.search).get("ask");
   try { if (u) localStorage.setItem("mg_ask", u); key = u || localStorage.getItem("mg_ask") || ""; } catch (e) { key = u || ""; }
