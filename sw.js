@@ -1,5 +1,5 @@
 // Marino Group app: network first (always checks the server for changes), fall back to cache when offline.
-const CACHE = "mg-v2";
+const CACHE = "mg-v3";
 const CORE = ["/", "/app/", "/models.json", "/homes/", "/areas/", "/portal/", "/img/marino_logo_transparent_gold.png", "/img/app/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
