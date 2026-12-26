@@ -110,6 +110,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/js/config.js?v=20261215"></script>
+<script src="/js/agent-reports.js?v=1"></script>
 <script>
 const {SUPABASE_URL, SUPABASE_ANON_KEY, OFFICE} = window.MG_CONFIG;  // settings live in /js/config.js
 
@@ -229,10 +230,10 @@ async function loadAll(){
   const [team,deals,milestones,tasks,documents,homes] = await Promise.all(["team_members","deals","milestones","tasks","documents","homes"].map(t=>db.all(t)));
   // Upgrade-2 tables (schema-v2.sql). If not installed yet, they load as empty.
   const opt = t => db.all(t).catch(()=>[]);
-  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,seller_opps] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history","listing_history","seller_opps"].map(opt));
+  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,seller_opps,shared_reports] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history","listing_history","seller_opps","shared_reports"].map(opt));
   let outbox = []; if(LIVE){ const r = await sb.from("outbox").select("*").order("created_at",{ascending:false}).limit(150); outbox = r.data||[]; }
   S.cma = {}; if(LIVE){ const r = await sb.from("cma_live").select("deal_id,published"); (r.data||[]).forEach(x=>S.cma[x.deal_id]=x.published); }  // interactive market analysis: drafts are visible to the admin only
-  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,outbox,seller_opps:seller_opps||[]};
+  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,outbox,seller_opps:seller_opps||[],shared_reports:shared_reports||[]};
 }
 const showsOf = id => S.data.showings.filter(s=>s.deal_id===id).sort((a,b)=>String(b.start_at).localeCompare(String(a.start_at)));
 const ohOf = id => (S.data.open_houses||[]).filter(o=>o.deal_id===id).sort((a,b)=>String(a.start_at).localeCompare(String(b.start_at)));
@@ -472,7 +473,7 @@ function renderAgent(){
   if(S.admin) tabs.splice(tabs.length-1,0,["visitors","Website visitors"]);
   tabs.splice(tabs.length-1,0,["appts","Appointments"]);
   tabs.splice(tabs.length-1,0,["reo","Bank & REO"]);
-  tabs.splice(1,0,["help","How-to video"]);
+  tabs.splice(1,0,["reports","Reports"],["help","How-to video"]);
   const active = S.data.deals.filter(d=>d.stage!=="Closed");
   const pending = active.filter(d=>STAGES.indexOf(d.stage)>=2);
   const t = today();
@@ -565,6 +566,7 @@ function renderAgent(){
     setTimeout(loadBankProg,0);
     setTimeout(()=>{ const b=document.getElementById("reoLeads"); if(b) b.onclick=()=>{S.tab="leads";S.lg="investor";render();}; },0);
   }
+  if(S.tab==="reports") body = reportsTab();
   if(S.tab==="help"){
     body = `<div class="card" style="max-width:980px"><div class="row" style="justify-content:space-between;flex-wrap:wrap"><h2 style="font-size:22px">How to use your portal</h2><span class="small muted">Team only · 3 min 18 sec · sample data</span></div>
       <p class="muted" style="margin:6px 0 14px">Sign in, update your deals, work your leads, and handle showings, tasks and appointments.</p>
@@ -1289,7 +1291,7 @@ function portalCategories(){
     if(/showing requests waiting|at a glance|coming up|congratulations|ready for your signature|your to-dos|time to review your price/.test(t)) return "overview";
     if(/new homes that fit/.test(t)) return "search";
     if(/open house/.test(t)) return "openhouses";
-    if(/what buyers said|showing/.test(t)) return "showings";
+    if(/what buyers said|showing|reports from your agent/.test(t)) return "showings";
     if(/offer/.test(t)) return "offers";
     if(/your price|online interest|marketing|competition|history of your listing|walk away/.test(t)) return "listing";
     if(/timeline|contract|closing|contacts|your team/.test(t)) return "closing";
@@ -1436,6 +1438,7 @@ function clientDeal(d){
   return `${isPartner?`<div class="card" style="background:#f8f7f3"><b>Partner view</b> <span class="small muted">You are viewing this deal as the lender or title partner: dates, documents and signatures only.</span></div>`:""}
   <div class="hero-deal"><div><div class="eyebrow">${d.side==="buyer"?"Your purchase":"Your sale"} · ${esc(d.stage)}</div><h1 class="big">${esc(d.address)}</h1></div>
     ${days!==null && d.stage!=="Closed" ? `<div style="text-align:right"><div class="big">${days>0?days:0}</div><div class="small muted">days to closing · ${fmt(d.closing_date)}</div></div>`:""}</div>
+  ${isPartner?"":sharedReportsCard(d)}
   ${listing}
   ${d.stage==="Closed"?`<div class="card clear" style="margin-bottom:20px;border-color:var(--gold);background:#f8f7f3"><h2>Congratulations, you're all set!</h2>
     <ul class="glance">${d.side==="buyer"?`<li><b>File for homestead exemption</b> by March 1 if this is your main home. It lowers your taxes and caps how fast your assessed value can rise. <a href="${/lee county|cape coral|fort myers|lehigh|bonita/i.test(d.address)?"https://www.leepa.org/":"https://www.collierappraiser.com/"}" target="_blank" rel="noopener">File with the Property Appraiser</a>.</li>
