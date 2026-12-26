@@ -3,7 +3,7 @@
    Content: /announcements.json + /listings/listings.json. Put <div id="mg-banner"></div> where it goes (data-app on the app).
    Preview any day with ?bannerdate=2027-07-03 */
 (function () {
-  var root = document.getElementById("mg-banner"); if (!root) return;
+  var root = document.getElementById("mg-banner"), LINE = !root; if (LINE) { if (!document.getElementById("mg-news")) return; root = document.createElement("div"); } // the home page shows one text line instead of the moving banner
   var APP = root.hasAttribute("data-app"), NARROW = APP || innerWidth <= 760, CALM = matchMedia("(prefers-reduced-motion:reduce)").matches, HOLD = 6500;
   var qd = new URLSearchParams(location.search).get("bannerdate");
   function nyNow() { // New York date and time as YYYY-MM-DDTHH:MM
@@ -38,6 +38,7 @@
     ];
     for (var i = 0; i < L.length; i++) if (TODAY >= L[i][2] && TODAY <= L[i][3]) return { title: L[i][0], theme: L[i][1], text: L[i][4] };
   }
+  if (LINE) { window.MG_HOLIDAY = holiday(); return; }
 
   /* ---------- the drawn scene: a home on the Gulf that dresses up for each holiday ---------- */
   var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }

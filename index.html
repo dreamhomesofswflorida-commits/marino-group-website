@@ -1,630 +1,161 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Marino Group is a real estate team in Naples, FL led by Jorge Marino and brokered by Waterfront Realty Group, Inc. We help you buy, sell and build homes across Collier, Lee and Charlotte counties, in English and Spanish.">
-<link rel="icon" href="img/marino_logo_transparent_gold.png">
+<link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#141312">
+<meta name="theme-color" content="#14264a">
 <link rel="apple-touch-icon" href="/img/app/icon-192.png">
 <title>Jorge Marino, Realtor® in Naples, FL | Marino Group Real Estate</title>
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Naples, Southwest Florida">
 <link rel="canonical" href="https://marinogroupswfl.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": "https://marinogroupswfl.com/#business", "name": "Marino Group", "description": "Local real estate team helping families buy, sell, and build homes in Southwest Florida: Collier, Lee, and Charlotte counties.", "url": "https://marinogroupswfl.com/", "logo": "https://marinogroupswfl.com/img/marino_logo_transparent_gold.png", "image": "https://marinogroupswfl.com/img/t-jorge.jpg", "telephone": "+1-239-776-2393", "email": "dhomeswfl@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Naples", "addressRegion": "FL", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Naples, FL"}, {"@type": "City", "name": "Golden Gate Estates, FL"}, {"@type": "City", "name": "Marco Island, FL"}, {"@type": "City", "name": "Bonita Springs, FL"}, {"@type": "City", "name": "Estero, FL"}, {"@type": "City", "name": "Fort Myers, FL"}, {"@type": "City", "name": "Lehigh Acres, FL"}, {"@type": "City", "name": "Cape Coral, FL"}, {"@type": "City", "name": "Port Charlotte, FL"}, {"@type": "AdministrativeArea", "name": "Collier County, FL"}, {"@type": "AdministrativeArea", "name": "Lee County, FL"}, {"@type": "AdministrativeArea", "name": "Charlotte County, FL"}, {"@type": "City", "name": "East Naples, FL"}, {"@type": "City", "name": "Golden Gate City, FL"}, {"@type": "City", "name": "North Naples, FL"}, {"@type": "City", "name": "Ave Maria, FL"}, {"@type": "City", "name": "Immokalee, FL"}, {"@type": "City", "name": "Fort Myers Beach, FL"}, {"@type": "City", "name": "North Fort Myers, FL"}, {"@type": "City", "name": "Babcock Ranch, FL"}, {"@type": "City", "name": "Englewood, FL"}, {"@type": "City", "name": "LaBelle, FL"}, {"@type": "City", "name": "Clewiston, FL"}, {"@type": "City", "name": "Sanibel, FL"}, {"@type": "City", "name": "Captiva, FL"}, {"@type": "City", "name": "Punta Gorda, FL"}, {"@type": "City", "name": "North Port, FL"}, {"@type": "AdministrativeArea", "name": "Hendry County, FL"}], "knowsLanguage": ["en", "es", "ru"], "parentOrganization": {"@type": "RealEstateAgent", "name": "Waterfront Realty Group, Inc."}, "founder": {"@type": "Person", "name": "Jorge Marino", "jobTitle": "Real estate agent (Realtor®), Team Leader", "url": "https://marinogroupswfl.com/agents/jorge-marino/", "sameAs": ["https://www.waterfrontrealtygroup.com/realtor/N634359", "https://www.ratemyagent.com/real-estate-agent/jorge-marino-b1dt93", "https://www.realtor.com/realestateagents/6041d24a3e23950012dc074b", "https://www.zillow.com/profile/Jorge%20Marino%20LLC", "https://www.homes.com/real-estate-agents/jorge-marino-marino/xw47sgq/"]}, "sameAs": ["https://www.facebook.com/DreamhomeRealty239/", "https://www.instagram.com/jorge239_/", "https://www.tiktok.com/@theloyalrealtor2019"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600&family=Poppins:wght@500&display=swap">
-<style>
-/* Layout: Gulf-coast editorial — the logo's glowing ring becomes the sun on the horizon; charcoal + champagne, generous whitespace, one long page with anchored sections */
-:root{
-  --bg:#f6f3ee; --surface:#ffffff; --sunk:#ece6dc; --fg:#1e1d1c; --muted:#655f56; --line:#ddd5c8;
-  --ink:#1e1d1c; --on-ink:#f3ece0; --gold:#b8955d; --gold-soft:#d8c3a0; --gulf:#2f5d62;
-  --display:"Jost","Futura","Century Gothic",Arial,sans-serif;
-  --body:"Figtree","Segoe UI",Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141312; --surface:#1d1b19; --sunk:#25221f; --fg:#efe8dc; --muted:#a79e90; --line:#36322d;
-  --ink:#0f0e0d; --on-ink:#f3ece0; --gold:#d3b585; --gold-soft:#e3cfa9; --gulf:#7fb0b3; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#141312; --surface:#1d1b19; --sunk:#25221f; --fg:#efe8dc; --muted:#a79e90; --line:#36322d;
-  --ink:#0f0e0d; --on-ink:#f3ece0; --gold:#d3b585; --gold-soft:#e3cfa9; --gulf:#7fb0b3; color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
-a{color:inherit}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h2{font-size:clamp(30px,4.2vw,46px)}
-h3{font-size:22px;font-weight:500}
-.eyebrow{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-p{margin:0}
-section{padding-block:88px;scroll-margin-top:70px}
-.lead{color:var(--muted);max-width:60ch;font-size:18px}
-.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--body);padding:13px 22px;border-radius:999px;border:1px solid transparent;text-decoration:none;cursor:pointer}
-.btn-gold{background:var(--gold-soft);color:#1e1d1c}
-.btn-ghost{border-color:currentColor;background:transparent;color:inherit}
-.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-/* header */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(20,19,18,.92);backdrop-filter:blur(8px);color:var(--on-ink)}
-.top .wrap{display:flex;align-items:center;gap:24px;padding-block:12px}
-.logo{width:132px;height:auto;display:block;flex:none}
-.nav{display:flex;gap:22px;margin-left:auto;font:400 15px var(--display);letter-spacing:.04em}
-.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;color:var(--gold-soft)}
-.top .call{font:500 15px var(--display);text-decoration:none;color:var(--gold-soft);white-space:nowrap}
-.esp{font-size:12px;border:1px solid rgba(243,236,224,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.nav{align-items:center}.nav a,.more summary{white-space:nowrap}
-.more{position:relative}.more summary{list-style:none;cursor:pointer;opacity:.85;display:flex;align-items:center;gap:7px}.more summary::-webkit-details-marker{display:none}
-.more summary::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.more[open] summary,.more summary:hover{opacity:1;color:var(--gold-soft)}.more[open] summary::after{content:"";transform:translateY(1px) rotate(225deg)}
-.more>div{position:absolute;right:-14px;top:calc(100% + 16px);min-width:190px;background:#1d1b19;border:1px solid #36322d;border-radius:12px;padding:8px;display:grid;box-shadow:0 18px 40px rgba(0,0,0,.35)}.more>div a{padding:10px 14px;border-radius:8px}.more>div a:hover{background:#2a2723}
-.more,.more[open]{margin:0;padding:0;border:0;background:none}.nav .more summary{font:inherit;letter-spacing:inherit;padding:0;margin:0;border:0;background:none}
-.more summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-@media (max-width:900px){.nav{display:none}.top .call{margin-left:auto}}
-@media (min-width:901px) and (max-width:1240px){.top .wrap{gap:14px}.nav{gap:10px;font-size:14px;letter-spacing:.02em}.logo{width:110px}.esp{font-size:11px;padding:2px 8px}}
-@media (min-width:901px) and (max-width:999px){.esp{display:none}}
-@media (max-width:420px){.esp{display:none}}
-
-/* hero */
-.hero{background:#141312;color:#f3ece0;position:relative;overflow:hidden;padding-block:96px 0}
-.hero .wrap{position:relative;z-index:2;display:grid;gap:22px;max-width:1180px}
-.hero h1{font-size:clamp(40px,6.4vw,82px);font-weight:300;max-width:13ch}
-.hero h1 em{font-style:normal;color:#d8c3a0}
-.hero .lead{color:#cfc6b8}
-.horizon{position:relative;height:300px;margin-top:40px}
-.sun{position:absolute;left:62%;bottom:120px;width:150px;height:150px;border-radius:50%;border:9px solid #fff3dc;box-shadow:0 0 40px 10px rgba(246,217,160,.45),inset 0 0 30px rgba(246,217,160,.35)}
-.sea{position:absolute;inset:auto 0 0 0;height:150px;background:linear-gradient(#1f2b2c,#141312)}
-.sea::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(246,217,160,.7),transparent)}
-.glint{position:absolute;left:calc(62% + 20px);top:14px;width:110px;height:120px;background:repeating-linear-gradient(transparent 0 9px,rgba(255,236,200,.28) 9px 11px);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
-@media (max-width:700px){.sun{left:58%;width:110px;height:110px;bottom:118px}.glint{left:calc(58% + 10px);width:90px}.horizon{height:240px}}
-
-.search{background:var(--surface);color:var(--fg);border-radius:16px;padding:14px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;max-width:880px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.search label{display:grid;gap:2px;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;min-width:0}
-.search select{font:500 16px var(--body);border:0;background:transparent;color:var(--fg);padding:2px 0}
-.search .btn{align-self:stretch;justify-content:center;background:var(--ink);color:var(--on-ink);border-radius:10px}
-@media (max-width:760px){.search{grid-template-columns:1fr 1fr}.search .btn{grid-column:1/-1}}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-
-/* areas */
-.areas{border-bottom:1px solid var(--line);padding-block:26px;background:var(--surface)}
-.areas .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;font:400 16px var(--display);letter-spacing:.04em}
-.areas b{font-weight:500;color:var(--gold);letter-spacing:.2em;font-size:12px;text-transform:uppercase;margin-right:6px}
-
-/* split sections */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.split>*{min-width:0}
-@media (max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
-.head{display:grid;gap:14px;margin-bottom:40px}
-
-/* listings */
-.mls{background:var(--sunk);border-radius:18px;padding:34px;display:grid;gap:18px}
-.mls-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.stat{background:var(--surface);border-radius:12px;padding:18px}
-.stat b{display:block;font:400 22px/1.2 var(--display);margin-bottom:6px}
-.stat span{color:var(--muted);font-size:14px}
-
-
-/* steps */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
-.steps li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);counter-increment:s}
-.steps li::before{content:counter(s,decimal-leading-zero);font:300 28px var(--display);color:var(--gold)}
-.steps p{color:var(--muted);font-size:16px;margin-top:4px}
-.promise{background:var(--ink);color:var(--on-ink);border-radius:18px;padding:34px;display:grid;gap:16px;position:sticky;top:90px}
-.promise q{font:300 28px/1.25 var(--display);quotes:"\201C" "\201D"}
-.promise small{color:#bdb3a3}
-
-/* forms */
-form{display:grid;gap:12px}
-.field{display:grid;gap:4px}
-.field span{font-size:13px;color:var(--muted)}
-input,select,textarea{font:16px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
-.promise input{background:#262421;border-color:#3a3631;color:#f3ece0}
-.promise .field span{color:#bdb3a3}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.two{grid-template-columns:1fr}}
-.ok{font-size:15px;color:var(--gold-soft)}
-
-/* build */
-.build{background:var(--surface)}
-.catalog{display:grid;gap:18px}
-.filters{display:grid;grid-template-columns:1.6fr repeat(5,1fr) 1.15fr;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
-.filters label{display:grid;gap:6px;font:500 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.filters input,.filters select{font-size:15px;padding:10px 12px;letter-spacing:0;text-transform:none}
-@media (max-width:1100px){.filters{grid-template-columns:repeat(3,1fr)}.f-search{grid-column:1/-1}}
-@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}}
-.cat-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.cat-bar p{margin:0;color:var(--muted);font-size:15px}
-.linkbtn{background:none;border:0;color:var(--gold);font:500 15px var(--body);cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
-.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-@media (max-width:980px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.mgrid{grid-template-columns:1fr}}
-.mcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.mcard figure{margin:0;aspect-ratio:16/9;background:var(--sunk);position:relative;overflow:hidden}
-.mcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.mtag{position:absolute;top:12px;left:12px;background:rgba(20,19,18,.82);color:#f3ece0;font:500 12px var(--display);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
-.mbody{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
-.mbody h3{font-size:22px;letter-spacing:.06em}
-.marea{font:400 17px var(--display);color:var(--fg)}
-.marea small{color:var(--muted);font:14px var(--body)}
-.mprice{font-size:15px;color:var(--fg)}
-.mprice b{font-weight:700}
-.mspecs{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px}
-.mbody .btn{align-self:flex-start;margin-top:auto;padding:10px 18px;font-size:14px}
-.btn-ghost-dark{border-color:var(--fg);color:var(--fg);background:transparent}
-.cat-more{display:flex;justify-content:center}
-.reno{margin-top:36px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--ink);color:var(--on-ink);border-radius:18px;padding:28px 32px}
-.reno h3{font-size:clamp(22px,2.6vw,28px);margin:8px 0 6px;max-width:28ch}
-.reno p{margin:0;color:#cfc6b8;max-width:56ch}
-.license{font-size:14px;color:var(--muted)}
-
-/* team */
-.team-grid{display:grid;grid-template-columns:360px 1fr;gap:48px;align-items:start}
-@media (max-width:860px){.team-grid{grid-template-columns:1fr}}
-.portrait{border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-width:100%;background:var(--sunk)}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px;margin-top:28px}
-.agent{margin:0;display:grid;gap:8px;align-content:start}.agent img,.agent-ph{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;display:block;background:var(--sunk)}.agent-ph{display:grid;place-items:center;font:300 40px var(--display);color:var(--gold)}.agent b{display:block;font:500 16px var(--display)}.agent small{color:var(--muted);font-size:13px}
-.member{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px}
-.avatar{width:44px;height:44px;border-radius:50%;background:var(--sunk);display:grid;place-items:center;font:500 16px var(--display);color:var(--gold);flex:none}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.member small{display:block;color:var(--muted);font-size:13px}
-
-/* reviews */
-.reviews{background:var(--ink);color:var(--on-ink)}
-.reviews .lead{color:#bdb3a3}
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.quotes figure{margin:0;background:#1d1b19;border:1px solid #2e2b27;border-radius:16px;padding:26px;display:grid;gap:14px;align-content:space-between}
-.quotes blockquote{margin:0;font-size:16px;color:#e7dfd2}
-.quotes figcaption{font:500 14px var(--display);letter-spacing:.06em;color:#d8c3a0}
-.stars{color:#d8c3a0;letter-spacing:3px}
-@media (max-width:900px){.quotes{grid-template-columns:1fr}}
-
-/* faq */
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:400 20px var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--gold);font-size:24px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:10px;max-width:62ch}
-
-/* contact + footer */
-.contact-list{display:grid;gap:14px;margin-top:24px}
-.contact-list div{display:grid}
-.contact-list span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.contact-list b{font:400 21px var(--display);user-select:all}
-footer{background:#141312;color:#bdb3a3;padding-block:54px 40px;font-size:14px}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-footer a{text-decoration:none;color:#e7dfd2}
-footer .fine{grid-column:1/-1;border-top:1px solid #2e2b27;padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
-.broker{font:500 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#d8c3a0}
-@media (prefers-reduced-motion:no-preference){.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(28px);opacity:.6}to{transform:none;opacity:1}}}
-
-/* ===== Nov 27 2026 Refero redesign. Reference lock: Aker style (real place photography, light tight headings, staggered proof ledger, solid panel + photo card invitations, 8px corners, translucent capsule actions) + Airbnb screens (photo-first). Brand tokens kept: charcoal, cream, champagne gold; Harbor Navy for the conversion panel. ===== */
-h2{letter-spacing:-.03em;line-height:1}
-.horizon{display:none}
-.hero{padding-block:72px 0}
-.hero h1{letter-spacing:-.035em;line-height:.98}
-.hero-photo{position:relative;z-index:2;margin:48px auto 0;max-width:1180px;padding-inline:20px}
-.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px 8px 0 0}
-.hero-photo figcaption{position:absolute;left:36px;bottom:16px;font:500 12px var(--display);letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:7px 12px;border-radius:80px}
-.search{box-shadow:none;border-radius:8px}
-.ledger{padding-block:24px 64px;background:var(--bg)}
-.ledger-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
-.lg-cell{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:230px;padding:22px 0;border-bottom:1px solid var(--line)}
-.lg-cell b{font:300 clamp(84px,14vw,168px)/1 var(--display);letter-spacing:-.04em;color:#333}
-.lg-cell span{font-weight:500;font-size:16px;color:var(--muted);max-width:26ch}
-.lg-intro .lg-statement{font:400 clamp(26px,3.4vw,40px)/1.05 var(--display);letter-spacing:-.03em;color:var(--fg);max-width:16ch}
-.ledger-grid .lg-cell:nth-child(2){margin-top:90px}
-.ledger-grid .lg-cell:nth-child(4){margin-top:90px}
-.ledger-grid .lg-cell:nth-child(odd){border-right:1px solid var(--line);padding-right:22px}
-.invite{padding-block:48px}
-.invite-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.inv-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:440px;padding:32px;border-radius:8px;color:#fff;text-decoration:none;background-size:cover;background-position:center;overflow:hidden}
-.inv-card h2{color:#fff;font-size:clamp(34px,4.6vw,62px);line-height:.92;max-width:11ch;position:relative}
-.inv-navy{background:#1B2A47}
-.inv-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,11,17,.55),rgba(4,4,4,0) 75%)}
-.inv-label{position:relative;font:500 14px var(--display);letter-spacing:.02em;opacity:.8}
-.inv-btn{position:relative;align-self:flex-start;display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-width:240px;height:51px;padding:0 20px 0 24px;border-radius:160px;background:rgba(212,211,211,.15);backdrop-filter:blur(5px);font:600 14px var(--body)}
-.inv-photo .inv-btn{background:rgba(0,0,0,.35)}
-.inv-btn i{font-style:normal;font-size:18px}
-.inv-card:hover .inv-btn{background:rgba(212,211,211,.3)}
-@media (max-width:760px){
-  .invite-grid{grid-template-columns:1fr}
-  .inv-card{min-height:340px}
-  .ledger-grid{grid-template-columns:1fr 1fr}
-  .lg-intro{grid-column:1/-1;border-right:0!important;min-height:0}
-  .ledger-grid .lg-cell:nth-child(2){margin-top:0}
-  .ledger-grid .lg-cell:nth-child(3){margin-top:60px;border-right:0;padding-right:0}
-  .ledger-grid .lg-cell:nth-child(2){border-right:1px solid var(--line);padding-right:16px}
-  .ledger-grid .lg-cell:nth-child(4){grid-column:1/-1;margin-top:0}
-  .lg-cell{min-height:190px}
-  .hero-photo{padding-inline:0;margin-top:36px}.hero-photo img{border-radius:0}
-  .hero-photo figcaption{left:16px}
-}
-
-.inv-photo::before{background:linear-gradient(rgba(6,11,17,.72),rgba(6,11,17,.25) 60%,rgba(4,4,4,.35))}
-@media (min-width:1000px){
-  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px;padding:64px max(22px,calc((100vw - 1180px)/2)) 64px}
-  .hero .wrap{padding:0;margin:0;max-width:none}
-  .hero .search{grid-template-columns:1fr 1fr;max-width:none}.hero .search .btn{grid-column:1/-1}
-  .hero-photo{margin:0;padding:0;max-width:none}
-  .hero-photo img{border-radius:8px;aspect-ratio:4/5;height:auto}
-  .hero-photo figcaption{left:16px}
-}
-@media (max-width:760px){.lg-cell{min-height:160px;gap:18px}}
-
-/* listing cards (Refero: Airbnb photo-first cards; Aker 8px corners, flat, no shadows) */
-.lst-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:26px}
-.lst-head .eyebrow{display:block;margin-bottom:14px}
-.lst-tabs{display:flex;gap:6px;background:var(--sunk);padding:4px;border-radius:999px}
-.lst-tabs button{border:0;background:transparent;font:500 15px var(--body);padding:9px 18px;border-radius:999px;color:var(--muted);cursor:pointer}
-.lst-tabs button[aria-selected="true"]{background:var(--ink);color:var(--on-ink)}
-.lst-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:34px 22px}
-.lst-card{display:grid;gap:6px;text-decoration:none;color:var(--fg)}
-.lst-photo{position:relative;display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--sunk);margin-bottom:8px}
-.lst-photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.165,.84,.44,1)}
-.lst-card:hover .lst-photo img{transform:scale(1.03)}
-.lst-tag{position:absolute;left:12px;top:12px;font:500 12px var(--display);letter-spacing:.04em;background:rgba(255,255,255,.92);color:#1e1d1c;padding:6px 11px;border-radius:80px}
-.lst-price{font:500 28px/1 var(--display);letter-spacing:-.03em}
-.lst-price small{font-size:16px;color:var(--muted);margin-left:2px}
-.lst-facts{font-weight:600;font-size:15px}
-.lst-addr{color:var(--muted);font-size:15px;line-height:1.4}
-.lst-more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:14px;color:var(--fg);text-decoration:none}.lst-more:hover{border-color:var(--gold)}
-.lst-empty{color:var(--muted)}
-.lst-foot{margin-top:30px;color:var(--muted);font-size:15px}.lst-foot a{color:var(--fg);font-weight:600}
-
-/* ===== Nov 27 2026 motion (Refero motion guide, marketing level: scroll reveals, slow photo push-in ≤6%, counting proof numbers; reduced-motion respected) ===== */
-:root{--ease-out:cubic-bezier(.16,1,.3,1)}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-@keyframes mg-push{from{transform:scale(1.06)}to{transform:scale(1)}}
-.hero-photo{overflow:hidden;border-radius:8px}
-.hero-photo img,.hero-card img{animation:mg-push 9s var(--ease-out) both}
-.inv-card{transition:transform .5s var(--ease-out)}
-.inv-photo{background-size:108%;transition:background-size 1.2s var(--ease-out),transform .5s var(--ease-out)}
-.inv-photo:hover{background-size:116%}
-.inv-card:hover{transform:translateY(-4px)}
-.inv-btn i{transition:transform .3s var(--ease-out)}.inv-card:hover .inv-btn i{transform:translateX(5px)}
-.btn{transition:transform .12s var(--ease-out),background-color .15s,color .15s}.btn:active{transform:scale(.97)}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
-</style>
-
 <meta property="og:title" content="Jorge Marino, Realtor® in Naples, FL | Marino Group Real Estate">
 <meta property="og:description" content="Marino Group is a real estate team in Naples, FL led by Jorge Marino and brokered by Waterfront Realty Group, Inc. We help you buy, sell and build homes across Collier, Lee and Charlotte counties, in English and Spanish.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://marinogroupswfl.com/">
 <meta property="og:image" content="https://marinogroupswfl.com/img/share-marino-group.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="mg-logo" viewBox="0 0 1200 520">
-    <text x="120" y="300" font-family="Poppins, Jost, sans-serif" font-weight="500" font-size="176" letter-spacing="42" fill="#D8C3A0">MARIN</text>
-    <circle cx="985" cy="238" r="66" fill="none" stroke="#F6D9A0" stroke-width="40" opacity=".18"/>
-    <circle cx="985" cy="238" r="66" fill="none" stroke="#FFF3DC" stroke-width="13"/>
-    <text x="600" y="420" text-anchor="middle" font-family="Poppins, Jost, sans-serif" font-weight="500" font-size="64" letter-spacing="26" fill="#D8C3A0">GROUP</text>
-  </symbol>
-</svg>
+<link rel="preload" as="image" href="/media/home/naples.jpg" media="(min-width:721px)"><link rel="preload" as="image" href="/media/home/naples-m.jpg" media="(max-width:720px)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Forum&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Always bright: no dark version on purpose. Navy + Gulf blue from the broker's look, Marino's gold ring kept as the sun. */
+:root{color-scheme:only light;--navy:#14264a;--blue:#23649c;--sun:#c79a4b;--ink:#17233a;--soft:#55617a;--line:#dfe4ea;--shell:#f8f7f3;--d:Cinzel,Forum,Georgia,serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:400;margin:0;line-height:1.05;color:var(--navy);text-wrap:balance}
+h2{font-size:clamp(28px,3.9vw,54px);line-height:1.14}h3{font-size:22px;line-height:1.2}p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.w{max-width:1360px;margin:auto;padding-inline:clamp(18px,4vw,40px)}.s{padding-block:clamp(84px,12vw,184px)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:0;background:var(--navy);color:#fff;font-weight:500;letter-spacing:.02em;text-decoration:none;border:1px solid var(--navy);cursor:pointer;font-size:16px;font-family:Inter,system-ui,sans-serif;transition:background .2s}
+.b:hover{background:var(--blue);border-color:var(--blue)}.b.o{background:none;color:var(--navy)}.b.o:hover{background:var(--navy);color:#fff}
+.t{color:var(--blue);font-weight:600;text-underline-offset:5px}.top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ar{display:flex;gap:8px}.ar button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:20px;cursor:pointer}.ar button:hover{border-color:var(--navy)}
+.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.row::-webkit-scrollbar{display:none}.row>*{scroll-snap-align:start;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
 
-<header class="top">
-  <div class="wrap">
-    <a href="#home" aria-label="Marino Group home"><svg class="logo" viewBox="0 0 1200 520" role="img" aria-label="Marino Group"><use href="#mg-logo"/></svg></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#buy">Buy</a><a href="homes/">Search Homes</a><a href="areas/">Areas</a><a href="#sell">Sell</a><a href="#build">Build</a><a href="agents/">Our Team</a><a href="#contact">Contact</a>
-      <details class="more"><summary>More</summary><div><a href="sell/">Home Value</a><a href="market/">Market</a><a href="off-market/">Off-Market</a><a href="by-owner/">By Owner</a><a href="#showings">Showings</a><a href="blog/">News</a><a href="relocate/">Moving here</a></div></details>
-    </nav>
-    <span class="esp">English · Español · Русский</span>
-    <a class="call" href="tel:+12397762393">(239) 776-2393</a>
-  </div>
-</header>
+<style>
+.hi{background:var(--shell);text-align:center;font-size:14px;padding:8px 16px;color:var(--navy)}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:26px;height:72px}header .lg{margin-right:auto;display:block}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-size:15px;font-weight:500;padding:12px 0}nav a:hover{color:var(--blue)}
+header .b{white-space:nowrap;min-height:44px;padding:0 18px;font-size:15px}
+.m{display:none}@media(max-width:980px){nav{display:none}.m{display:block}.m summary{list-style:none;min-height:44px;display:grid;place-items:center;padding:0 4px;font-weight:600;cursor:pointer}.m summary::-webkit-details-marker{display:none}
+.m div{position:absolute;left:0;right:0;top:72px;background:#fff;border-bottom:1px solid var(--line);padding:8px 20px 20px;box-shadow:0 20px 30px rgba(20,38,74,.1)}.m div a{display:block;font:21px/1.2 var(--d);color:var(--navy);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}header .w{gap:14px;height:64px}.m div{top:64px}}
+.ca{font-weight:600;font-size:15px;color:var(--navy);text-decoration:none;white-space:nowrap}.si{position:relative}.si summary{list-style:none}.si summary::-webkit-details-marker{display:none}.si>div{position:absolute;right:0;top:56px;width:300px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 20px 40px rgba(20,38,74,.16);padding:8px}.si>div a{display:block;padding:14px 16px;text-decoration:none;color:var(--soft);font-size:14px;border-radius:4px}.si>div a:hover{background:var(--shell)}.si>div b{display:block;font-size:17px;color:var(--navy)}
+@media(max-width:980px){.ca{display:none}}
+.bar{display:none}@media(max-width:720px){body{padding-bottom:calc(62px + env(safe-area-inset-bottom));background:var(--navy)}main{background:#fff}.bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:30;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}.bar a{display:grid;justify-items:center;gap:3px;padding:9px 4px 8px;font-size:13px;line-height:1.3;white-space:nowrap;font-weight:600;color:var(--navy);text-decoration:none}.bar svg{width:23px;height:23px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}}
+header{position:fixed;left:0;right:0;transition:background .4s,border-color .4s,color .4s}header .w{height:88px}.lg text{transition:fill .4s}
+header.over{background:none;border-color:transparent;color:#fff}header.over .ca,header.over nav a{color:#fff}header.over .lg text{fill:#fff}header.over nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+header.over .si .b{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.8);backdrop-filter:blur(6px)}header.over .si .b:hover{background:#fff;color:var(--navy)}.m>div{color:var(--navy)}
+@media(max-width:980px){header .w{height:70px}.m div{top:70px}}
+#mg-lang{border:0!important;padding:0 2px!important;font:500 15px Inter,sans-serif!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;margin:0!important}
+#mg-wa{transition:opacity .3s,visibility .3s}body.first #mg-wa{opacity:0!important;visibility:hidden}
+@media(max-width:720px){#mg-wa{bottom:calc(78px + env(safe-area-inset-bottom))!important}}@media(max-width:420px){header .w{gap:12px}.lg svg{width:104px;height:34px}header .b{padding:0 10px;font-size:14px}#mg-lang{font-size:14px!important}.m summary{font-size:15px}}
+.m>div{max-height:calc(100dvh - 140px);overflow:auto}
+</style>
+<header><div class="w">
+<a class="lg" href="#top" aria-label="Marino Group home"><svg width="136" height="44" viewBox="0 0 272 88" aria-hidden="true"><text x="0" y="46" font-family="Inter,sans-serif" font-weight="500" font-size="42" letter-spacing="8" fill="#14264a">MARIN</text><circle cx="200" cy="31" r="15.500" fill="none" stroke="#c79a4b" stroke-width="4.500"/><text x="1" y="78" font-family="Inter,sans-serif" font-weight="500" font-size="19" letter-spacing="6" fill="#23649c">GROUP</text></svg></a>
+<nav aria-label="Main"><a href="#find-buy">Buy</a><a href="#find-sell">Sell</a><a href="#find-build">Build</a><a href="#areas">Areas</a><a href="#team">Our team</a><a href="#contact">Contact</a></nav>
+<a class="ca" href="tel:+12397762393">(239) 776-2393</a>
+<span id="mg-lang-slot"></span>
+<details class="si"><summary class="b">Sign in</summary><div><a href="/portal/"><b>Customer</b>Follow your home, offers and showings</a><a href="/portal/"><b>Agent</b>Your deals, leads and tasks</a></div></details>
+<details class="m"><summary>Menu</summary><div><a href="#find-buy">Buy</a><a href="#find-sell">Sell</a><a href="#find-build">Build</a><a href="#areas">Areas</a><a href="#team">Our team</a><a href="/homes/">Search homes</a><a href="/open-houses/">Open houses</a><a href="/rentals/">Rentals</a><a href="/sell/">Home value</a><a href="/blog/">News</a><a href="/#contact">Contact</a></div></details>
+</div></header>
 
-<main id="home">
-<div id="mg-banner"></div>
-<section class="hero" aria-labelledby="hero-h">
-  <div class="wrap">
-    <span class="eyebrow">Marino Group · Southwest Florida Real Estate</span>
-    <h1 id="hero-h">We put people <em>before</em> transactions.</h1>
-    <p class="lead">A team of 9+ local agents helping families buy, sell, and build homes across Collier, Lee, and Charlotte counties. We speak English, Spanish, and Russian.</p>
-    <form class="search" id="search" aria-label="Search homes">
-      <label for="s-area">Area
-        <select id="s-area"><option>All Southwest Florida</option><option>Naples</option><option>Golden Gate Estates</option><option>Marco Island</option><option>Bonita Springs</option><option>Estero</option><option>Fort Myers</option><option>Lehigh Acres</option><option>Cape Coral</option><option>Port Charlotte</option></select>
-      </label>
-      <label for="s-price">Max price
-        <select id="s-price"><option>Any price</option><option>$400,000</option><option>$600,000</option><option>$800,000</option><option>$1,000,000</option><option>$2,000,000+</option></select>
-      </label>
-      <label for="s-beds">Beds
-        <select id="s-beds"><option>Any</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select>
-      </label>
-      <button class="btn" type="submit">Search homes</button>
-    </form>
-    <div class="hero-ctas">
-      <a class="btn btn-gold" href="#value">What's my home worth?</a>
-      <a class="btn btn-ghost" href="#build">Build a new home</a>
-    </div>
-  </div>
-  <figure class="hero-photo"><img src="img/models/acheron.webp" alt="A Marino Group new-construction home in Southwest Florida at sunset" width="640" height="360" fetchpriority="high"><figcaption>New construction · Southwest Florida</figcaption></figure>
-</section>
+<main id="top">
+<style>
+.hero{position:relative;height:100svh;min-height:640px;max-height:1100px;overflow:hidden;color:#fff;background:#4a90bd url(/media/home/naples.jpg) 50% 50%/cover}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,44,84,.46),rgba(12,44,84,.18) 45%,rgba(12,44,84,0) 62%,rgba(8,34,60,.34))}
+.hero .w{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;padding-bottom:clamp(14px,2.5vh,28px)}.hero h1{color:#fff;font-size:clamp(29px,5.2vw,80px);line-height:1.08;max-width:21ch;margin-top:clamp(126px,17vh,190px)}.hero p.l{font-size:clamp(16px,1.4vw,20px);max-width:42ch;margin-top:22px}
+.q{display:flex;background:#fff;color:var(--ink);margin-top:auto;width:100%}.q label{flex:1;font-size:13px;color:var(--soft);padding:16px 26px;border-right:1px solid var(--line)}.q select{display:block;width:calc(100% + 4px);margin-left:-4px;border:0;background:none;font:500 17px Inter,sans-serif;color:var(--navy);min-height:28px}.q .b{padding-inline:clamp(26px,4vw,60px);min-height:82px}
+.no{display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:14px;margin-top:8px}.no button{background:none;border:0;color:#fff;font:500 14px Inter,sans-serif;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:720px){.hero{background-image:url(/media/home/naples-m.jpg);height:calc(100svh - 62px);max-height:900px}.hero h1{margin-top:108px}.q{flex-wrap:wrap}.q label{flex:1 1 40%;padding:11px 16px}.q label:first-child{flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}.q label:nth-child(3){border-right:0}.q .b{width:100%;min-height:54px}.no{margin-top:0}}
+</style>
+<section class="hero" id="hero" aria-label="Welcome">
+<video id="film" muted loop playsinline preload="auto" aria-label="Drone footage of Naples Beach: turquoise Gulf, small waves and white sand"></video>
+<div class="w"><h1>We put people before transactions.</h1>
+<p class="l">Buy, sell and build across Collier, Lee and Charlotte counties, with a team that lives here.</p>
+<form class="q" id="search" aria-label="Search homes"><label>Area<select id="qa" name="area"><option>All Southwest Florida</option><option>Naples</option><option>Golden Gate Estates</option><option>Marco Island</option><option>Bonita Springs</option><option>Estero</option><option>Fort Myers</option><option>Lehigh Acres</option><option>Cape Coral</option><option>Port Charlotte</option></select></label><label>Max price<select id="qp"><option>Any price</option><option>$400,000</option><option>$600,000</option><option>$800,000</option><option>$1,000,000</option><option>$2,000,000+</option></select></label><label>Beds<select id="qb"><option>Any</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select></label><button class="b" type="submit">Search homes</button></form>
+<div class="no"><span>Naples Beach, Florida</span><button type="button" id="pz">Pause video</button></div></div></section>
 
-<div class="areas"><div class="wrap"><b>We serve</b><a href="areas/naples/" style="text-decoration:none">Naples</a><a href="areas/golden-gate-estates/" style="text-decoration:none">Golden Gate Estates</a><a href="areas/marco-island/" style="text-decoration:none">Marco Island</a><a href="areas/bonita-springs/" style="text-decoration:none">Bonita Springs</a><a href="areas/estero/" style="text-decoration:none">Estero</a><a href="areas/fort-myers/" style="text-decoration:none">Fort Myers</a><a href="areas/lehigh-acres/" style="text-decoration:none">Lehigh Acres</a><a href="areas/cape-coral/" style="text-decoration:none">Cape Coral</a><a href="areas/port-charlotte/" style="text-decoration:none">Port Charlotte</a><a href="areas/punta-gorda/" style="text-decoration:none">Punta Gorda</a><a href="areas/north-port/" style="text-decoration:none">North Port</a></div></div>
-<section id="listings" aria-labelledby="listings-h" style="padding-block:56px 72px">
-  <div class="wrap">
-    <div class="lst-head"><div><span class="eyebrow">Our listings</span><h2 id="listings-h">Homes listed by Marino Group.</h2></div>
-      <div class="lst-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-lst="sale">For sale</button><button type="button" role="tab" aria-selected="false" data-lst="rent">For rent</button></div></div>
-    <div id="oh-strip" hidden style="margin:0 0 22px;background:var(--surface);border:1px solid var(--gold);border-radius:16px;padding:16px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"></div>
-    <div class="lst-grid" id="lst-grid" aria-live="polite"><p class="lst-empty">Loading our listings…</p></div>
-    <p class="lst-foot">Listed by Marino Group with Waterfront Realty Group, Inc. Updated every morning from the Southwest Florida MLS. <a href="homes/">Search every home for sale →</a></p>
-  </div>
-</section>
-<script>
-/* Listing cards (Nov 27 2026, Refero: photo-first home cards). Data comes from listings/listings.json, refreshed daily by .github/workflows/listings.yml */
-(function(){
-  var grid=document.getElementById('lst-grid'), data=[], sites={}, mode='sale';
-  var IDX='https://matrix.swflamls.com/Matrix/public/IDX.aspx?idx=90081c45';
-  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function siteOf(h){var a=String(h.street||'').toLowerCase(),k=Object.keys(sites).filter(function(x){return a.indexOf(x)===0;})[0];return k?sites[k]:'';}
-  function card(h){
-    var facts=[]; if(h.beds!=null) facts.push(h.beds+(h.den?'+den':'')+' bd'); if(h.baths) facts.push(h.baths+' ba'); if(h.sqft) facts.push(h.sqft+' sq ft'); if(h.acres) facts.push(h.acres+' acres');
-    var site=siteOf(h);
-    return '<div><a class="lst-card" href="'+IDX+'" target="_blank" rel="noopener">'+
-      '<span class="lst-photo">'+(h.photo?'<img src="'+esc(h.photo)+'" alt="'+esc(h.street+', '+h.city)+'" loading="lazy">':'')+
-      '<span class="lst-tag">'+esc(h.status==='Under contract'?'Under contract':h.rent?'For rent':(h.built && +h.built>=new Date().getFullYear()?'New construction':(h.type||'For sale')))+'</span></span>'+
-      '<span class="lst-price">'+esc(h.price)+(h.rent?'<small>/mo</small>':'')+'</span>'+
-      '<span class="lst-facts">'+esc(facts.join(' · '))+'</span>'+
-      '<span class="lst-addr">'+esc(h.street)+'<br>'+esc(h.city)+(h.zip?', FL '+esc(h.zip):'')+'</span></a>'+(site?'<a class="lst-more" href="'+esc(site)+'" target="_blank" rel="noopener" aria-label="See all photos and floor plan: '+esc(h.street)+'">See all photos and floor plan</a>':h.photos>1?'<a class="lst-more" href="/marino-homes/#home='+esc(h.app)+'" aria-label="See all photos: '+esc(h.street)+'">See all photos</a>':'')+'</div>';
-  }
-  function draw(){
-    var list=data.filter(function(h){return mode==='rent'?h.rent:!h.rent;});
-    grid.innerHTML=list.length?list.map(card).join(''):'<p class="lst-empty">No homes in this list right now. Call or text (239) 776-2393.</p>';
-  }
-  document.querySelectorAll('[data-lst]').forEach(function(b){b.addEventListener('click',function(){mode=b.dataset.lst;document.querySelectorAll('[data-lst]').forEach(function(x){x.setAttribute('aria-selected',x===b);});draw();});});
-  fetch('listings/property-sites.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){sites=j.sites||{};if(data.length)draw();}).catch(function(){});
-  fetch('listings/listings.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){data=j.homes||[];draw();})
-  .catch(function(){grid.innerHTML='<iframe src="'+IDX+'" title="Marino Group listings from the SWFL MLS" style="width:100%;height:900px;border:0;display:block;grid-column:1/-1" loading="lazy"></iframe>';});
-})();
-</script>
+<style>
+.fi{display:grid;grid-template-columns:4fr 7fr;gap:clamp(28px,6vw,90px)}.fi [role=tablist]{display:grid;align-content:start}.fi [role=tab]{text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:15px 22px;font:400 clamp(20px,2vw,27px)/1.2 var(--d);color:var(--soft);cursor:pointer;scroll-margin-top:160px}.fi [role=tab]:hover{color:var(--navy)}.fi [role=tab][aria-selected=true]{color:var(--navy);border-color:var(--sun)}
+.fi [role=tabpanel] a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,color .2s}.fi [role=tabpanel] a:hover{padding-left:14px;color:var(--blue)}.fi [role=tabpanel] b{font-weight:600;font-size:19px}.fi [role=tabpanel] span{color:var(--soft);font-size:15px;text-align:right}
+@media(max-width:820px){.fi{grid-template-columns:minmax(0,1fr);gap:14px}.fi [role=tablist]{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;border-bottom:1px solid var(--line)}.fi [role=tab]{flex:none;border-left:0;border-bottom:3px solid transparent;padding:12px 0;margin-right:26px;font:600 16px Inter,sans-serif}.fi [role=tabpanel] a{display:block;padding:15px 0}.fi [role=tabpanel] span{display:block;text-align:left}.fi [role=tabpanel] b{font-size:18px}}
+</style>
+<style>.nw{background:var(--shell);border-bottom:1px solid var(--line);color:var(--navy);font-size:15px}.nw p{padding:14px 0}.nw p+p{border-top:1px solid var(--line)}.nw a{font-weight:600;color:var(--blue);text-underline-offset:4px}</style>
+<div class="nw" id="mg-news" hidden><div class="w"></div></div>
+<section class="s" id="find" style="padding-bottom:0"><div class="w"><h2 style="margin-bottom:40px">What do you need today?</h2><div class="fi"><div role="tablist" aria-label="Choose what you need"><button role="tab" id="find-buy" aria-controls="p-buy" aria-selected="true" tabindex="0">Buying a home</button><button role="tab" id="find-sell" aria-controls="p-sell" aria-selected="false" tabindex="-1">Selling a home</button><button role="tab" id="find-build" aria-controls="p-build" aria-selected="false" tabindex="-1">Building a home</button><button role="tab" id="find-customer" aria-controls="p-customer" aria-selected="false" tabindex="-1">I'm a customer</button><button role="tab" id="find-agent" aria-controls="p-agent" aria-selected="false" tabindex="-1">I'm an agent</button></div><div><div role="tabpanel" id="p-buy" aria-labelledby="find-buy"><a href="/homes/"><b>Search every home for sale</b><span>Straight from the MLS, updated daily</span></a><a href="/alerts/"><b>Get new listings first</b><span>We tell you when your kind of home comes up</span></a><a href="/open-houses/"><b>Open houses</b><span>See what you can visit</span></a><a href="/book/"><b>Book a showing</b><span>Pick a home and a time</span></a><a href="/mortgage/"><b>Mortgage calculator</b><span>Know your monthly payment</span></a></div><div role="tabpanel" id="p-sell" aria-labelledby="find-sell" hidden><a href="/sell/"><b>What's my home worth?</b><span>See nearby sales and your value range</span></a><a href="/calculators/"><b>What you keep at closing</b><span>Net sheet and closing costs</span></a><a href="/appointments/"><b>Talk to an agent</b><span>Free consultation</span></a><a href="/by-owner/"><b>Sell by owner</b><span>List it yourself with our tools</span></a><a href="/market/"><b>Market reports</b><span>Prices in your area</span></a></div><div role="tabpanel" id="p-build" aria-labelledby="find-build" hidden><a href="/models/"><b>Home models</b><span>More than 360 plans</span></a><a href="/areas/golden-gate-estates/"><b>Areas with land</b><span>Golden Gate Estates and more</span></a><a href="/woodenconcept/"><b>Kitchens and renovations</b><span>Wooden Concept Renovations</span></a><a href="/marinodesign/"><b>Marino Design</b><span>See a room furnished from one photo</span></a></div><div role="tabpanel" id="p-customer" aria-labelledby="find-customer" hidden><a href="/portal/"><b>Sign in to my portal</b><span>Offers, documents, showings and dates</span></a><a href="/portal/#signup"><b>Create my portal</b><span>Save homes and get your home report</span></a><a href="/appointments/"><b>Book an appointment</b><span>With your agent</span></a><a href="https://apps.apple.com/us/app/marino-homes/id6840201014"><b>Get the Marino Homes app</b><span>Free on the App Store</span></a></div><div role="tabpanel" id="p-agent" aria-labelledby="find-agent" hidden><a href="/portal/"><b>Sign in to the agent portal</b><span>Deals, leads, tasks and showings</span></a><a href="/portal/guide/"><b>How the portal works</b><span>Short guide with pictures</span></a><a href="/showings/"><b>Marino Showings</b><span>Get help covering a showing</span></a><a href="/calculators/"><b>Net sheet calculator</b><span>Ready for your seller</span></a><a href="#store"><b>Signs, posts and open-house gear</b><span>Printed and installed for you</span></a><a href="/check/"><b>Property check</b><span>Flood zone, taxes and schools</span></a></div></div></div></div></section>
 
-<section id="difference" aria-labelledby="diff-h" style="padding-block:0 72px"><div class="wrap"><span class="eyebrow">What you get with us</span><h2 id="diff-h" style="margin-top:10px">Three things that come with Marino Group.</h2><div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px"><div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px"><h3>Buy it, we plan the remodel</h3><p style="margin-top:10px;color:var(--muted);font-size:16px">Buying a home that needs a new kitchen? Wooden Concept Renovations visits the home with you, designs the new kitchen and gives you a written estimate before you close, once the seller allows access. You know what the remodel costs before you own the home. The on-site estimate is free.</p></div><div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px"><h3>Your ride to showings and closing day</h3><p style="margin-top:10px;color:var(--muted);font-size:16px">Ask your agent and we arrange an Electrides ride to your showings and to your closing. Electrides runs 24/7 in Naples and Marco Island with drivers in suits and live trip tracking.</p></div><div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px"><h3>Your call is always answered</h3><p style="margin-top:10px;color:var(--muted);font-size:16px">Call (239) 776-2393 any time, day or night, and your call is answered. You can also follow every step of your purchase or sale in the client portal inside the free Marino Homes app.</p></div></div><p style="margin-top:18px"><a href="difference/">See the details →</a></p></div></section>
-<section class="ledger" aria-label="Marino Group at a glance">
-  <div class="wrap ledger-grid">
-    <div class="lg-cell lg-intro"><span class="eyebrow">At a glance</span><p class="lg-statement">A local team that knows Southwest Florida block by block.</p></div>
-    <div class="lg-cell"><b>9+</b><span>local agents on the Marino Group team</span></div>
-    <div class="lg-cell"><b>3</b><span>counties served: Collier, Lee and Charlotte</span></div>
-    <div class="lg-cell"><b>3</b><span>languages: English, Spanish and Russian</span></div>
-  </div>
-</section>
+<style>
+.fe{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:end;margin-bottom:clamp(64px,8vw,120px)}.fe .a{grid-column:1/11;grid-row:1}.fe .a img{width:100%;aspect-ratio:16/9;object-fit:cover}.fe .c{grid-column:8/13;grid-row:1;position:relative;background:#fff;padding:44px 0 0 48px}.fe .c b{display:block;font:400 clamp(34px,3.6vw,52px)/1 var(--d);color:var(--navy)}.fe .c p{margin:16px 0 26px;font-size:17px;color:var(--soft)}.fe .c p span{display:block}.fe .c strong{display:block;font-weight:500;color:var(--ink)}
+@media(max-width:820px){.fe{display:block}.fe .a{display:block;margin-inline:-18px}.fe .a img{aspect-ratio:4/3}.fe .c{padding:26px 0 0}}
+</style>
+<style>
+.tg{display:flex;gap:22px;margin-left:auto}.tg button{background:none;border:0;border-bottom:2px solid transparent;min-height:44px;padding:0 2px;font:500 16px Inter,sans-serif;color:var(--soft);cursor:pointer}.tg [aria-pressed=true]{color:var(--navy);border-color:var(--sun)}@media(max-width:820px){.tg{margin-left:0}}
+.li a{display:block;text-decoration:none;width:clamp(250px,23vw,300px)}.li .ph{aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--shell)}.li img{width:100%;height:100%;object-fit:cover;transition:transform .8s}.li a:hover img{transform:scale(1.05)}
+.li b{font:400 23px/1 var(--d);color:var(--navy);display:block;margin:16px 0 6px}.li span{display:block;font-size:15px}.li .f{color:var(--soft)}.li small{font-size:15px}.li i{position:absolute;left:10px;top:10px;background:#fff;color:var(--navy);font:600 13px/1 Inter,sans-serif;padding:8px 10px;border-radius:3px}
+</style>
+<section class="s" id="homes"><div class="w"><span id="listings"></span><div class="fe" id="fe"><a class="a" href="https://media.propertygeeks.com/2728_randall_blvd-5019"><img src="/media/banner/randall-front.jpg" loading="lazy" alt="White new-construction home at 2728 Randall Blvd, Naples"></a><div class="c"><b>$729,000</b><p><strong>2728 Randall Blvd, Naples</strong>3 beds, 3 baths, 2,287 sq ft</p><a class="b" href="https://media.propertygeeks.com/2728_randall_blvd-5019">See this home</a></div></div><div class="top"><h2>Homes listed by Marino Group</h2><div class="tg" role="group" aria-label="Show homes"><button type="button" data-lst="sale" aria-pressed="true">For sale</button><button type="button" data-lst="rent" aria-pressed="false">For rent</button></div><div class="ar"><button data-r="li" data-d="-1" aria-label="Previous homes">‹</button><button data-r="li" data-d="1" aria-label="More homes">›</button></div></div>
+<div class="row li" id="li" tabindex="0" aria-label="Homes for sale"></div>
+<p style="margin-top:30px"><a class="t" href="/homes/">Search every home for sale</a></p><p style="margin-top:14px;font-size:14px;color:var(--soft)">Listed by Marino Group with Waterfront Realty Group, Inc. Updated every morning from the Southwest Florida MLS.</p></div></section>
 
-<section id="buy" aria-labelledby="buy-h">
-  <div class="wrap split">
-    <div class="head">
-      <span class="eyebrow">Buy</span>
-      <h2 id="buy-h">Every home on the Southwest Florida MLS, updated daily.</h2>
-      <p class="lead">Search live listings straight from the SWFL MLS. Save the ones you like, and we'll set up showings the same week, including evenings and weekends.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="homes/">Search all homes</a><a class="btn btn-ghost" href="#contact">Schedule a showing</a></div>
-      <p style="margin-top:16px"><a href="relocate/">Moving to Southwest Florida? Compare areas, taxes and insurance</a></p>
-    </div>
-    <div class="mls">
-      <span class="eyebrow">How we help buyers</span>
-      <div class="mls-row">
-        <div class="stat"><b>Same-week</b><span>showings, including evenings and weekends</span></div>
-        <div class="stat"><b>3 counties</b><span>Collier, Lee, and Charlotte</span></div>
-        <div class="stat"><b>New builds</b><span>lots and custom homes with our builder partner</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+<style>
+.ar2{background:#fff;padding-top:0}.ac{display:flex;gap:6px;height:clamp(480px,46vw,640px)}.ac a{flex:1;position:relative;overflow:hidden;color:#fff;text-decoration:none;transition:flex .7s cubic-bezier(.3,.7,.2,1)}.ac a.on{flex:5}
+.ac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ac a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,rgba(20,38,74,.85),rgba(20,38,74,0))}
+.ac b{position:absolute;z-index:1;font:400 20px/1 var(--d);white-space:nowrap;left:50%;bottom:22px;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg)}.ac span{position:absolute;z-index:1;left:26px;bottom:24px;right:20px;opacity:0;font-size:16px}.ac span strong{display:block;font:400 32px/1.15 var(--d)}
+.ac a.on b{opacity:0}.ac a.on span{opacity:1;transition:opacity .4s .35s}
+.cl{display:flex;flex-wrap:wrap;gap:2px 26px;margin-top:26px;font-size:15px}.cl a{padding:9px 0;text-underline-offset:5px;color:var(--navy)}
+@media(max-width:820px){.ac{overflow-x:auto;scroll-snap-type:x mandatory;height:400px;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.ac a,.ac a.on{flex:0 0 72%;scroll-snap-align:center}.ac b{display:none}.ac span{opacity:1}.ac span strong{font-size:26px}}
+</style>
+<section class="s ar2" id="areas"><div class="w"><div class="top"><h2>Where do you want to live?</h2><a class="t" href="/areas/">See all areas</a></div><div class="ac" id="ac"></div><p class="cl"><a href="/areas/naples/">Naples homes</a><a href="/areas/marco-island/">Marco Island homes</a><a href="/areas/golden-gate-estates/">Golden Gate Estates homes</a><a href="/areas/bonita-springs/">Bonita Springs homes</a><a href="/areas/estero/">Estero homes</a><a href="/areas/fort-myers/">Fort Myers homes</a><a href="/areas/lehigh-acres/">Lehigh Acres homes</a><a href="/areas/cape-coral/">Cape Coral homes</a><a href="/areas/port-charlotte/">Port Charlotte homes</a><a href="/areas/punta-gorda/">Punta Gorda homes</a><a href="/areas/north-port/">North Port homes</a></p></div></section>
 
-<section id="sell" aria-labelledby="sell-h" style="background:var(--surface)">
-  <div class="wrap split">
-    <div>
-      <div class="head">
-        <span class="eyebrow">Sell</span>
-        <h2 id="sell-h">Our six-step plan to sell your home.</h2>
-        <p style="margin-top:14px"><a class="btn btn-gold" href="sell/">What's my home worth? Free report</a></p>
-      </div>
-      <ol class="steps">
-        <li><div><h3>Selling consultation</h3><p>We learn your goals, timing, and what matters most, then build a plan around them.</p></div></li>
-        <li><div><h3>Pricing strategy</h3><p>We price from current market conditions and real comparable sales, so your home sells for the most it can.</p></div></li>
-        <li><div><h3>Marketing strategy</h3><p>Professional photos, MLS, social media, and our agents' buyer network, in English, Spanish, and Russian.</p></div></li>
-        <li><div><h3>Preparing your home</h3><p>Decluttering, curb appeal, and small fixes that make the best first impression.</p></div></li>
-        <li><div><h3>Negotiating the contract</h3><p>We review every offer with you: price, deposit, financing, inspections, and closing date.</p></div></li>
-        <li><div><h3>Managing to closing</h3><p>We handle the timeline from accepted offer to keys and keep you updated the way you prefer.</p></div></li>
-      </ol>
-    </div>
-    <aside class="promise" id="value" aria-labelledby="value-h">
-      <q>We don't promise a sale. We promise to work hard, work smart, and bring a strategy that gets results.</q>
-      <small>Jorge Marino, Team Lead</small>
-      <h3 id="value-h" style="margin-top:8px">What's my home worth?</h3>
-      <form id="value-form">
-        <label class="field" for="v-addr"><span>Property address</span><input id="v-addr" required placeholder="1234 Gulf Shore Blvd, Naples, FL"></label>
-        <div class="two">
-          <label class="field" for="v-name"><span>Your name</span><input id="v-name" required></label>
-          <label class="field" for="v-phone"><span>Phone</span><input id="v-phone" type="tel" required></label>
-        </div>
-        <button class="btn btn-gold" type="submit">Get my free home value</button>
-        <p class="ok" id="value-ok" hidden>Thanks! We received your request and will call you within one business day.</p>
-      </form>
-    </aside>
-  </div>
-</section>
+<style>
+.sea{position:relative;height:min(860px,92svh);min-height:560px;overflow:hidden;color:#fff;background:#1f7f78}.sea img{position:absolute;left:0;top:-42%;width:100%;height:150%;object-fit:cover}.sea::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(4,52,60,.62),rgba(4,52,60,0))}
+.sea .w{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding-bottom:clamp(48px,7vw,100px)}.sea h2{color:#fff;font-size:clamp(29px,5vw,74px);line-height:1.08;max-width:18ch}.sea p{font-size:19px;max-width:40ch;margin:20px 0 30px}.sea .b{background:#fff;color:var(--navy);border-color:#fff}.sea .b:hover{background:var(--navy);color:#fff}
+@supports (animation-timeline:view()){.sea img{animation:shore linear both;animation-timeline:view()}@keyframes shore{from{transform:translateY(-7%)}to{transform:translateY(7%)}}}
+</style>
+<section class="sea" aria-labelledby="sea-h"><img loading="lazy" src="/media/home/shore.jpg" alt="Naples Beach from straight above: white sand, a line of surf and green water"><div class="w"><h2 id="sea-h">Moving to Southwest Florida?</h2><p>Compare areas, taxes and insurance before you choose where to live.</p><a class="b" href="/relocate/">Compare areas</a></div></section>
 
-<section class="build" id="build" aria-labelledby="build-h">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Build with us</span>
-      <h2 id="build-h">If you can dream it, we can build it.</h2>
-      <p class="lead">Browse more than 360 home models, from ADUs and guest houses to duplexes and family homes. Every model's plans and permit package is $6,000. Pick one, and we'll help you find the lot, the financing, and the builder. Our models are popular in Golden Gate Estates, Lehigh Acres, and Cape Coral.</p>
-    </div>
-    <div class="catalog" id="catalog">
-      <div class="filters" role="search" aria-label="Filter home models">
-        <label class="f-search">Model name<input id="m-q" type="search" placeholder="Search by name" autocomplete="off"></label>
-        <label>Bedrooms<select id="m-beds"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
-        <label>Bathrooms<select id="m-baths"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
-        <label>Garage<select id="m-garage"><option value="-1">Any</option><option value="1">1+ car</option><option value="2">2+ car</option><option value="3">3+ car</option></select></label>
-        <label>Living area<select id="m-size"><option value="">Any size</option><option value="0-1399">Under 1,400 sq ft</option><option value="1400-1699">1,400–1,700 sq ft</option><option value="1700-1999">1,700–2,000 sq ft</option><option value="2000-2399">2,000–2,400 sq ft</option><option value="2400-99999">2,400+ sq ft</option></select></label>
-        <label>Type<select id="m-type"><option value="">All types</option><option value="single">Single-family</option><option value="Duplex">Duplex</option><option value="Adu">ADU</option><option value="Guest House">Guest house</option></select></label>
-        <label>Sort by<select id="m-sort"><option value="feat">Popular</option><option value="asc">Size: small to large</option><option value="desc">Size: large to small</option><option value="name">Name: A to Z</option></select></label>
-      </div>
-      <div class="cat-bar"><p id="m-count" aria-live="polite">Loading home models…</p><button type="button" class="linkbtn" id="m-reset">Clear filters</button></div>
-      <div class="mgrid" id="m-grid"></div>
-      <div class="cat-more"><button type="button" class="btn btn-ghost-dark" id="m-more" hidden>Show more models</button></div>
-    </div>
-    <aside class="reno" aria-label="Kitchens and renovations">
-      <div><span class="eyebrow">Kitchens &amp; renovations</span>
-      <h3>Finish your new home with Wooden Concept Renovations.</h3>
-      <p>Custom kitchens, cabinetry, closets, and woodwork from our family-owned renovation company in Naples.</p></div>
-      <a class="btn btn-gold" href="woodenconcept/">Visit Wooden Concept</a>
-    </aside>
-    <aside class="reno" aria-label="Virtual staging">
-      <div><span class="eyebrow">AI virtual staging</span>
-      <h3>See any room furnished with Marino Design.</h3>
-      <p>Upload a photo of an empty room, pick a style, and see it staged in seconds.</p></div>
-      <a class="btn btn-gold" href="marinodesign/">Open Marino Design</a>
-    </aside>
-    <p class="license" style="margin-top:24px">Builder license RG291104097 · Home designs by Olympus Designs Group. Renderings are for illustration; final plans, options and pricing are confirmed at contract.</p>
-  </div>
-</section>
+<style>
+.do:first-child{border-top:0}.do{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,6vw,90px);align-items:center;padding-block:clamp(34px,5vw,64px);border-top:1px solid var(--line)}.do img{object-position:100% 50%;width:100%;aspect-ratio:3/2;object-fit:cover}.do h3{font-size:clamp(32px,4.2vw,52px)}.do p{color:var(--soft);font-size:18px;max-width:46ch;margin:16px 0 26px}
+@media(max-width:820px){.do{grid-template-columns:1fr}.do img{order:-1}}
+</style>
+<section class="s"><div class="w">
+<div class="do" id="buy"><div><h3>Buy</h3><p>Every home on the Southwest Florida MLS, updated daily. Save the ones you like, and we'll set up showings the same week, including evenings and weekends.</p><a class="b" href="/homes/">Search all homes</a></div><img loading="lazy" src="/media/home/buy.jpg" alt="Community pool with palm trees in Naples"></div>
+<div class="do" id="sell"><div><h3>Sell</h3><p>See what homes near yours sold for, choose which ones count, and get your value range. It's free and private.</p><a class="b" href="/sell/">What's my home worth?</a></div><img loading="lazy" src="/media/home/sell.jpg" alt="Condominiums with palm trees in Naples, Florida"></div>
+<div class="do" id="build"><div><h3>Build</h3><p>Browse more than 360 home models, from guest houses to family homes. Every model's plans and permit package is $6,000. We'll help you find the lot, the financing, and the builder.</p><a class="b" href="/models/">See our home models</a></div><img loading="lazy" src="/media/home/build.jpg" alt="Rendering of a new home model at sunset"></div>
+</div></section>
 
-<section id="team" aria-labelledby="team-h">
-  <div class="wrap team-grid">
-    <div class="portrait"><img src="img/t-jorge.jpg" alt="Jorge Marino, Marino Group team lead" width="460" height="644"></div>
-    <div>
-      <div class="head">
-        <span class="eyebrow">Our Team</span>
-        <h2 id="team-h">Meet the Marino Group team.</h2>
-      </div>
-      <p class="lead">Born and raised in Cuba, Jorge started in real estate by buying his first home as a rental. Today he leads the Marino Group, a team of agents across Southwest Florida. Customers know him for honesty, hard work, and going the extra mile, and that is the standard every Marino Group agent lives by.</p>
-      <div class="members"><a href="/agents/mariam-leon/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-mariam.jpg" alt="Mariam Leon" width="400" height="500" loading="lazy"><figcaption><b>Mariam Leon</b><small>Realtor® · Naples, FL</small></figcaption></figure></a><a href="/agents/kota-olivera/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-kota.jpg" alt="Kota Olivera" width="400" height="500" loading="lazy"><figcaption><b>Kota Olivera</b><small>Realtor® · Cape Coral &amp; Port Charlotte</small></figcaption></figure></a><a href="/agents/maria-ramos/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-maria.jpg" alt="Maria R. Ramos" width="400" height="500" loading="lazy"><figcaption><b>Maria R. Ramos</b><small>Realtor® · Naples, FL</small></figcaption></figure></a><a href="/agents/yailyn-socarras/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-yailyn.jpg" alt="Yailyn Socarras" width="400" height="500" loading="lazy"><figcaption><b>Yailyn Socarras</b><small>Realtor® · Naples, FL</small></figcaption></figure></a><a href="/agents/tima-azimova/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-tima.jpg" alt="Tima Azimova" width="400" height="500" loading="lazy"><figcaption><b>Tima Azimova</b><small>Realtor® · Naples, FL</small></figcaption></figure></a><a href="/agents/darlyn-marino/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-darlyn.jpg" alt="Darlyn Marino" width="400" height="500" loading="lazy"><figcaption><b>Darlyn Marino</b><small>Transaction Coordinator · Naples, FL</small></figcaption></figure></a><a href="/agents/alex-guzman/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-alex.jpg" alt="Alex Guzman" width="400" height="500" loading="lazy"><figcaption><b>Alex Guzman</b><small>Realtor® · Naples, FL</small></figcaption></figure></a><a href="/agents/anabel-ledesma/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-anabel.jpg" alt="Anabel Ledesma" width="400" height="500" loading="lazy"><figcaption><b>Anabel Ledesma</b><small>Realtor® · Estero, Fort Myers &amp; Lehigh Acres</small></figcaption></figure></a><a href="/agents/norma-garza/" style="text-decoration:none;color:inherit"><figure class="agent"><img src="img/t-norma.jpg" alt="Norma Garza" width="400" height="500" loading="lazy"><figcaption><b>Norma Garza</b><small>Realtor® · Naples, FL</small></figcaption></figure></a></div></div>
-    </div>
-  </div>
-</section>
-<script>
-(function(){var C=window.MG_CONFIG||{};function go(){if(!window.supabase||!C.SUPABASE_URL)return;var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false}});
-sb.from("open_houses_public").select("address,start_at,end_at").order("start_at").then(function(r){var now=Date.now(),d=(r.data||[]).filter(function(o){return new Date(o.end_at).getTime()>now});if(!d.length)return;
-var o=d[0],s=new Date(o.start_at),t=function(x){return x.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"})},
-w=s.getTime()<=now?"Open now until "+t(new Date(o.end_at)):s.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric",timeZone:"America/New_York"})+", "+t(s)+"–"+t(new Date(o.end_at));
-var e=function(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var el=document.getElementById("oh-strip");el.innerHTML='<div><span class="eyebrow">Open house'+(d.length>1?"s":"")+'</span><p style="margin-top:4px"><b>'+e(o.address)+'</b> · '+e(w)+(d.length>1?' · and '+(d.length-1)+' more':'')+'</p></div><a class="btn btn-gold" href="open-houses/">See open houses</a>';el.hidden=false;});}
-if(window.supabase&&window.MG_CONFIG)go();else{var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=function(){if(window.MG_CONFIG){C=window.MG_CONFIG;go();return}var c=document.createElement("script");c.src="/js/config.js?v=20261215";c.onload=function(){C=window.MG_CONFIG||{};go()};document.head.appendChild(c)};document.head.appendChild(s);}})();
-</script>
-<section id="reviews" aria-labelledby="rv-h" hidden style="padding-top:0">
-  <div class="wrap">
-    <div class="head" style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap"><div><span class="eyebrow">Customer reviews</span><h2 id="rv-h" style="margin-top:8px">What our customers say.</h2></div><a class="btn btn-ghost" href="reviews/">All reviews</a></div>
-    <div id="rv-list" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));margin-top:24px"></div>
-  </div>
-</section>
-<script>
-(function(){var C=window.MG_CONFIG||{};function go(){if(!window.supabase||!C.SUPABASE_URL)return;var sb=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY,{auth:{persistSession:false}});
-sb.rpc("public_reviews").then(function(r){var d=(r.data||[]).filter(function(x){return x.rating>=4}).slice(0,3);if(!d.length)return;var e=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-document.getElementById("rv-list").innerHTML=d.map(function(x){return '<article style="background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px"><div style="color:var(--gold);letter-spacing:2px" aria-label="'+x.rating+' out of 5 stars">'+"★".repeat(x.rating)+'</div><p style="margin-top:10px">'+e(x.body)+'</p><p style="color:var(--muted);font-size:14px;margin-top:10px">'+e(x.name)+(x.city?' · '+e(x.city):'')+'</p></article>'}).join("");document.getElementById("reviews").hidden=false;});}
-if(window.supabase)go();else{var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";s.onload=function(){var c=document.createElement("script");c.src="/js/config.js?v=20261215";c.onload=function(){C=window.MG_CONFIG||{};go()};document.head.appendChild(c)};document.head.appendChild(s);}})();
-</script>
+<style>
+.tm{display:grid;grid-template-columns:4fr 7fr;gap:clamp(28px,6vw,90px);align-items:end}.tm>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}.tm p{font-size:18px;color:var(--soft);max-width:58ch;margin:20px 0 34px}.pe a{width:170px;text-decoration:none;font-size:14px;color:var(--soft)}.pe img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}.pe b{display:block;font:500 16px/1.2 var(--d);color:var(--navy);margin:12px 0 2px}
+@media(max-width:820px){.tm{grid-template-columns:1fr}.pe a{width:150px}}
+</style>
+<section class="s" id="team"><div class="w"><div class="tm"><img src="/img/t-jorge.jpg" loading="lazy" alt="Jorge Marino, team lead"><div><h2>Meet the Marino Group team</h2><p>Born and raised in Cuba, Jorge started in real estate by buying his first home as a rental. Customers know him for honesty, hard work, and going the extra mile, and that is the standard every Marino Group agent lives by. We speak English, Spanish, and Russian.</p><div class="row pe" id="pe" tabindex="0" aria-label="Team members"></div><div class="ar" style="margin-top:22px"><button data-r="pe" data-d="-1" aria-label="Previous team members">‹</button><button data-r="pe" data-d="1" aria-label="More team members">›</button></div></div></div></div></section>
 
-<section class="reviews" id="reviews" aria-labelledby="rev-h">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Reviews</span>
-      <h2 id="rev-h">What our customers say.</h2>
-    </div>
-    <div class="quotes">
-      <figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>"Jorge was a pleasure to work with. He went above and beyond to make our sale go through smoothly and quickly. We highly recommend Jorge Marino for any of your real estate needs in SW Florida."</blockquote><figcaption>S&amp;S FL Solutions LLC</figcaption></figure>
-      <figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>"La mejor experiencia, superando cualquier expectativa. Jorge es una persona extremadamente profesional y honesta, siempre dispuesto a ir la milla extra por sus clientes."</blockquote><figcaption>Abner Garcia</figcaption></figure>
-      
-      <figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>"Un excelente agente nos dedicó muchas horas a mi familia para hacer nuestro sueño realidad. Su profesionalidad, paciencia y confianza, lo mejor de lo mejor."</blockquote><figcaption>Rene Exposito</figcaption></figure>
-      <figure><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>"Muy profesional, confiable, listo a toda hora para responder cualquier pregunta. Ha sido una experiencia espectacular, se lo recomiendo a todos."</blockquote><figcaption>Dunia Portal</figcaption></figure>
-      <figure style="background:transparent;border-style:dashed"><span class="eyebrow">Worked with us?</span><blockquote style="color:#bdb3a3">Your review helps another family find the right agent.</blockquote><a class="btn btn-gold" href="#contact" style="justify-self:start">Leave a review</a></figure>
-    </div>
-  </div>
-</section>
+<style>
+.rv{background:#fff;border-top:1px solid var(--line)}.rv .row>figure{width:100%;margin:0}.rv blockquote{margin:0;font:400 clamp(22px,2.5vw,33px)/1.35 Forum,Georgia,serif;color:var(--navy);max-width:28em}.rv figcaption{margin-top:22px;color:var(--soft)}
+</style>
+<section class="s rv" id="reviews"><div class="w"><div class="top"><h2 style="font-size:clamp(22px,2vw,28px)">What our customers say</h2><div class="ar"><button data-r="rv" data-d="-1" aria-label="Previous review">‹</button><button data-r="rv" data-d="1" aria-label="Next review">›</button></div></div>
+<div class="row" id="rv" tabindex="0" aria-label="Customer reviews">
+<figure><blockquote data-noi18n>"Jorge was a pleasure to work with. He went above and beyond to make our sale go through smoothly and quickly. We highly recommend Jorge Marino for any of your real estate needs in SW Florida."</blockquote><figcaption data-noi18n>S&amp;S FL Solutions LLC</figcaption></figure>
+<figure lang="es"><blockquote data-noi18n>"La mejor experiencia, superando cualquier expectativa. Jorge es una persona extremadamente profesional y honesta, siempre dispuesto a ir la milla extra por sus clientes."</blockquote><figcaption data-noi18n>Abner Garcia</figcaption></figure>
+<figure lang="es"><blockquote data-noi18n>"Un excelente agente nos dedicó muchas horas a mi familia para hacer nuestro sueño realidad. Su profesionalidad, paciencia y confianza, lo mejor de lo mejor."</blockquote><figcaption data-noi18n>Rene Exposito</figcaption></figure>
+<figure lang="es"><blockquote data-noi18n>"Muy profesional, confiable, listo a toda hora para responder cualquier pregunta. Ha sido una experiencia espectacular, se lo recomiendo a todos."</blockquote><figcaption data-noi18n>Dunia Portal</figcaption></figure></div><p style="margin-top:26px"><a class="t" href="/reviews/">Read all reviews or leave yours</a></p></div></section>
 
-<section id="course" aria-labelledby="course-h" style="background:var(--surface)">
-  <div class="wrap">
-    <div class="head" style="max-width:760px">
-      <span class="eyebrow">For investors · Video course · English &amp; Español</span>
-      <h2 id="course-h">Learn to buy foreclosures and tax deeds in Collier County.</h2>
-      <p class="lead">Six short video lessons: where to find the auction lists, how to research a property, how to set your maximum bid, and what to do after you win. Checklists and a maximum bid calculator included. Watch right after you pay.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-gold" href="https://buy.stripe.com/8x27sKaox5ZRblt6T14AU00">Buy Starter · $37</a>
-        <a class="btn btn-gold" href="https://buy.stripe.com/4gM6oGeEN2NF1KT7X54AU01">Buy Pro · $97</a>
-        <a class="btn btn-ghost" href="course/">See what's inside</a>
-      </div>
-      <p style="font-size:13px;opacity:.75;margin-top:14px">Secure checkout by Stripe. Educational only, not legal or investment advice. Course by Jorge Marino LLC.</p>
-    </div>
-  </div>
-</section>
-
-<section id="showings" aria-labelledby="showings-h">
-  <div class="wrap split">
-    <div class="head">
-      <span class="eyebrow">For agents · Marino Showings</span>
-      <h2 id="showings-h">Can't make a showing or open house? A licensed agent covers it.</h2>
-      <p class="lead">Post a buyer showing or an open house, set your pay, and a licensed agent nearby picks it up. Your buyer stays your customer, and every open house sign-in comes back to you.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="showings/">Open Marino Showings</a><a class="btn btn-ghost" href="#contact">Questions? Contact us</a></div>
-    </div>
-    <div class="mls">
-      <span class="eyebrow">How it works</span>
-      <div class="mls-row">
-        <div class="stat"><b>Showings</b><span>Buyer and rental showings with feedback and ratings</span></div>
-        <div class="stat"><b>Open houses</b><span>Hosted for you, with signs, flyers and every sign-in sent back</span></div>
-        <div class="stat"><b>Licensed</b><span>Every agent's license is checked before they can take a job</span></div>
-      </div>
-      <p class="license">$14.99/month to post requests, with a 30-day free trial. Picking up jobs is always free. Free for the Marino Group team.</p>
-    </div>
-  </div>
-</section>
-
-<section id="store" aria-labelledby="store-h" style="background:var(--surface)">
-  <div class="wrap split">
-    <div class="head">
-      <span class="eyebrow">For agents · Marino Group Real Estate Supply</span>
-      <h2 id="store-h">Signs, posts, and open-house gear, installed for you.</h2>
-      <p class="lead">Our online store sells everything you put in front of a listing, printed with your name and brokerage. Add installation anywhere in Southwest Florida.</p>
-      <div class="hero-ctas"><a class="btn btn-gold" href="#store" id="store-link">Shop the Agent Store</a></div>
-    </div>
-    <div class="mls">
-      <span class="eyebrow">Popular packages</span>
-      <div class="mls-row">
-        <div class="stat"><b>$202.99</b><span>Full Listing Package: sign, rider, post + install</span></div>
-        <div class="stat"><b>$208.99</b><span>Open House Kit: A-frame, flag, 5 arrows</span></div>
-        <div class="stat"><b>$49.99</b><span>Sign installation in Southwest Florida</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" aria-labelledby="faq-h">
-  <div class="wrap split">
-    <div class="head"><span class="eyebrow">Questions</span><h2 id="faq-h">Frequently asked questions.</h2><p class="lead">Can't find your answer? Call or text (239) 776-2393.</p></div>
-    <div>
-      <details><summary>How do I list my home with Marino Group?</summary><p>Call, text, or fill out the home-value form. We schedule a free consultation, show you what similar homes sold for, and agree on a plan before anything goes on the market.</p></details>
-      <details><summary>What areas do you serve?</summary><p>All of Southwest Florida: Collier, Lee, and Charlotte counties, including Naples, Golden Gate Estates, Marco Island, Bonita Springs, Estero, Fort Myers, Lehigh Acres, Cape Coral, and Port Charlotte.</p></details>
-      <details><summary>How do you price my home?</summary><p>We compare recent sales of similar homes nearby, adjust for condition, size, and features, and factor in current interest rates and buyer demand.</p></details>
-      <details><summary>Can you help me get a mortgage?</summary><p>Yes. We connect you with local lenders who can pre-approve you, so your offers are taken seriously.</p></details>
-      <details><summary>Can I build a new home with you?</summary><p>Yes. Choose a model, and we'll help you with the lot, the financing, and the build through our licensed builder partner.</p></details>
-      <details><summary>What languages do you speak?</summary><p>Our team speaks English, Spanish, and Russian, so you can work with us in the language you are most comfortable with.</p></details>
-    </div>
-  </div>
-</section>
-
-<section class="invite" aria-label="Next steps">
-  <div class="wrap invite-grid">
-    <a class="inv-card inv-navy" href="#value"><span class="inv-label">Selling</span><h2>What's your home worth?</h2><span class="inv-btn">Get a free home value <i aria-hidden="true">→</i></span></a>
-    <a class="inv-card inv-photo" href="#build" style="background-image:url('img/models/aeson.webp')"><span class="inv-label">Building</span><h2>Build a new home on your lot.</h2><span class="inv-btn">See our home models <i aria-hidden="true">→</i></span></a>
-  </div>
-</section>
-
-<section id="contact" aria-labelledby="contact-h" style="background:var(--surface)">
-  <div class="wrap split">
-    <div>
-      <div class="head"><span class="eyebrow">Contact</span><h2 id="contact-h">Let's talk about your next move.</h2></div>
-      <div class="contact-list">
-        <div><span>Call or text</span><b>(239) 776-2393</b></div>
-        <div><span>Email</span><b><a href="mailto:dhomeswfl@gmail.com">dhomeswfl@gmail.com</a></b></div>
-        <div><span>Serving</span><b>Collier, Lee &amp; Charlotte counties, FL</b></div>
-      </div>
-    </div>
-    <form id="contact-form" aria-label="Send us a message">
+<style>
+.mo{border-top:1px solid var(--line)}.mo article{display:grid;grid-template-columns:5fr 6fr 190px;gap:8px 40px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}.mo p{color:var(--soft);max-width:62ch}@media(max-width:820px){.mo article{grid-template-columns:1fr;gap:12px;padding:26px 0}}
+.co{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,8vw,120px)}.co details{border-bottom:1px solid var(--line)}.co summary{cursor:pointer;padding:20px 34px 20px 0;font-weight:500;font-size:18px;color:var(--navy);list-style:none;position:relative}.co summary::-webkit-details-marker{display:none}.co summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:26px;font-weight:400;color:var(--blue)}.co details[open] summary::after{content:"\2212"}.co details p{padding:0 0 22px;color:var(--soft);max-width:60ch}
+.co form{display:grid;gap:20px}.co .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.field{display:block;font-size:14px;color:var(--soft)}.field input,.field select,.field textarea{display:block;width:100%;margin-top:6px;border:1px solid #8b96a8;border-radius:0;background:#fff;padding:12px 14px;font:16px Inter,sans-serif;color:var(--ink)}.ok{font-weight:600;color:var(--blue)}.co .b{justify-self:start}
+@media(max-width:900px){.co{grid-template-columns:1fr}}
+</style>
+<section class="s" style="padding-block:0 clamp(84px,12vw,184px)"><div class="w"><h2 style="margin-bottom:40px">More ways we can help</h2><div class="mo"><article id="store"><h3>For agents: signs, posts and open-house gear</h3><p>Printed with your name and brokerage, and installed anywhere in Southwest Florida. Full Listing Package $202.99, Open House Kit $208.99, sign installation $49.99.</p><a class="t" href="#contact">Ask about supplies</a></article><article id="showings"><h3>For agents: we cover your showing or open house</h3><p>Post it, set your pay, and a licensed agent nearby picks it up. Your buyer stays your customer. $14.99 a month after a 30-day free trial, and picking up jobs is always free.</p><a class="t" href="/showings/">Open Marino Showings</a></article><article id="course"><h3>For investors: learn to buy foreclosures and tax deeds</h3><p>Six short video lessons about Collier County auctions, in English and Spanish, from $37. Educational only, not legal or investment advice.</p><a class="t" href="/course/">See the course</a></article><article id="difference"><h3>Three things that come with Marino Group</h3><p>A remodel plan and written estimate before you close, a ride to your showings and closing, and a call that is always answered.</p><a class="t" href="/difference/">See the details</a></article><article id="kitchens"><h3>Kitchens and renovations</h3><p>Custom kitchens, cabinetry, closets and woodwork from Wooden Concept Renovations, our family-owned company in Naples.</p><a class="t" href="/woodenconcept/">Visit Wooden Concept</a></article><article id="app-get"><h3>Marino Homes on your phone</h3><p>Search homes, save your favorites and call our team in one tap. Free on the App Store.</p><a class="t" href="https://apps.apple.com/us/app/marino-homes/id6840201014">Get the app</a></article></div></div></section>
+<section class="s" id="contact" style="background:var(--shell)"><div class="w co"><div id="faq"><h2 style="font-size:clamp(27px,2.8vw,40px);margin-bottom:24px">Frequently asked questions</h2><details><summary>How do I list my home with Marino Group?</summary><p>Call, text, or fill out the home-value form. We schedule a free consultation, show you what similar homes sold for, and agree on a plan before anything goes on the market.</p></details><details><summary>What areas do you serve?</summary><p>All of Southwest Florida: Collier, Lee, and Charlotte counties, including Naples, Golden Gate Estates, Marco Island, Bonita Springs, Estero, Fort Myers, Lehigh Acres, Cape Coral, and Port Charlotte.</p></details><details><summary>How do you price my home?</summary><p>We compare recent sales of similar homes nearby, adjust for condition, size, and features, and factor in current interest rates and buyer demand.</p></details><details><summary>Can you help me get a mortgage?</summary><p>Yes. We connect you with local lenders who can pre-approve you, so your offers are taken seriously.</p></details><details><summary>Can I build a new home with you?</summary><p>Yes. Choose a model, and we'll help you with the lot, the financing, and the build through our licensed builder partner.</p></details><details><summary>What languages do you speak?</summary><p>Our team speaks English, Spanish, and Russian, so you can work with us in the language you are most comfortable with.</p></details></div><div><h2 style="font-size:clamp(27px,2.8vw,40px);margin-bottom:34px">Send us a message</h2><form id="contact-form" aria-label="Send us a message">
       <div class="two">
         <label class="field" for="c-name"><span>Name</span><input id="c-name" required></label>
         <label class="field" for="c-phone"><span>Phone</span><input id="c-phone" type="tel"></label>
@@ -632,140 +163,88 @@ if(window.supabase)go();else{var s=document.createElement("script");s.src="https
       <label class="field" for="c-email"><span>Email</span><input id="c-email" type="email" required></label>
       <label class="field" for="c-topic"><span>I want to</span><select id="c-topic"><option>Buy a home</option><option>Sell my home</option><option>Build a new home</option><option>Join the team</option><option>Something else</option></select></label>
       <label class="field" for="c-msg"><span>Message</span><textarea id="c-msg" rows="4"></textarea></label>
-      <button class="btn btn-gold" type="submit" style="justify-self:start">Send message</button>
-      <p class="ok" id="contact-ok" hidden style="color:var(--gold)">Thanks! Your message was sent. We will get back to you shortly.</p>
-    </form>
-  </div>
-</section>
-<section class="appband" style="padding:36px 0"><div class="wrap"><div class="band" style="display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><h3 style="font-size:24px">Search homes on your phone with the Marino Homes app</h3><p style="margin-top:6px">Search homes, save your favorites and call our team in one tap. Free on the App Store.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-gold" href="https://apps.apple.com/us/app/marino-homes/id6840201014" rel="noopener">Get the app</a><a class="btn btn-ghost" href="/alerts/">Get new listings first</a></div></div></div></section>
+      <button class="b" type="submit">Send message</button>
+      <p class="ok" id="contact-ok" hidden role="status">Thanks! Your message was sent. We will get back to you shortly.</p>
+    </form></div></div></section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <div style="display:grid;gap:14px">
-      <svg viewBox="0 0 1200 520" width="170" role="img" aria-label="Marino Group"><use href="#mg-logo"/></svg>
-      <span class="broker">Brokered by Waterfront Realty Group, Inc.</span>
-      <p>Marino Group is a real estate team serving Southwest Florida. We put people before transactions.</p>
-    </div>
-    <div style="display:grid;gap:8px;align-content:start">
-      <span class="broker">Explore</span>
-      <a href="#buy">Buy</a><a href="homes/">Search Homes</a><a href="areas/">Area Guides</a><a href="#sell">Sell</a><a href="#build">Build</a><a href="#team">Our Team</a><a href="course/">Investor Course</a><a href="#showings">Marino Showings</a><a href="#store">Agent Store</a><a href="#contact">Contact</a>
-    </div>
-    <div style="display:grid;gap:8px;align-content:start">
-      <span class="broker">Follow</span>
-      <a href="https://www.facebook.com/DreamhomeRealty239/" target="_blank" rel="noopener">Facebook</a>
-      <a href="sell/">Free home value report</a>
-      <a href="mortgage/">Mortgage calculator</a>
-      <a href="calculators/">Net sheet &amp; closing cost calculators</a>
-      <a href="check/">Property check</a>
-      <a href="rentals/">Rentals</a>
-      <a href="reviews/">Customer reviews</a>
-      <a href="blog/">News &amp; guides</a>
-      <a href="agents/">Meet the team</a>
-      <a href="/naples-real-estate-agent/">Real estate agent in Naples, FL</a>
-      <a href="/es/" lang="es" data-noi18n>Agente de bienes raíces en español</a>
-      <a href="course/">Foreclosure &amp; tax deed course</a>
-      <a href="woodenconcept/">Wooden Concept Renovations</a>
-      <a href="marinodesign/">Marino Design</a>
-      <a href="app/">Get the Marino Group app</a>
-      <a href="portal/">Customer Portal</a>
-      <span>(239) 776-2393</span>
-    </div>
-    <div class="fine"><span>© 2026 Marino Group · Waterfront Realty Group, Inc. · Equal Housing Opportunity</span><span>Listing data from the SWFL MLS</span></div>
-  </div>
-<p style="margin:10px 0 0;font-size:13px;opacity:.8">Marino Group by Jorge Marino LLC · Brokered by Waterfront Realty Group, Inc. · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p></footer>
+<style>
+footer{background:var(--navy);color:#c9d6e8;font-size:15px}footer h2{color:#fff;font-size:clamp(30px,4.2vw,54px);max-width:17ch}footer .b{background:#fff;color:var(--navy);border-color:#fff}footer .b:hover{background:#dbe9f5}footer .b.o{background:none;color:#fff}.fc{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 30px;margin:64px 0 34px;padding-top:36px;border-top:1px solid rgba(255,255,255,.22)}.fc strong{display:block;font:500 17px/1.2 var(--d);color:#fff;margin-bottom:8px}.fc a{display:block;text-decoration:none;padding:7px 0}.fc a:hover{color:#fff;text-decoration:underline}@media(max-width:720px){.fc{grid-template-columns:1fr 1fr}.fc a{padding:10px 0}}
+</style>
+<footer><div class="w" style="padding-block:clamp(72px,9vw,130px) 40px"><h2>Let's talk about your next move</h2><p style="margin:18px 0 28px;font-size:18px">Call or text (239) 776-2393 or email dhomeswfl@gmail.com</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="b" href="https://wa.me/12397762393">Message us on WhatsApp</a><a class="b o" href="/book/">Book a time</a></div>
+<div class="fc"><div><strong>Buy</strong><a href="/homes/">Search homes</a><a href="/rentals/">Rentals</a><a href="/open-houses/">Open houses</a><a href="/off-market/">Off-market homes</a><a href="/relocate/">Moving here</a></div><div><strong>Sell</strong><a href="/sell/">Home value</a><a href="/market/">Market reports</a><a href="/by-owner/">Sell by owner</a><a href="/calculators/">Net sheet calculator</a><a href="/models/">Home models</a></div><div><strong>Marino Group</strong><a href="/agents/">Our team</a><a href="/reviews/">Reviews</a><a href="/blog/">News</a><a href="/portal/">Customer Portal</a><a href="/book/">Book a time</a><a href="/naples-real-estate-agent/">Real estate agent in Naples</a><a href="/es/" lang="es" data-noi18n>Agente en español</a><a href="https://www.facebook.com/DreamhomeRealty239/">Facebook</a><a href="https://www.instagram.com/jorge239_/">Instagram</a><a href="https://www.tiktok.com/@theloyalrealtor2019">TikTok</a></div><div><strong>More</strong><a href="/mortgage/">Mortgage calculator</a><a href="/check/">Property check</a><a href="/marinodesign/">Marino Design</a><a href="/course/">Investor course</a><a href="/showings/">Marino Showings</a><a href="/woodenconcept/">Kitchens and renovations</a><a href="/difference/">What you get with us</a><a href="/photo-credits/">Photo credits</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div>
+<p style="margin-top:18px;font-size:14px">Marino Group by Jorge Marino LLC. Brokered by Waterfront Realty Group, Inc. Equal Housing Opportunity. Listing data from the SWFL MLS.</p></div></footer>
 
-<script>
-const $=id=>document.getElementById(id);
-$("search").addEventListener("submit",e=>{e.preventDefault();const q=new URLSearchParams(),a=$("s-area").value,m=$("s-price").value.replace(/[^0-9]/g,""),b=$("s-beds").value;
-  if(a&&!a.startsWith("All"))q.set("area",a);if(m)q.set("max",m);if(b!=="Any")q.set("beds",b);location.href="homes/"+(q.toString()?"?"+q:"");});
-if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
-const FORM_URL="https://formsubmit.co/ajax/dhomeswfl@gmail.com";
-async function send(form,ok,subject,data){
-  const btn=form.querySelector("button[type=submit]");btn.disabled=true;
-  try{
-    const r=await fetch(FORM_URL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,_template:"table",...data})});
-    if(!r.ok) throw new Error();
-    form.reset();$(ok).hidden=false;$(ok).textContent=$(ok).dataset.ok||$(ok).textContent;
-  }catch(err){$(ok).hidden=false;$(ok).dataset.ok=$(ok).textContent;$(ok).textContent="Sorry, that didn't send. Please call or text (239) 776-2393.";}
-  btn.disabled=false;
+<nav class="bar" aria-label="Quick links"><a href="/homes/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg>Search</a><a href="/sell/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4Z"/><path d="M12 10v7M14 11.500h-3a1 1 0 0 0 0 2h2a1 1 0 0 1 0 2h-3"/></svg>Home value</a><a href="/portal/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>Portal</a><a href="tel:+12397762393"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/></svg>Call</a></nav>
+<script src="/js/config.js?v=20261215"></script>
+<script src="/js/banner.js?v=5"></script>
+<script>{
+const $=i=>document.getElementById(i),M='/';
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Our homes. listings/listings.json is refreshed every morning by .github/workflows/listings.yml; the large home on top comes from "homes" in announcements.json, first one still for sale. */
+let homes=[],sites={},news={},mode='sale';
+const low=h=>String(h.street||'').toLowerCase(),siteOf=h=>{const k=Object.keys(sites).find(x=>low(h).startsWith(x));return k?sites[k]:''};
+const link=h=>siteOf(h)||(h.app?'/marino-homes/#home='+h.app:'/homes/');
+const facts=h=>[h.beds!=null&&h.beds+' bd',h.baths&&h.baths+' ba',h.sqft&&h.sqft+' sq ft',h.acres&&h.acres+' acres'].filter(Boolean).join(' · ');
+function draw(){
+  if(!homes.length)return;
+  const now=new Date().toISOString(),sale=homes.filter(h=>!h.rent&&h.status!='Under contract');
+  let f=null,n=null;for(const x of news.homes||[]){f=sale.find(h=>low(h).startsWith(x.street.toLowerCase()));if(f){n=x;break}}
+  if(news.homes&&f){const u=esc(link(f)),op=n.open&&now<n.open.to?`<strong>Open house</strong><span>${esc(n.open.text)}</span>`:'';
+    $('fe').innerHTML=`<a class="a" href="${u}"><img src="${esc(n.photos[0])}" loading="lazy" alt="${esc(f.street+', '+f.city)}"></a><div class="c"><b>${esc(f.price)}</b><p><strong>${esc(f.street)}, ${esc(f.city)}</strong><span>${esc(facts(f))}</span></p>${op?`<p>${op}</p>`:''}<a class="b" href="${u}">See this home</a></div>`}
+  else if(news.homes)$('fe').hidden=true;
+  $('li').innerHTML=homes.filter(h=>mode=='rent'?h.rent:!h.rent&&h!=f).map(h=>`<a href="${esc(link(h))}"><div class="ph">${h.photo?`<img loading="lazy" src="/${esc(h.photo)}" alt="${esc(h.street+', '+h.city)}">`:''}${h.status?`<i>${esc(h.status)}</i>`:''}</div><b>${esc(h.price)}${h.rent?'<small>/mo</small>':''}</b><span>${esc(h.street)}, ${esc(h.city)}</span><span class="f">${esc(facts(h))}</span></a>`).join('');$('li').scrollLeft=0}
+document.querySelectorAll('[data-lst]').forEach(b=>b.onclick=()=>{mode=b.dataset.lst;document.querySelectorAll('[data-lst]').forEach(x=>x.setAttribute('aria-pressed',x==b));draw()});
+const get=u=>fetch(u,{cache:'no-cache'}).then(x=>x.ok?x.json():{}).catch(()=>({}));
+Promise.all([get('/listings/listings.json'),get('/listings/property-sites.json'),get('/announcements.json')]).then(([l,s,a])=>{homes=l.homes||[];sites=s.sites||{};news=a;if(!homes.length)$('li').innerHTML='<p><a class="t" href="/homes/">Search every home for sale</a></p>';draw();notes()});
+/* News line: holiday, office hours (from announcements.json) and open houses (from the portal) */
+const box=$('mg-news'),say=t=>{box.firstElementChild.insertAdjacentHTML('beforeend','<p>'+t+'</p>');box.hidden=false};
+const day=(d,o)=>new Date(d+'T12:00Z').toLocaleDateString(document.documentElement.lang=='es'?'es-US':'en-US',Object.assign({weekday:'short',month:'short',day:'numeric',timeZone:'UTC'},o));
+function notes(){
+  const t=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'}),far=new Date(Date.parse(t+'T12:00Z')+7*864e5).toISOString().slice(0,10);
+  if(window.MG_HOLIDAY)say(`<b>${esc(MG_HOLIDAY.title)}</b> <span>${esc(MG_HOLIDAY.text)}</span>`);
+  const d=((news.hours||{}).days||[]).filter(x=>x.date>=t&&x.date<=far);
+  if(d.length)say(`<b>${esc(news.hours.title)}</b> ${d.map(x=>`<span>${day(x.date)}</span>: <span>${esc(x.label)}</span>`).join(', ')}`);
+  for(const n of news.notices||[])if(n.title&&(!n.from||n.from<=t)&&(!n.to||n.to.slice(0,10)>=t))say(`<b>${esc(n.title)}</b> <span>${esc(n.text||'')}</span>`);
 }
-$("value-form").addEventListener("submit",e=>{e.preventDefault();send(e.target,"value-ok","Home value request – Marino Group website",{Address:$("v-addr").value,Name:$("v-name").value,Phone:$("v-phone").value})});
-$("contact-form").addEventListener("submit",e=>{e.preventDefault();send(e.target,"contact-ok","New message – Marino Group website",{Name:$("c-name").value,Phone:$("c-phone").value,Email:$("c-email").value,"I want to":$("c-topic").value,Message:$("c-msg").value})});
-
-/* home model catalog */
-(function(){
-  const $=id=>document.getElementById(id), grid=$("m-grid"), more=$("m-more"), count=$("m-count");
-  const ctl=["m-q","m-beds","m-baths","m-garage","m-size","m-type","m-sort"].map($);
-  const PAGE=24; let all=[], list=[], shown=0;
-  const fmt=n=>n==null?"":n.toLocaleString("en-US");
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  function card(m){
-    const tag=m.ty.length?`<span class="mtag">${esc(m.ty.join(" · "))}</span>`:"";
-    const specs=[];
-    if(m.b!=null)specs.push(`${m.b} bed`);
-    if(m.ba!=null)specs.push(`${m.ba} bath`);
-    if(m.g!=null)specs.push(m.g?`${m.g}-car garage`:"No garage");
-    if(m.o)specs.push("Office/den");
-    if(m.w&&m.d)specs.push(`${m.w} W × ${m.d} D`);
-    const area=m.l?`${fmt(m.l)} sq ft living${m.t?` <small>· ${fmt(m.t)} sq ft total</small>`:""}`:"Details on request";
-    return `<article class="mcard"><figure><img src="img/models/${m.s}.webp" alt="${esc(m.n)} home model rendering" loading="lazy" decoding="async" width="640" height="${Math.round(640/m.r)}">${tag}</figure>
-<div class="mbody"><h3>${esc(m.n)}</h3><div class="marea">${area}</div><div class="mprice">Plans &amp; permits: <b>$6,000</b></div><ul class="mspecs">${specs.map(x=>`<li>${x}</li>`).join("")}</ul>
-<button type="button" class="btn btn-gold" data-model="${esc(m.n)}">Ask about this model</button></div></article>`;
-  }
-  function apply(){
-    const q=ctl[0].value.trim().toUpperCase(), b=+ctl[1].value, ba=+ctl[2].value, g=+ctl[3].value, sz=ctl[4].value, ty=ctl[5].value, so=ctl[6].value;
-    const [lo,hi]=sz?sz.split("-").map(Number):[0,1e9];
-    list=all.filter(m=>(!q||m.n.includes(q))&&(!b||(m.b||0)>=b)&&(!ba||(m.ba||0)>=ba)&&(g<0||(m.g||0)>=g)
-      &&(!sz||(m.l!=null&&m.l>=lo&&m.l<=hi))&&(!ty||(ty==="single"?!m.ty.some(t=>t!=="Restrictions Apply"):m.ty.includes(ty))));
-    const L=m=>m.l??1e9;
-    list.sort(so==="asc"?(a,c)=>L(a)-L(c):so==="desc"?(a,c)=>(c.l??0)-(a.l??0):so==="name"?(a,c)=>a.n.localeCompare(c.n):(a,c)=>(c.f-a.f)||a.n.localeCompare(c.n));
-    grid.innerHTML=""; shown=0; page();
-  }
-  function page(){
-    grid.insertAdjacentHTML("beforeend",list.slice(shown,shown+PAGE).map(card).join(""));
-    shown=Math.min(shown+PAGE,list.length);
-    count.textContent=list.length?`Showing ${shown} of ${list.length} home models`:"No models match these filters. Try clearing a filter.";
-    more.hidden=shown>=list.length;
-  }
-  ctl.forEach(c=>c.addEventListener(c.tagName==="INPUT"?"input":"change",apply));
-  more.addEventListener("click",page);
-  $("m-reset").addEventListener("click",()=>{ctl[0].value="";ctl.slice(1).forEach(c=>c.selectedIndex=0);apply();});
-  grid.addEventListener("click",e=>{
-    const btn=e.target.closest("[data-model]"); if(!btn)return;
-    $("c-topic").value="Build a new home";
-    $("c-msg").value=`Hi, I'm interested in the ${btn.dataset.model} home model. Please send me more information.`;
-    document.getElementById("contact").scrollIntoView({behavior:"smooth"});
-    setTimeout(()=>$("c-name").focus({preventScroll:true}),600);
-  });
-  fetch("models.json").then(r=>r.json()).then(d=>{all=d;apply();}).catch(()=>{count.textContent="Home models could not load. Please call (239) 776-2393.";});
-})();
-</script>
-
-<script>
-/* Motion: reveal blocks as they scroll into view, stagger siblings, count the proof numbers up. */
-(function(){
-  if(!('IntersectionObserver' in window)) return;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var sel = 'section .head, section h2, .lead, .lg-cell, .inv-card, .lst-card, .steps li, .split > *, figure, .team-grid > *, details, .areas .wrap';
-  function tag(root){ (root||document).querySelectorAll(sel).forEach(function(el){ if(el.closest('.hero')||el.classList.contains('rv')) return; el.classList.add('rv');
-      var sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0; el.style.setProperty('--d', Math.min(sib, 5) * 0.07 + 's'); io.observe(el); }); }
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
-      var b = e.target.querySelector && e.target.querySelector('.lg-cell b'); if(e.target.matches('.lg-cell')) b = e.target.querySelector('b'); if(b && !reduce) count(b); }); }, {rootMargin:'0px 0px -8% 0px', threshold:.12});
-  function count(b){ var m = b.textContent.match(/^(\d+)(.*)$/); if(!m) return; var end = +m[1], suf = m[2], t0 = null;
-    function step(t){ if(!t0) t0 = t; var p = Math.min(1, (t - t0) / 1100), v = Math.round(end * (1 - Math.pow(1 - p, 3))); b.textContent = v + suf; if(p < 1) requestAnimationFrame(step); }
-    b.textContent = '0' + suf; requestAnimationFrame(step); }
-  if(reduce){ return; }
-  tag(); new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType === 1) tag(n.parentElement); }); }); }).observe(document.body, {childList:true, subtree:true});
-})();
+const C=window.MG_CONFIG||{},api=(p,o)=>fetch(C.SUPABASE_URL+'/rest/v1/'+p,Object.assign({headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY,'Content-Type':'application/json'}},o)).then(x=>x.ok?x.json():[]).catch(()=>[]);
+if(C.SUPABASE_URL){
+  api('open_houses_public?select=address,start_at,end_at&order=start_at').then(d=>{d=d.filter(o=>new Date(o.end_at)>Date.now());if(!d.length)return;const s=new Date(d[0].start_at);say(`<b>Open house</b> <span>${esc(d[0].address)}</span>, ${s.toLocaleString(document.documentElement.lang=='es'?'es-US':'en-US',{weekday:'long',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})} <a href="/open-houses/">See open houses</a>`)});
+  api('rpc/public_reviews',{method:'POST',body:'{}'}).then(d=>d.filter(x=>x.rating>=4&&x.body).slice(0,6).forEach(x=>$('rv').insertAdjacentHTML('beforeend',`<figure><blockquote data-noi18n>"${esc(x.body)}"</blockquote><figcaption data-noi18n>${esc(x.name)}</figcaption></figure>`)));
+}
+/* Search */
+$('search').onsubmit=e=>{e.preventDefault();const q=new URLSearchParams(),a=$('qa').selectedIndex,p=$('qp').selectedIndex,b=$('qb').selectedIndex;
+  if(a)q.set('area',['','Naples','Golden Gate Estates','Marco Island','Bonita Springs','Estero','Fort Myers','Lehigh Acres','Cape Coral','Port Charlotte'][a]);
+  if(p)q.set(p==5?'min':'max',[0,400000,600000,800000,1000000,2000000][p]);if(b)q.set('beds',b+1+'+');location.href='/homes/'+(q+''?'?'+q:'')};
+/* Contact form: goes to our email and to the portal's Leads (js/leads.js) */
+$('contact-form').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]'),ok=$('contact-ok');b.disabled=true;ok.hidden=true;
+  try{const x=await fetch('https://formsubmit.co/ajax/dhomeswfl@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New message – Marino Group website',_template:'table',Name:$('c-name').value,Phone:$('c-phone').value,Email:$('c-email').value,'I want to':$('c-topic').value,Message:$('c-msg').value})});if(!x.ok)throw 0;f.reset();ok.textContent='Thanks! Your message was sent. We will get back to you shortly.'}
+  catch(x){ok.textContent="Sorry, that didn't send. Please call or text (239) 776-2393."}ok.hidden=false;b.disabled=false};
+{const mo=new URLSearchParams(location.search).get('model');if(mo){$('c-topic').selectedIndex=2;$('c-msg').value=`Hi, I'm interested in the ${mo.slice(0,60)} home model. Please send me more information.`}}
+$('ac').innerHTML=[['naples','Naples','Beaches, dining and downtown'],['marco-island','Marco Island','Island living on the Gulf'],['golden-gate-estates','Golden Gate Estates','Acreage and new construction'],['bonita-springs','Bonita Springs','Beach town between two cities'],['fort-myers','Fort Myers','Historic downtown on the river'],['cape-coral','Cape Coral','Canals and boating'],['punta-gorda','Punta Gorda','Harbor parks and palms']].map((a,i)=>`<a href="${M}areas/${a[0]}/" class="${i==1?'on':''}"><img loading="lazy" src="/media/home/a-${a[0]}.jpg" alt=""><b aria-hidden="true">${a[1]}</b><span><strong>${a[1]}</strong>${a[2]}</span></a>`).join('');
+for(const a of $('ac').children)for(const e of['pointerenter','focus'])a.addEventListener(e,()=>{for(const x of $('ac').children)x.classList.toggle('on',x==a)});
+$('pe').innerHTML=[['mariam','Mariam Leon','Naples','mariam-leon'],['kota','Kota Olivera','Cape Coral and Port Charlotte','kota-olivera'],['maria','Maria R. Ramos','Naples','maria-ramos'],['yailyn','Yailyn Socarras','Naples','yailyn-socarras'],['tima','Tima Azimova','Naples','tima-azimova'],['anabel','Anabel Ledesma','Estero, Fort Myers and Lehigh Acres','anabel-ledesma'],['alex','Alex Guzman','Naples','alex-guzman'],['norma','Norma Garza','Naples','norma-garza'],['darlyn','Darlyn Marino','Transaction coordinator','darlyn-marino']].map(t=>`<a href="${M}agents/${t[3]}/"><img loading="lazy" src="/img/t-${t[0]}.jpg" alt=""><b>${t[1]}</b>${t[2]}</a>`).join('');
+const TB=[...document.querySelectorAll('.fi [role=tab]')],pick=t=>{TB.forEach(b=>{const o=b==t;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;$(b.getAttribute('aria-controls')).hidden=!o});if(innerWidth<821)t.parentNode.scrollTo({left:t.offsetLeft-18,behavior:'smooth'})};
+TB.forEach((b,i)=>{b.onclick=()=>pick(b);b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=TB[(i+d+TB.length)%TB.length];pick(n);n.focus()}}});
+document.querySelectorAll('a[href^="#find-"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();pick($(a.hash.slice(1)));$('find').scrollIntoView({behavior:'smooth'})}));
+if(/^#find-(buy|sell|build|customer|agent)$/.test(location.hash)){pick($(location.hash.slice(1)));$('find').scrollIntoView()}if(location.hash=='#value')location.replace('/sell/');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const r=$(b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*(b.dataset.r=='rv'?1:.8),behavior:'smooth'})});
+document.querySelectorAll('.m a').forEach(a=>a.onclick=()=>a.closest('details').open=false);
+addEventListener('click',e=>document.querySelectorAll('.si[open],.m[open]').forEach(d=>d.contains(e.target)||(d.open=false)));addEventListener('keydown',e=>{if(e.key=='Escape')document.querySelectorAll('.si[open],.m[open]').forEach(d=>d.open=false)});
+}
+{const v=document.getElementById('film'),b=document.getElementById('pz'),hd=document.querySelector('header'),he=document.getElementById('hero'),m=document.querySelector('.m');
+const on=()=>{const f=scrollY<he.offsetHeight-90;hd.classList.toggle('over',f&&!m.open);document.body.classList.toggle('first',f)};addEventListener('scroll',on,{passive:true});m.addEventListener('toggle',on);on();
+let want=!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData;
+const show=()=>b.textContent=v.paused?'Play video':'Pause video',go=()=>{if(!v.src)v.src=innerWidth<721?'/media/home/naples-m.mp4':'/media/home/naples.mp4';v.play().catch(show)};
+v.addEventListener('play',show);v.addEventListener('pause',show);b.onclick=()=>{want=v.paused;want?go():v.pause()};show();
+new IntersectionObserver(e=>{if(want)e[0].isIntersecting?go():v.pause()}).observe(he)}
 </script>
 <script src="/js/app-back.js" defer></script>
-<script src="/js/banner.js?v=4" defer></script>
 <script src="/js/leads.js"></script>
 <script src="/js/wa.js?v=1" defer data-bottom="16"></script>
 <script src="/js/track.js" defer></script>
-<script src="/js/menu.js?v=1" defer></script>
-<script src="/js/i18n.js?v=15" data-bottom="16"></script>
-<script>(function(){var d=document.querySelector('.more');if(!d)return;document.addEventListener('click',function(e){if(d.open&&(!d.contains(e.target)||e.target.closest('.more a')))d.open=false});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}})})()</script>
-</body>
-</html>
+<script src="/js/i18n.js?v=16"></script>
+</body></html>
