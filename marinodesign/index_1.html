@@ -8,51 +8,51 @@
 <link rel="canonical" href="https://marinogroupswfl.com/marinodesign/">
 <link rel="icon" href="../img/marino_logo_transparent_gold.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f6f3ee;--surface:#fff;--sunk:#ece6dc;--fg:#1e1d1c;--muted:#655f56;--line:#ddd5c8;--ink:#1e1d1c;--on-ink:#f3ece0;--gold:#b8955d;--gold-soft:#d8c3a0;--gulf:#2f5d62}
-@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1d1b19;--sunk:#262320;--fg:#efe9df;--muted:#a69d90;--line:#36322d;--gold:#d3b585}}
+:root{--bg:#ffffff;--surface:#fff;--sunk:#f8f7f3;--fg:#17233a;--muted:#55617a;--line:#dfe4ea;--ink:#17233a;--on-ink:#ffffff;--gold:#23649c;--gold-soft:#dbe6f0;--gulf:#1f7f78}
+
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.6 Figtree,system-ui,sans-serif}
-h1,h2,h3{font-family:Jost,sans-serif;font-weight:400;line-height:1.15;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Cinzel,sans-serif;font-weight:400;line-height:1.15;margin:0}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:10;background:rgba(20,19,18,.92);backdrop-filter:blur(10px);color:var(--on-ink)}
+.top{position:sticky;top:0;z-index:10;background:rgba(20,38,74,.92);backdrop-filter:blur(10px);color:var(--on-ink)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{height:40px}
-.brand b{font:500 18px Jost;letter-spacing:.14em;text-transform:uppercase}
-.brand small{display:block;font-size:11px;letter-spacing:.2em;color:var(--gold-soft);text-transform:uppercase}
+.brand b{font:500 18px Cinzel;letter-spacing:0;text-transform:none}
+.brand small{display:block;font-size:11px;letter-spacing:0;color:var(--gold-soft);text-transform:none}
 .top nav a{font-size:14px;text-decoration:none;opacity:.85;margin-left:20px}
 .top nav a:hover{opacity:1;color:var(--gold-soft)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 26px;font:600 15px Figtree;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;padding:13px 26px;font:600 15px Inter;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
 .btn:hover{transform:translateY(-1px)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.btn-gold{background:var(--gold-soft);color:#1e1d1c}
+.btn-gold{background:#14264a;color:#ffffff}
 .btn-ink{background:var(--ink);color:var(--on-ink)}
 .btn-line{background:transparent;border:1px solid var(--line);color:var(--fg)}
-.eyebrow{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.eyebrow{display:block;font-size:12px;letter-spacing:0;text-transform:none;color:var(--gold);margin-bottom:12px}
 .hero{background:var(--ink);color:var(--on-ink);padding:72px 0 64px}
 .hero h1{font-size:clamp(38px,6vw,64px);font-weight:300}
 .hero h1 em{font-style:normal;color:var(--gold-soft)}
-.hero p{max-width:600px;color:#cfc6b8;font-size:18px;margin:18px 0 28px}
+.hero p{max-width:600px;color:#c9d6e8;font-size:18px;margin:18px 0 28px}
 .studio{display:grid;grid-template-columns:360px 1fr;gap:28px;margin:-36px auto 0;position:relative}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:24px}
 .panel h3{font-size:20px;margin-bottom:6px}
-.step{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.step{font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);margin:22px 0 10px}
 .step:first-of-type{margin-top:0}
-.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line);border-radius:14px;padding:26px 14px;text-align:center;cursor:pointer;background:var(--sunk);transition:border-color .15s}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line);border-radius:0;padding:26px 14px;text-align:center;cursor:pointer;background:var(--sunk);transition:border-color .15s}
 .drop:hover,.drop.over{border-color:var(--gold)}
 .drop svg{width:34px;height:34px;stroke:var(--gold)}
 .drop small{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:7px 14px;font:500 14px Figtree;cursor:pointer}
+.chip{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:0;padding:7px 14px;font:500 14px Inter;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
-@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--gold-soft);color:#1e1d1c;border-color:var(--gold-soft)}}
+
 .go{width:100%;margin-top:24px}
 .stage{display:flex;flex-direction:column}
-.viewer{position:relative;flex:1;min-height:420px;border-radius:14px;overflow:hidden;background:var(--sunk);display:flex;align-items:center;justify-content:center;user-select:none}
+.viewer{position:relative;flex:1;min-height:420px;border-radius:0;overflow:hidden;background:var(--sunk);display:flex;align-items:center;justify-content:center;user-select:none}
 .viewer .empty{color:var(--muted);text-align:center;padding:30px}
 .viewer .empty h3{color:var(--fg);margin-bottom:8px}
 .ba{position:relative;width:100%;height:100%;display:none}
@@ -61,29 +61,30 @@ a{color:inherit}
 .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
 .ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.tag{position:absolute;top:14px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,19,18,.75);color:#fff;pointer-events:none}
-.tag.l{left:14px}.tag.r{right:14px;background:var(--gold-soft);color:#1e1d1c}
-.loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(20,19,18,.6);color:#fff;font-weight:500}
+.tag{position:absolute;top:14px;padding:5px 12px;border-radius:0;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;background:rgba(20,38,74,.75);color:#fff;pointer-events:none}
+.tag.l{left:14px}.tag.r{right:14px;background:#14264a;color:#ffffff}
+.loading{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(20,38,74,.6);color:#fff;font-weight:500}
 .spin{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--gold-soft);animation:s 1s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
 .note{font-size:14px;color:var(--muted);margin:0}
-.msg{display:none;margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--sunk);border-left:3px solid var(--gold);font-size:15px}
+.msg{display:none;margin-top:16px;padding:16px 18px;border-radius:0;background:var(--sunk);border-left:3px solid var(--gold);font-size:15px}
 .msg a{font-weight:600}
 section.blk{padding:80px 0 0}
 .blk h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.steps .panel b{display:block;font:300 40px Jost;color:var(--gold);margin-bottom:6px}
+.steps .panel b{display:block;font:300 40px Cinzel;color:var(--gold);margin-bottom:6px}
 .steps p,.rules li{color:var(--muted);margin:6px 0 0}
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .rules ul{margin:10px 0 0;padding-left:20px}
-.cta{margin:80px 0 0;background:var(--ink);color:var(--on-ink);border-radius:18px;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta{margin:80px 0 0;background:var(--ink);color:var(--on-ink);border-radius:0;padding:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .cta h3{font-size:28px}
-.cta p{color:#cfc6b8;margin:8px 0 0}
+.cta p{color:#c9d6e8;margin:8px 0 0}
 footer{margin-top:80px;border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 @media (max-width:860px){.studio{grid-template-columns:1fr}.steps,.rules{grid-template-columns:1fr}.viewer{min-height:300px}.top nav a:not(.keep){display:none}}
 </style>
+<link rel="stylesheet" href="/css/look.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -254,9 +255,9 @@ function watermark(src) {
       const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
       const x = c.getContext("2d"); x.drawImage(img, 0, 0);
       const fs = Math.round(c.width * 0.022), pad = fs * 0.8, t = "VIRTUALLY STAGED";
-      x.font = `600 ${fs}px Figtree, sans-serif`;
+      x.font = `600 ${fs}px Inter, sans-serif`;
       const w = x.measureText(t).width + pad * 2, h = fs + pad;
-      x.fillStyle = "rgba(20,19,18,.72)"; x.fillRect(c.width - w - pad, c.height - h - pad, w, h);
+      x.fillStyle = "rgba(20,38,74,.72)"; x.fillRect(c.width - w - pad, c.height - h - pad, w, h);
       x.fillStyle = "#fff"; x.textBaseline = "middle"; x.fillText(t, c.width - w - pad + pad, c.height - pad - h / 2);
       res(c.toDataURL("image/jpeg", 0.92));
     };

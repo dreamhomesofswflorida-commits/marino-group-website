@@ -1,0 +1,69 @@
+/* Marino Group look (Dec 25 2026): bright, navy and Gulf blue, square corners, ocean page headers.
+   Loaded last on every page by scripts/look.py. Change colors and lettering here for the whole website. */
+html:root:root{color-scheme:only light;--bg:#fff;--surface:#fff;--sunk:#f8f7f3;--soft:#f8f7f3;--fg:#17233a;--muted:#55617a;--line:#dfe4ea;--ink:#14264a;--on-ink:#fff;--gold:#23649c;--gold-soft:#dbe6f0;--gulf:#23649c;--display:Cinzel,Georgia,serif;--body:Inter,system-ui,sans-serif;background:#fff}
+body{font-family:var(--body)}
+h1,h2,h3{letter-spacing:0;color:var(--ink);font-weight:400}h1{font-weight:400!important;text-wrap:balance}
+h3{font-size:20px;line-height:1.25}
+.eyebrow,.tile small,.broker{font:500 14px/1.4 var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+.eyebrow{color:var(--gold)}
+/* top bar */
+.top{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line);backdrop-filter:none!important}
+.top .wrap{max-width:1360px;padding-block:14px}.top svg.logo,.top a>svg{color:var(--ink)}
+.nav{font:500 15px var(--body);letter-spacing:0}.nav a{opacity:1}.nav a:hover,.nav a[aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:8px}
+.top .call,.top a[href^="tel:"]{font:600 15px var(--body);color:var(--ink)}
+.top .mg-in{font:500 15px var(--body);text-decoration:none;color:#fff;background:var(--ink);padding:12px 18px;white-space:nowrap}.top .mg-in:hover{background:var(--gold)}
+@media(max-width:480px){.top .mg-in{display:none}}
+/* page headers: the Gulf from above, or white next to a photo */
+.pagehead{background:#1f7f78 url(/media/home/sea-wide.jpg) 50% 40%/cover;color:#fff;padding-block:clamp(56px,8vw,110px);position:relative}
+.pagehead::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,50,70,.78),rgba(6,50,70,.45) 60%,rgba(6,50,70,.18))}
+.pagehead::after{display:none!important}.pagehead>*{position:relative}
+.pagehead h1{color:#fff;font-size:clamp(30px,4.9vw,66px);line-height:1.1;max-width:20ch}.pagehead .lead,.pagehead p,.pagehead .crumbs,.pagehead .crumbs a,.pagehead .eyebrow{color:#fff}
+.pagehead.has-photo{background:#fff;color:var(--fg);padding-block:clamp(40px,6vw,84px)}.pagehead.has-photo::before{display:none}
+.pagehead.has-photo h1{color:var(--ink)}.pagehead.has-photo :is(.lead,p,.crumbs,.crumbs a,figcaption,figcaption a,.photo-row span){color:var(--muted)}.pagehead.has-photo .eyebrow{color:var(--gold)}
+/* buttons, cards, fields */
+.btn{border-radius:0;font:500 16px var(--body);min-height:48px}.btn.sm{min-height:0;font-size:14px}
+.btn-gold,.btn.gold,.btn-dark{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}.btn-gold:hover,.btn.gold:hover,.btn-dark:hover{background:var(--gold)!important;border-color:var(--gold)!important}
+.pagehead:not(.has-photo) .btn-gold,.band .btn-gold,.sky .btn-gold,footer .btn-gold{background:#fff!important;color:var(--ink)!important;border-color:#fff!important}
+.card,.tile,.band,.finder,.chip span,.has-photo img,.photo-row img,.field input,input,select,textarea,details,.stat,.deal,.col,article,figure img,.pill,.seg,.seg button{border-radius:0!important}
+input[type=checkbox],input[type=radio]{border-radius:revert!important}
+input,select,textarea{border-color:#8b96a8}.finder{box-shadow:none}
+.band{background:var(--ink)}.band :is(h2,h3,b){color:#fff}
+a.card:hover,.tile:hover{border-color:var(--ink)}
+/* footer */
+footer{background:var(--ink);color:#c9d6e8}footer .broker,footer a{color:#fff}footer svg{color:#fff}footer .fine{border-color:rgba(255,255,255,.22)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* full menu on pages that did not have one */
+.top .wrap{display:flex;align-items:center;gap:22px}.top .logo{width:128px;height:auto;display:block}.top .nav{display:flex;gap:22px;margin-left:auto}.top .nav a{text-decoration:none;white-space:nowrap}
+@media(max-width:1180px){.top .nav{gap:15px}.top .wrap{gap:16px}.top .call{display:none}}
+@media(max-width:900px){.top .nav{display:none}.top .mg-in{margin-left:auto}}@media(max-width:480px){.top .call{display:block;margin-left:auto}}
+.nav .more>div{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:0 20px 40px rgba(20,38,74,.14)}.nav .more>div a{color:var(--ink);border-radius:0}.nav .more>div a:hover{background:var(--sunk)}.nav .more summary{opacity:1}.nav .more[open] summary,.nav .more summary:hover{color:var(--gold)}
+/* ocean header, also on the tool pages */
+main>.hero,.top+.hero{background:#1f7f78 url(/media/home/sea-wide.jpg) 50% 40%/cover;color:#fff;position:relative}
+main>.hero::before,.top+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,50,70,.78),rgba(6,50,70,.45) 60%,rgba(6,50,70,.18))}main>.hero>*,.top+.hero>*{position:relative}
+:is(main>.hero,.top+.hero) :is(h1,p,.lead,.eyebrow,em){color:#fff}:is(main>.hero,.top+.hero) h1{font-size:clamp(30px,4.9vw,64px);line-height:1.1;max-width:20ch}
+.pagehead :is(.card,.tile,a.post) :is(p,span,small){color:var(--muted)}.pagehead :is(.card,.tile) :is(.eyebrow,small){color:var(--gold)}
+.crumbs,.crumbs a{color:var(--muted)}.pagehead:not(.has-photo) .crumbs,.pagehead:not(.has-photo) .crumbs a{color:#fff}
+.band,.band p,.band .btn-ghost,.cta,.cta h3,.cta h2{color:#fff!important}.cta{border-radius:0}
+.badge{font:600 13px var(--body)!important;letter-spacing:0!important;text-transform:none!important;border-radius:0}
+.brandrow .t,.top .brand small,.top .wrap>span{color:var(--muted)}
+.acard,.acard img,.chart,video,iframe{border-radius:0}
+main>.hero+*,.top+.hero+*{position:relative;z-index:1}
+.pagehead .acard{color:var(--fg)}.pagehead a:not(.btn) p{color:var(--muted)}
+.top .wrap{max-width:1360px!important}.bar .mg-in{display:none}
+.chip,.opt,.tab,.tabs button{border-radius:0!important}
+.top #mg-lang{border:0!important;padding:0 2px!important;font:500 15px var(--body)!important;text-decoration:underline;text-underline-offset:6px;margin:0!important;background:none!important}
+@media(max-width:900px){.top #mg-lang-slot{margin-left:auto}.top .call,.top .mg-in{margin-left:0!important}}@media(max-width:480px){.top .nav~.call{display:none}}
+.top .brand img{display:none}
+/* Customer Portal */
+header.top .logo,.portal-logo{height:auto;width:118px}header.top>span:not(#mg-lang-slot){font:500 15px var(--body)!important;color:var(--muted)}
+header.top .who .btn{color:var(--ink);border-color:#8b96a8;min-height:40px}header.top .who{opacity:1}
+main:has(>.login){max-width:none;margin:0;padding:clamp(20px,5vw,60px) 18px;min-height:calc(100svh - 80px);background:linear-gradient(180deg,rgba(12,44,84,.42),rgba(12,44,84,.12) 60%),url(/media/home/naples.jpg) 50% 50%/cover}
+.login{margin-block:clamp(10px,4vh,50px)}.login>:is(h1,h2,p,.eyebrow,span),.login>.muted{color:#fff!important}.login .card{border:0;padding:26px;box-shadow:0 24px 60px rgba(10,34,70,.28)}
+.hero-deal{background:linear-gradient(90deg,rgba(6,50,70,.8),rgba(6,50,70,.35)),url(/media/home/sea-wide.jpg) 50% 45%/cover;padding:clamp(26px,4vw,54px) clamp(20px,3vw,44px);align-items:end}.hero-deal,.hero-deal :is(h1,h2,.big,.eyebrow,.muted,.small,b,div,span,p){color:#fff}.hero-deal .btn{color:var(--ink);background:#fff;border-color:#fff}
+.hero-deal h1{font-size:clamp(25px,3.6vw,46px);line-height:1.12}
+div.tabs button{font:500 15px var(--body);min-height:48px}div.tabs button.on{color:var(--ink);border-color:#c79a4b}
+.stat{padding:18px}.stat b{font-size:25px;color:var(--ink);line-height:1.2}
+#am-btn{right:auto;left:16px;min-height:52px}#am{right:auto;left:16px}
+@media(max-width:860px){.card{overflow-x:auto}.hero-deal{margin-inline:-16px}.stats{gap:10px}}
+header.top>#mg-lang-slot{display:inline-block!important}.login>*:not(.card){text-shadow:0 1px 10px rgba(10,34,70,.55)}
+@media(max-width:860px){.hero-deal>div{text-align:left!important}}

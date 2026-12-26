@@ -122,3 +122,6 @@ s = open("sitemap.xml", encoding="utf-8").read(); s = re.sub(r"\s*<url><loc>%s/e
 s = s.replace("</urlset>", "".join(f"  <url><loc>{B}/es/{p}</loc></url>\n" for p in [""] + PAGES) + "</urlset>")
 if "/naples-real-estate-agent/" not in s: s = s.replace("</urlset>", f"  <url><loc>{B}/naples-real-estate-agent/</loc></url>\n</urlset>"); open("sitemap.xml", "w", encoding="utf-8").write(s)
 print("done", len(PAGES), "Spanish pages")
+
+# Same look as the rest of the website
+import sys as _s; _s.path.insert(0, "scripts"); import look; look.apply()

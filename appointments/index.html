@@ -8,51 +8,52 @@
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="canonical" href="https://marinogroupswfl.com/appointments/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600&family=Marcellus&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f6f3ee;--surface:#fff;--sunk:#ece6dc;--fg:#1e1d1c;--muted:#655f56;--line:#ddd5c8;--gold:#b8955d;--gold-soft:#d8c3a0;--ok:#3d7a4f;--warn:#a8642a;--top:#141312;--ontop:#f3ece0;
---display:"Jost","Futura","Century Gothic",Arial,sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#141312;--surface:#1d1b19;--sunk:#25221f;--fg:#efe8dc;--muted:#a79e90;--line:#36322d;--gold:#d3b585;--gold-soft:#e3cfa9;--ok:#7fbf8e;--warn:#e0a46a;color-scheme:dark}}
-body.wooden{--bg:#f3ece1;--surface:#fbf8f2;--sunk:#e7dccb;--fg:#2b1f17;--muted:#6e5d4f;--line:#d6c7b1;--gold:#8a5a2b;--gold-soft:#e2c9a4;--top:#22180f;--ontop:#f3ece1;--display:"Marcellus",Georgia,serif;--body:"Work Sans","Segoe UI",Arial,sans-serif}
-@media (prefers-color-scheme:dark){body.wooden{--bg:#1a130d;--surface:#22190f;--sunk:#2c2117;--fg:#efe5d5;--muted:#b5a38e;--line:#3d2f22;--gold:#d29a5c;--gold-soft:#e2c9a4}}
+:root{--bg:#ffffff;--surface:#fff;--sunk:#f8f7f3;--fg:#17233a;--muted:#55617a;--line:#dfe4ea;--gold:#23649c;--gold-soft:#dbe6f0;--ok:#3d7a4f;--warn:#a8642a;--top:#14264a;--ontop:#ffffff;
+--display:Cinzel,"Futura","Century Gothic",Arial,sans-serif;--body:Inter,"Segoe UI",Arial,sans-serif}
+
+body.wooden{--bg:#f3ece1;--surface:#fbf8f2;--sunk:#e7dccb;--fg:#2b1f17;--muted:#6e5d4f;--line:#d6c7b1;--gold:#8a5a2b;--gold-soft:#dbe6f0;--top:#22180f;--ontop:#f3ece1;--display:Cinzel,Georgia,serif;--body:Inter,"Segoe UI",Arial,sans-serif}
+
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:0}
 h1{font-size:clamp(30px,4.4vw,44px)}h2{font-size:22px}
 p{margin:0}a{color:inherit}
 .top{background:var(--top);color:var(--ontop)}.top .wrap{display:flex;align-items:center;gap:16px;padding-block:14px}
-.top a.home{font:500 18px var(--display);letter-spacing:.08em;text-decoration:none}.top span{opacity:.75;font-size:14px}
+.top a.home{font:500 18px var(--display);letter-spacing:0;text-decoration:none}.top span{opacity:.75;font-size:14px}
 .top a.call{margin-left:auto;text-decoration:none;font-weight:600}
 .wrap{max-width:980px;margin:0 auto;padding-inline:20px}
 main{padding-block:32px 60px}
-.eyebrow{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:0;text-transform:none;color:var(--gold)}
 .muted{color:var(--muted)}.small{font-size:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:22px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip,.day,.slot{font:inherit;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:12px;cursor:pointer}
-.chip{padding:9px 14px;border-radius:999px}
+.chip,.day,.slot{font:inherit;color:inherit;border:1px solid var(--line);background:var(--surface);border-radius:0;cursor:pointer}
+.chip{padding:9px 14px;border-radius:0}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-top:12px}
 .day{min-width:74px;padding:8px 10px;text-align:center}.day b{display:block;font:500 20px var(--display)}
-.chip.on,.day.on,.slot.on{background:var(--gold-soft);border-color:var(--gold);color:#1e1d1c}
+.chip.on,.day.on,.slot.on{background:var(--gold-soft);border-color:var(--gold);color:#17233a}
 .day:disabled{opacity:.35;cursor:not-allowed}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
 .slot{padding:9px 6px}.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
-input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input,select,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:0;padding:10px 12px}
 .row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.btn{display:inline-flex;align-items:center;justify-content:center;font:500 16px var(--body);padding:12px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
-.btn.gold{background:var(--gold-soft);border-color:var(--gold);color:#1e1d1c}.btn:disabled{opacity:.6;cursor:wait}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 16px var(--body);padding:12px 22px;border-radius:0;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold-soft);border-color:var(--gold);color:#17233a}.btn:disabled{opacity:.6;cursor:wait}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600;background:var(--sunk)}
+.pill{display:inline-block;border-radius:0;padding:3px 12px;font-size:14px;font-weight:600;background:var(--sunk)}
 .pill.Booked{background:#3d7a4f22;color:var(--ok)}.pill.Cancelled{background:#a8642a22;color:var(--warn)}
 .err{color:#b4472c;margin-top:10px}
-.demo{background:var(--gold-soft);color:#1e1d1c;text-align:center;font-size:13px;padding:6px}
+.demo{background:#14264a;color:#ffffff;text-align:center;font-size:13px;padding:6px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 20px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Book an Appointment","url":"https://marinogroupswfl.com/appointments/","publisher":{"@type":"RealEstateAgent","@id":"https://marinogroupswfl.com/#org","name":"Marino Group","parentOrganization":{"@type":"Organization","name":"Waterfront Realty Group, Inc."}}}</script>
+<link rel="stylesheet" href="/css/look.css?v=7">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="home" id="brand" href="/">MARINO GROUP</a><span id="sub">Appointments</span><a class="call" id="call" href="tel:+12397762393">(239) 776-2393</a></div></header>
+<header class="top"><div class="wrap"><a class="home" id="brand" href="/">MARINO GROUP</a><span id="sub">Appointments</span><a class="call" id="call" href="tel:+12397762393">(239) 776-2393</a><a class="mg-in" href="/portal/">Sign in</a></div></header>
 <div class="demo" id="demo" hidden>Demo mode. Bookings are not saved.</div>
 <main class="wrap" id="app"><p class="muted">Loading…</p></main>
 <footer id="foot"></footer>

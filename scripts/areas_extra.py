@@ -126,3 +126,6 @@ for slug, n, co, tag, lead, why, homes, chk, tile, near in A:
 json.dump(i, open("i18n/es.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump([(a[0], a[1], a[2]) for a in A], open("/tmp/new_areas.json", "w"))
 open("/tmp/tiles.json", "w").write(json.dumps({a[0]: TILE[a[0]] for a in A}))
+
+# Same look as the rest of the website
+import sys as _s; _s.path.insert(0, "scripts"); import look; look.apply()

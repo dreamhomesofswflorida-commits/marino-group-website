@@ -111,3 +111,6 @@ json.dump(E_, open("i18n/es.json","w",encoding="utf-8"), ensure_ascii=False, sep
 s = open("sitemap.xml").read()
 if "/relocate/<" not in s: open("sitemap.xml","w").write(s.replace("</urlset>", f"  <url><loc>{U}</loc></url>\n</urlset>"))
 print("ok", len(ES), "phrases", [(a["name"], a["house"][1], a.get("condo",[0,0])[1]) for a in A["a"]])
+
+# Same look as the rest of the website
+import sys as _s; _s.path.insert(0, "scripts"); import look; look.apply()

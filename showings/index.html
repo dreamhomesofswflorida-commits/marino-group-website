@@ -7,17 +7,16 @@
 <meta name="description" content="Marino Showings: licensed agents cover your buyer showings and open houses. Post a request or pick up a job near you.">
 <link rel="icon" href="/img/marino_logo_transparent_gold.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#141312">
+<meta name="theme-color" content="#14264a">
 <link rel="apple-touch-icon" href="/img/app/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f6f3ee;--surface:#fff;--sunk:#ece6dc;--fg:#1e1d1c;--muted:#655f56;--line:#ddd5c8;--ink:#141312;--on-ink:#f3ece0;--gold:#b8955d;--gold-soft:#d8c3a0;--gulf:#2f5d62;
+:root{--bg:#ffffff;--surface:#fff;--sunk:#f8f7f3;--fg:#17233a;--muted:#55617a;--line:#dfe4ea;--ink:#14264a;--on-ink:#ffffff;--gold:#23649c;--gold-soft:#dbe6f0;--gulf:#1f7f78;
 --ok:#2f7a4c;--ok-soft:#dcefe2;--warn:#a2601d;--warn-soft:#f6e6d0;--bad:#b3261e;--bad-soft:#f6dcd9;
---display:"Jost","Futura","Century Gothic",Arial,sans-serif;--body:"Figtree","Segoe UI",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141312;--surface:#1d1b19;--sunk:#25221f;--fg:#efe8dc;--muted:#a79e90;--line:#36322d;--gold:#d3b585;--gold-soft:#e3cfa9;--gulf:#7fb0b3;
---ok:#76c391;--ok-soft:#18301f;--warn:#e3a35f;--warn-soft:#3a2a14;--bad:#f08a80;--bad-soft:#3d1c19;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141312;--surface:#1d1b19;--sunk:#25221f;--fg:#efe8dc;--muted:#a79e90;--line:#36322d;--gold:#d3b585;--gold-soft:#e3cfa9;--gulf:#7fb0b3;--ok:#76c391;--ok-soft:#18301f;--warn:#e3a35f;--warn-soft:#3a2a14;--bad:#f08a80;--bad-soft:#3d1c19;color-scheme:dark}
+--display:Cinzel,"Futura","Century Gothic",Arial,sans-serif;--body:Inter,"Segoe UI",Arial,sans-serif}
+
+
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0}body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.01em}
@@ -26,73 +25,73 @@ a{color:var(--gulf)}button,input,select,textarea{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--on-ink)}
 .brandrow{display:flex;align-items:center;gap:12px;padding-block:12px 4px}
 .brandrow svg.logo{width:104px;height:auto}
-.brandrow .t{font:500 13px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+.brandrow .t{font:500 13px var(--body,Inter);letter-spacing:0;text-transform:none;color:var(--gold-soft)}
 .brandrow .who{margin-left:auto;font-size:13px;opacity:.85;display:flex;gap:10px;align-items:center}
-.brandrow .who button{background:none;border:1px solid #4a4540;color:var(--on-ink);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:13px}
+.brandrow .who button{background:none;border:1px solid #5b6d92;color:var(--on-ink);border-radius:0;padding:4px 10px;cursor:pointer;font-size:13px}
 nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav.tabs button{border:0;background:none;color:#bdb3a3;font:500 14px var(--body);padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+nav.tabs button{border:0;background:none;color:#c9d6e8;font:500 14px var(--body);padding:10px 12px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
 nav.tabs button[aria-selected="true"]{color:var(--on-ink);border-color:var(--gold)}
-.count{font-size:11px;background:#3a3631;border-radius:99px;padding:0 7px}
-.demo{background:var(--gold-soft);color:#1e1d1c;text-align:center;font-size:13px;padding:6px 12px}
+.count{font-size:11px;background:#3a3631;border-radius:0;padding:0 7px}
+.demo{background:#14264a;color:#ffffff;text-align:center;font-size:13px;padding:6px 12px}
 main{padding-block:20px 60px;display:flex;flex-direction:column;gap:16px}
 .lede h2{font-size:clamp(24px,5vw,32px);font-weight:300;line-height:1.15}.lede p{color:var(--muted);margin:6px 0 0;max-width:60ch}
-.notice{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.notice{background:var(--warn-soft);border-radius:0;padding:10px 14px;font-size:14px}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
-.quick button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;cursor:pointer;font-weight:500}
+.quick button{border:1px solid var(--line);background:var(--surface);border-radius:0;padding:7px 14px;cursor:pointer;font-weight:500}
 .quick button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);flex:1 1 140px;min-width:0}
-input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;min-width:0;font-size:15px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);flex:1 1 140px;min-width:0}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:9px 10px;width:100%;min-width:0;font-size:15px}
 textarea{min-height:80px;resize:vertical}
 .list{display:flex;flex-direction:column;gap:12px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .row1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .addr{font-weight:700;font-size:16px;overflow-wrap:anywhere}
 .when{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pay{text-align:right;flex:none}.pay b{display:block;font:500 24px var(--display);color:var(--gold);line-height:1}.pay span{font-size:11px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.chip{font-size:12px;font-weight:600;padding:2px 9px;border-radius:0;background:var(--sunk);color:var(--muted)}
 .chip.type{background:var(--ink);color:var(--on-ink)}.chip.ok{background:var(--ok-soft);color:var(--ok)}.chip.warn{background:var(--warn-soft);color:var(--warn)}
-.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:0;white-space:nowrap}
 .st-open{background:var(--sunk);color:var(--fg)}.st-accepted,.st-confirmed{background:var(--warn-soft);color:var(--warn)}.st-checkedin{background:#b8955d33;color:var(--gold)}
 .st-completed{background:var(--ok-soft);color:var(--ok)}.st-cancelled{background:var(--bad-soft);color:var(--bad)}
 .meta{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;font-size:13px;margin:0}.meta dt{color:var(--muted)}.meta dd{margin:0;overflow-wrap:anywhere}
-.notes{font-size:14px;background:var(--sunk);border-radius:8px;padding:8px 10px;margin:0;overflow-wrap:anywhere}
+.notes{font-size:14px;background:var(--sunk);border-radius:0;padding:8px 10px;margin:0;overflow-wrap:anywhere}
 .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--line);background:var(--surface);font:600 14px var(--body);padding:9px 14px;border-radius:9px;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}
-.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}.btn.gold{background:var(--gold-soft);border-color:var(--gold-soft);color:#1e1d1c}
+.btn{border:1px solid var(--line);background:var(--surface);font:600 14px var(--body);padding:9px 14px;border-radius:0;cursor:pointer;text-decoration:none;color:var(--fg);display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}.btn.gold{background:var(--gold-soft);border-color:var(--gold-soft);color:#17233a}
 .btn.danger{color:var(--bad);border-color:var(--bad-soft)}.btn[disabled]{opacity:.5;cursor:not-allowed}
 .check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}.check input{width:auto;margin-top:3px}
-.empty{text-align:center;padding:32px 16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted)}
+.empty{text-align:center;padding:32px 16px;border:1.5px dashed var(--line);border-radius:0;color:var(--muted)}
 .empty h3{color:var(--fg);font-size:18px;margin-bottom:4px}
-form.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+form.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:0;padding:16px}
 form.grid>label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
 .s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
 @media (max-width:560px){.s4,.s3{grid-column:span 6}.s2{grid-column:span 3}}
 fieldset{border:0;padding:0;margin:0}legend{font-size:13px;font-weight:600;margin-bottom:6px;padding:0}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px;background:var(--surface)}
+.seg label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:0;padding:6px 12px;cursor:pointer;font-size:14px;background:var(--surface)}
 .seg input{width:auto;margin:0}.seg label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--on-ink)}
-.box{display:flex;flex-direction:column;gap:10px;background:var(--sunk);border-radius:10px;padding:12px}
+.box{display:flex;flex-direction:column;gap:10px;background:var(--sunk);border-radius:0;padding:12px}
 .box label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}.box label.check{flex-direction:row;font-weight:400}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:460px){.pick{grid-template-columns:1fr}}
-.pickbtn{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
-.pickbtn strong{font:500 17px var(--display)}.pickbtn span{font-size:13px;color:var(--muted)}
+.pickbtn{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:0;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.pickbtn strong{font:500 17px var(--body,Inter)}.pickbtn span{font-size:13px;color:var(--muted)}
 .pickbtn[aria-pressed="true"]{border-color:var(--gold);background:#b8955d1a}
 .hint{margin:0;font-size:12px;color:var(--muted)}
 .totals{grid-column:span 6;display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px}
 .totals b{font:500 24px var(--display);color:var(--gold)}
-h3.sec{font:500 16px var(--display);color:var(--muted);margin-top:6px}
+h3.sec{font:500 16px var(--body,Inter);color:var(--muted);margin-top:6px}
 .stars{display:flex;gap:2px}.stars button{border:0;background:none;font-size:22px;color:var(--line);cursor:pointer;padding:2px}.stars button.on{color:var(--gold)}
-.fb{display:flex;flex-direction:column;gap:8px;background:var(--sunk);border-radius:10px;padding:12px}.fb label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.fb{display:flex;flex-direction:column;gap:8px;background:var(--sunk);border-radius:0;padding:12px}.fb label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
 .agentrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .agentrow small{display:block;color:var(--muted);font-size:12px}
-.qr{display:flex;gap:14px;align-items:center;background:var(--sunk);border-radius:10px;padding:12px;flex-wrap:wrap}
-.qr .code{background:#fff;padding:8px;border-radius:8px;line-height:0}
+.qr{display:flex;gap:14px;align-items:center;background:var(--sunk);border-radius:0;padding:12px;flex-wrap:wrap}
+.qr .code{background:#fff;padding:8px;border-radius:0;line-height:0}
 .signins{font-size:13px;width:100%;border-collapse:collapse}.signins td,.signins th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}.signins th{color:var(--muted);font-weight:600}
 .login{max-width:440px;margin:30px auto;text-align:center;display:grid;gap:14px}
 footer{color:var(--muted);font-size:12px;text-align:center;padding-bottom:32px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:0;font-weight:600;font-size:14px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.show{opacity:1}
 </style>
 <meta property="og:title" content="Marino Showings | Marino Group">
@@ -103,14 +102,15 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding-bottom:32px}
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://marinogroupswfl.com/#org", "name": "Marino Group", "url": "https://marinogroupswfl.com/", "telephone": "+1-239-776-2393", "parentOrganization": {"@type": "Organization", "name": "Waterfront Realty Group, Inc."}, "areaServed": ["Collier County, FL", "Lee County, FL", "Charlotte County, FL"]}, {"@type": "WebPage", "name": "Marino Showings | Marino Group", "url": "https://marinogroupswfl.com/showings/", "publisher": {"@id": "https://marinogroupswfl.com/#org"}, "description": "Marino Showings: licensed agents cover your buyer showings and open houses. Post a request or pick up a job near you."}]}</script>
+<link rel="stylesheet" href="/css/look.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mg-logo" viewBox="0 0 1200 520">
-    <text x="120" y="300" font-family="Poppins, Jost, sans-serif" font-weight="500" font-size="176" letter-spacing="42" fill="#D8C3A0">MARIN</text>
-    <circle cx="985" cy="238" r="66" fill="none" stroke="#F6D9A0" stroke-width="40" opacity=".18"/>
-    <circle cx="985" cy="238" r="66" fill="none" stroke="#FFF3DC" stroke-width="13"/>
-    <text x="600" y="420" text-anchor="middle" font-family="Poppins, Jost, sans-serif" font-weight="500" font-size="64" letter-spacing="26" fill="#D8C3A0">GROUP</text>
+    <text x="120" y="300" font-family="Inter, sans-serif" font-weight="500" font-size="176" letter-spacing="42" fill="currentColor">MARIN</text>
+    
+    <circle cx="985" cy="238" r="66" fill="none" stroke="#c79a4b" stroke-width="18"/>
+    <text x="600" y="420" text-anchor="middle" font-family="Inter, sans-serif" font-weight="500" font-size="64" letter-spacing="26" fill="currentColor">GROUP</text>
   </symbol>
 </svg>
 <header class="top"><div class="wrap">
@@ -532,8 +532,8 @@ function adminList(){
 start();
 </script>
 <script src="/js/app-back.js" defer></script>
-<div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#8a8379;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity.</div>
+<div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#55617a;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity.</div>
 <script src="/js/track.js" defer></script>
-<script src="/js/i18n.js?v=15" data-bottom="16"></script>
+<script src="/js/i18n.js?v=17" data-bottom="16"></script>
 </body>
 </html>

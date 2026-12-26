@@ -99,3 +99,6 @@ for u in ['blog/'] + [f"blog/{p['slug']}/" for p in posts]:
     if f'/{u}<' not in sm: sm = sm.replace('</urlset>', f'  <url><loc>https://marinogroupswfl.com/{u}</loc></url>\n</urlset>')
 open('sitemap.xml', 'w').write(sm)
 print("built", len(posts), "posts")
+
+# Same look as the rest of the website
+import sys as _s; _s.path.insert(0, "scripts"); import look; look.apply()
