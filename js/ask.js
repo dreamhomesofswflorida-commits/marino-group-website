@@ -9,7 +9,7 @@
 
   var T = {
     en: { h: "Ask Marino anything", p: "Homes, prices, closing costs, building, or how to list with us. Type it or say it, in English or Spanish.",
-      ph: "Ask a question about real estate here", ask: "Ask", mic: "Ask with your voice", stop: "Stop listening", hear: "Listening. Speak now.",
+      ph: "Type your question here", ask: "Ask", mic: "Ask with your voice", stop: "Stop listening", hear: "Listening. Speak now.",
       wait: "Finding your answer", you: "You asked", from: "Learn more", next: "Ask next", talk: "Talk to an agent", port: "Create my free portal", again: "Start over",
       read: "Read it aloud", quiet: "Stop reading", mo: "/mo", nomic: "We couldn't hear you. Please check the microphone permission, or type your question.",
       fine: "Answers come from an AI assistant using Marino Group's own listings and pages. Please confirm anything important with an agent. Not legal, tax or loan advice.",
@@ -19,7 +19,7 @@
           ["How do I sell my home with you?", "What do I keep after closing?", "Can I sell it myself?"],
           ["How do I get a showing covered?", "What does the Agent Portal do?", "How do I join the team?"]] },
     es: { h: "Pregúntele a Marino", p: "Casas, precios, gastos de cierre, construcción o cómo vender con nosotros. Escriba o hable, en español o inglés.",
-      ph: "Haga una pregunta sobre bienes raíces", ask: "Preguntar", mic: "Preguntar con su voz", stop: "Dejar de escuchar", hear: "Escuchando. Hable ahora.",
+      ph: "Escriba su pregunta aquí", ask: "Preguntar", mic: "Preguntar con su voz", stop: "Dejar de escuchar", hear: "Escuchando. Hable ahora.",
       wait: "Buscando su respuesta", you: "Usted preguntó", from: "Más información", next: "Siguiente pregunta", talk: "Hablar con un agente", port: "Crear mi portal gratis", again: "Empezar de nuevo",
       read: "Leer en voz alta", quiet: "Dejar de leer", mo: "/mes", nomic: "No pudimos oírle. Revise el permiso del micrófono o escriba su pregunta.",
       fine: "Las respuestas vienen de un asistente de inteligencia artificial que usa las propiedades y páginas de Marino Group. Confirme lo importante con un agente. No es asesoría legal, fiscal ni de préstamos.",
@@ -45,7 +45,7 @@
     "#ask .hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:20px;margin-top:22px}#ask .hs a{text-decoration:none;display:block}#ask .hs img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--shell)}#ask .hs b{display:block;font:400 23px/1.2 var(--d);color:var(--navy);margin-top:12px}#ask .hs span{display:block;color:var(--soft);font-size:15px}#ask .hs i{font-style:normal;font-weight:600;color:var(--navy);font-size:14px}" +
     "#ask .lk{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;align-items:baseline}#ask .lk strong,#ask .nx strong{font-weight:500;color:var(--soft);font-size:15px}#ask .lk a{color:var(--blue);font-weight:600;text-underline-offset:5px;padding:8px 0}#ask .nx{margin-top:24px}#ask .nx .ch{justify-content:flex-start;margin-top:10px}#ask .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;justify-content:center}" +
     "#ask .fine{text-align:center;color:var(--soft);font-size:14px;margin:24px auto 0;max-width:74ch}#ask .wt{color:var(--soft);font-size:17px;padding:30px 0}#ask .wt::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:askd 1.2s steps(4) infinite}@keyframes askd{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}" +
-    "@media(max-width:620px){#ask form{flex-wrap:wrap}#ask input{flex-basis:60%;padding:0 16px;min-height:60px;font-size:16px}#ask form .b{width:100%;min-height:54px}#ask .who{gap:20px}#ask .ch{display:grid}#ask .hs{grid-template-columns:1fr 1fr;gap:16px}}";
+    "@media(max-width:620px){#ask form{flex-wrap:wrap}#ask input{flex-basis:60%;padding:0 16px;min-height:60px;font-size:16px}#ask form .b{width:100%;min-height:54px}#ask .who{gap:18px}#ask .who button{font-size:15px;white-space:nowrap}#ask .ch{display:grid}#ask .hs{grid-template-columns:1fr 1fr;gap:16px}}";
   document.head.appendChild(css);
 
   function homeUrl(h) { var s = String(h.street).toLowerCase(), k = Object.keys(sites).find(function (x) { return s.indexOf(x) === 0; }); return k ? sites[k] : h.app ? "/marino-homes/#home=" + h.app : "/homes/"; }
