@@ -394,7 +394,7 @@ function go(v,push=true){
   const cb=document.getElementById("cmBar"); if(cb&&v!=="commercial") cb.classList.remove("show");
 }
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.topic){ $("#c-topic").value=b.dataset.topic; topic(); } go(b.dataset.go); }));
-go((location.hash.slice(1)||"home"),false);
+addEventListener("DOMContentLoaded",()=>go((location.hash.slice(1)||"home"),false));
 
 /* home + search */
 $("#areaChips").innerHTML=AREAS.map(a=>`<a class="chip" href="/areas/${slug(a)}/">${a}</a>`).join("");
