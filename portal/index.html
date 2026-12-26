@@ -273,7 +273,7 @@ async function enter(email, demoRole){
   if(demoRole) S.role = demoRole;
   else S.role = S.data.team.some(a=>a.email.toLowerCase()===S.user) ? "agent" : "client";
   S.admin = S.role==="agent" && (demoRole || S.data.team.some(a=>a.email.toLowerCase()===S.user && (a.role||"admin")==="admin"));
-  $("#who").hidden = false; $("#whoName").textContent = S.role==="agent" ? agentOf(S.user).full_name : S.user;
+  portalName(S.role==="agent"?"Agent Portal":"Customer Portal"); $("#who").hidden = false; $("#whoName").textContent = S.role==="agent" ? agentOf(S.user).full_name : S.user;
   S.tab = S.role==="agent" ? "board" : null;
   // Customers whose agent marked them as Spanish speakers see the portal in Spanish (they can still switch).
   if(S.role==="client" && !demoRole){
@@ -284,21 +284,25 @@ async function enter(email, demoRole){
 }
 $("#signOut").onclick = async ()=>{ if(LIVE) await sb.auth.signOut(); S.user=null; MEM=demoData(); $("#who").hidden=true; renderLogin(); };
 
+/* /portal/?agent=1 (the Agent Portal buttons): same sign-in, worded for the team */
+const portalName = n => { const e=document.querySelector("header.top>span:not([id])"); if(e) e.textContent=n; };
+const AGENT_IN = /[?&]agent=1/.test(location.search);
 function renderLogin(){
+  if(AGENT_IN) portalName("Agent Portal");
   $("#app").innerHTML = `
   <div class="login">
     <div class="eyebrow">Marino Group</div>
-    <h1 class="big">Your home, every step</h1>
-    <p class="muted">Track your purchase or sale, see documents and dates, and keep an eye on your home's value after closing.</p>
+    <h1 class="big">${AGENT_IN?"Agent Portal":"Your home, every step"}</h1>
+    <p class="muted">${AGENT_IN?"Sign in to see your deals, leads, tasks and showings.":"Track your purchase or sale, see documents and dates, and keep an eye on your home's value after closing."}</p>
     <div class="card">
       ${LIVE ? `
       <form id="loginForm">
         <label for="em">Email address</label>
         <input id="em" type="email" required placeholder="you@email.com" autocomplete="email">
         <button class="btn gold" style="margin-top:12px;width:100%;justify-content:center">Email me a sign-in code</button>
-        <p class="small muted" style="margin:10px 0 0">No password needed. Use the email your agent has on file.</p>
+        <p class="small muted" style="margin:10px 0 0">${AGENT_IN?"No password needed. Use the email you gave the team.":"No password needed. Use the email your agent has on file."}</p>
       </form>
-      <div id="signupBox" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+      <div id="signupBox" ${AGENT_IN?"hidden":""} style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
         <b>New here?</b> <span class="small muted">Create your free home search portal: saved homes, new listings and a local agent for your area.</span>
         <button type="button" class="btn" id="showSignup" style="margin-top:10px;width:100%;justify-content:center">Create my free portal</button>
         <a class="btn" href="/portal/home/" style="margin-top:10px;width:100%;justify-content:center">I own a home: see its value</a>
@@ -1531,7 +1535,7 @@ function homeDash(h){
 
 start();
 </script>
-<script src="/js/i18n.js?v=17" data-bottom="80"></script>
+<script src="/js/i18n.js?v=18" data-bottom="80"></script>
 <script src="/js/app-back.js?v=2" defer></script>
 <script src="/js/wa.js?v=1" defer data-bottom="80"></script>
 <div class="mg-legal" style="max-width:1100px;margin:28px auto 18px;padding:0 20px;font-size:12px;line-height:1.5;color:#55617a;text-align:center">Marino Group by Jorge Marino LLC · <b style="font-weight:600">Brokered by Waterfront Realty Group, Inc.</b> · Equal Housing Opportunity. Market values, net sheets and payment figures are estimates for planning only, not an appraisal or legal, tax or financial advice. Information is deemed reliable but not guaranteed.</div>

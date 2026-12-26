@@ -39,11 +39,11 @@ def dress(s, f):
     s = re.sub(r'<symbol id="mg-logo".*?</symbol>', logo, s, flags=re.S)
     if 'class="call"' in s and "mg-in" not in s:
         s = re.sub(r'(<a class="call"[^>]*>[^<]*</a>)', r'\1<a class="mg-in" href="/portal/">Sign in</a>', s, count=1)
-    s = re.sub(r"(/js/i18n\.js\?v=)\d+", r"\g<1>17", s); s = re.sub(r"(/js/menu\.js\?v=)\d+", r"\g<1>2", s)
+    s = re.sub(r"(/js/i18n\.js\?v=)\d+", r"\g<1>18", s); s = re.sub(r"(/js/menu\.js\?v=)\d+", r"\g<1>3", s)
     s = re.sub(r'<link rel="stylesheet" href="/css/look\.css[^>]*>\n?', "", s)
     # pages that only had a small bar get the full menu
     s = re.sub(r'<header class="top"><div class="wrap"><a class="home" href="/">MARINO GROUP</a>.*?</header>', lambda m: HEADER, s, count=1, flags=re.S)
-    if 'class="nav"' in s and "/js/menu.js" not in s: s = s.replace("</body>", '<script src="/js/menu.js?v=2" defer></script>\n</body>', 1)
+    if 'class="nav"' in s and "/js/menu.js" not in s: s = s.replace("</body>", '<script src="/js/menu.js?v=3" defer></script>\n</body>', 1)
     s = re.sub(r'(<header class="top">(?:(?!</header>|mg-lang-slot).)*?class="nav"(?:(?!</header>|mg-lang-slot).)*?)(<a class="call")', r'\1<span id="mg-lang-slot"></span>\2', s, count=1, flags=re.S)
     if f in ("portal/index.html", "portal/guide/index.html"):
         s = re.sub(r'<img src="[^"]*marino_logo_transparent_gold\.png" alt="Marino Group">', LOGO, s)
