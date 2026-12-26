@@ -4,7 +4,7 @@ The page builders (build_blog, build_ai, build_relocate, areas_extra) run it at 
 import re, subprocess, os
 SKIP = re.compile(r"^(index\.html|models/|app/|marino-homes/|woodenconcept/|mobile/|google|record/|node_modules/)")
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@400;500;600&display=swap">'
-V = "8"
+V = "9"
 MAP = {  # old warm palette -> navy, Gulf blue and clean greys
  "#141312":"#14264a","#0f0e0d":"#14264a","#1e1d1c":"#17233a","#1d1b19":"#17233a","#f6f3ee":"#ffffff","#f5f1ea":"#ffffff","#ece6dc":"#f8f7f3","#655f56":"#55617a","#6b645c":"#55617a","#5f5a53":"#55617a","#57504a":"#55617a","#8a8379":"#55617a","#8c8376":"#55617a","#8a7d69":"#55617a",
  "#ddd5c8":"#dfe4ea","#e5ddd1":"#dfe4ea","#e9e3d9":"#dfe4ea","#efe9df":"#dfe4ea","#efe5d5":"#dfe4ea","#b8955d":"#23649c","#b8955a":"#23649c","#8a6d3b":"#23649c","#8a6a35":"#23649c","#7a5a24":"#23649c","#2f5d62":"#1f7f78","#d8c3a0":"#dbe6f0","#e2c9a4":"#dbe6f0","#efe2cb":"#dbe6f0","#f3ece0":"#ffffff",

@@ -68,3 +68,4 @@ div.tabs button{font:500 15px var(--body);min-height:48px}div.tabs button.on{col
 header.top>#mg-lang-slot{display:inline-block!important}.login>*:not(.card){text-shadow:0 1px 10px rgba(10,34,70,.55)}
 @media(max-width:860px){.hero-deal>div{text-align:left!important}}
 .top:has(.nav){position:sticky!important;top:0;z-index:50!important}
+#am .m.u{background:var(--ink);color:#fff;border-radius:0}#am .btn,#am header .btn{min-height:0}

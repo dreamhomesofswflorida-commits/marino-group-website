@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;
 #am .fine{font-size:11px;color:var(--muted);padding:0 14px 10px}
 .ai-sum{margin:6px 0 0;padding:10px 12px;background:var(--sunk);border-radius:0;white-space:pre-wrap;font-size:14px}
 </style>
-<link rel="stylesheet" href="/css/look.css?v=8">
+<link rel="stylesheet" href="/css/look.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -983,7 +983,7 @@ function bindTour(){
   b.onclick=()=>{
     if(!box.hidden){ box.hidden=true; box.innerHTML=""; b.textContent=label; return; }
     box.hidden=false; b.textContent="Close the video";
-    box.innerHTML=`<video controls playsinline preload="metadata" poster="/media/customer-portal-tour.jpg" src="/media/customer-portal-tour.mp4" style="width:100%;max-width:980px;aspect-ratio:16/9;background:#14264a;border-radius:0;display:block"></video>`;
+    box.innerHTML=`<video controls playsinline preload="metadata" poster="/media/customer-portal-tour.jpg?v=2" src="/media/customer-portal-tour.mp4?v=2" style="width:100%;max-width:980px;aspect-ratio:16/9;background:#14264a;border-radius:0;display:block"></video>`;
     const v=box.querySelector("video"); v.onplay=()=>{ try{ localStorage.setItem(TOUR_KEY,"1"); }catch(e){} };
     const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{});
   };
