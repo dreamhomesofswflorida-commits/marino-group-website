@@ -8,7 +8,7 @@ create table if not exists agent_reports (
   agent_email text not null default my_email(),
   deal_id uuid references deals(id) on delete set null,
   address text not null default '',
-  kind text not null check (kind in ('open_house','showing','buyer_tour','weekly')),
+  kind text not null check (kind in ('open_house','showing','buyer_tour','weekly','progress')),
   report_date date not null default current_date,
   visitors int check (visitors between 0 and 2000),
   data jsonb not null default '{}'::jsonb,

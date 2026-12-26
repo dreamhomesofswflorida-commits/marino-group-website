@@ -11,6 +11,8 @@ const KINDS={
     f:[{k:"buyer_agent",l:"Buyer's agent (stays private)",t:"text"},C("interest","Interest, 1 to 5",["","1","2","3","4","5"]),C("price","What did they think of the price?",P),T("liked","What they liked"),T("concerns","Concerns"),...TAIL]},
   buyer_tour:{l:"Buyer tour",side:"buyer",hint:"Example: We saw 4 homes today. Their favorite was the one with the big yard. The second one needs a new roof. They want a bigger garage.",
     f:[N("homes_seen","How many homes?"),{k:"favorite",l:"Favorite home",t:"text"},T("homes","Homes you visited, one per line"),T("liked","What they liked"),T("concerns","What didn't work"),...TAIL]},
+  progress:{l:"Deal update",side:null,hint:"Example: The inspection is done and the appraisal was ordered. We need the insurance quote by Friday. Next step is loan approval on January 13.",
+    f:[T("done","What got done"),T("needed","What we need from the customer"),T("dates","Important dates"),...TAIL]},
   weekly:{l:"Weekly update",side:"seller",hint:"Example: 5 showings this week, one open house with 9 visitors, 3 calls. New photos went up and we posted on Facebook. Buyers love the location but ask about the kitchen.",
     f:[N("showings","Showings this week"),N("visitors","Open house visitors"),N("calls","Calls and messages"),T("marketing","Marketing done"),T("liked","What buyers liked"),T("concerns","Concerns"),...TAIL]}
 };
@@ -35,22 +37,22 @@ function field(f,v){ const id="rf-"+f.k, val=v??"";
   const inp=f.t==="num"?`<input id="${id}" type="number" min="0" inputmode="numeric" value="${esc(val)}">`:f.t==="sel"?`<select id="${id}">${f.opts.map(o=>`<option value="${esc(o)}" ${String(val)===o?"selected":""}>${esc(o||"Not asked")}</option>`).join("")}</select>`
     :f.t==="text"?`<input id="${id}" value="${esc(val)}">`:`<textarea id="${id}">${esc(val)}</textarea>`;
   return `<div class="${f.t==="area"?"w":""}"><label for="${id}">${f.l}</label>${inp}</div>`; }
-const guestRow=g=>`<div class="rg"><input data-g="name" placeholder="Name" aria-label="Visitor name" value="${esc(g.name||"")}"><input data-g="phone" placeholder="Phone" aria-label="Visitor phone" inputmode="tel" value="${esc(g.phone||"")}"><input data-g="email" placeholder="Email" aria-label="Visitor email" inputmode="email" value="${esc(g.email||"")}"><label style="margin:0;display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" data-g="agent" style="width:18px;height:18px" ${g.agent?"checked":""}> Has agent</label><button type="button" class="btn sm" data-gx aria-label="Remove visitor">Remove</button></div>`;
+const guestRow=g=>`<div class="rg" ${g.done?'data-done="1"':""}><input data-g="name" placeholder="Name" aria-label="Visitor name" value="${esc(g.name||"")}"><input data-g="phone" placeholder="Phone" aria-label="Visitor phone" inputmode="tel" value="${esc(g.phone||"")}"><input data-g="email" placeholder="Email" aria-label="Visitor email" inputmode="email" value="${esc(g.email||"")}"><label style="margin:0;display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" data-g="agent" style="width:18px;height:18px" ${g.agent?"checked":""}> Has agent</label><button type="button" class="btn sm" data-gx aria-label="Remove visitor">Remove</button></div>`;
 
 function read(){ const c=R.cur, K=KINDS[c.kind]; if(!$("#rf-next_steps")) return;
   const sel=$("#r-deal").value; c.deal_id=sel==="other"?"":sel; c.other=sel==="other";
   const d=S.data.deals.find(x=>x.id===c.deal_id); c.address=d?d.address:($("#r-addr")?.value.trim()||""); c.report_date=$("#r-date").value;
   K.f.forEach(f=>{ const v=$("#rf-"+f.k).value.trim(); if(v==="") delete c.data[f.k]; else c.data[f.k]=f.t==="num"?Math.max(0,Math.round(+v)||0):v; });
-  if(K.guests){ const g=[...document.querySelectorAll("#r-guests .rg")].map(r=>({name:r.querySelector('[data-g=name]').value.trim(),phone:r.querySelector('[data-g=phone]').value.trim(),email:r.querySelector('[data-g=email]').value.trim(),agent:r.querySelector('[data-g=agent]').checked})).filter(x=>x.name||x.phone||x.email); if(g.length) c.data.guests=g; else delete c.data.guests; }
+  if(K.guests){ const g=[...document.querySelectorAll("#r-guests .rg")].map(r=>({name:r.querySelector('[data-g=name]').value.trim(),phone:r.querySelector('[data-g=phone]').value.trim(),email:r.querySelector('[data-g=email]').value.trim(),agent:r.querySelector('[data-g=agent]').checked,...(r.dataset.done?{done:true}:{})})).filter(x=>x.name||x.phone||x.email); if(g.length) c.data.guests=g; else delete c.data.guests; }
   c.report_text=$("#r-text").value.trim(); c.notes=$("#r-notes").value; }
 
-function draw(){ const el=$("#rep"); if(!el) return; const c=R.cur, K=KINDS[c.kind], ds=deals().filter(d=>d.side===K.side&&d.stage!=="Closed"||d.id===c.deal_id);
+function draw(){ const el=$("#rep"); if(!el) return; const c=R.cur, K=KINDS[c.kind], ds=deals().filter(d=>(!K.side||d.side===K.side)&&d.stage!=="Closed"||d.id===c.deal_id);
   const m=new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"}).slice(0,7), mine=R.rows.filter(r=>String(r.report_date).startsWith(m)), oh=mine.filter(r=>r.kind==="open_house");
   el.innerHTML=`<div class="stats"><div class="stat"><b>${mine.length}</b><span class="small muted">Reports this month</span></div><div class="stat"><b>${oh.length}</b><span class="small muted">Open houses this month</span></div>
     <div class="stat"><b>${oh.reduce((a,r)=>a+(+r.visitors||0),0)}</b><span class="small muted">Open house visitors</span></div><div class="stat"><b>${mine.filter(r=>r.shared_at).length}</b><span class="small muted">Shared with customers</span></div></div>
   <div class="card"><h2 style="font-size:22px;margin-bottom:12px">${c.id?"Edit report":"New report"}</h2>
     ${c.id?`<p class="muted">${K.l}</p>`:`<div class="rk">${Object.entries(KINDS).map(([k,x])=>`<button type="button" class="btn ${k===c.kind?"on":""}" data-rk="${k}" aria-pressed="${k===c.kind}">${x.l}</button>`).join("")}</div>`}
-    <div class="rf"><div style="grid-column:span 2"><label for="r-deal">${K.side==="buyer"?"Which customer?":"Which home?"}</label><select id="r-deal"><option value="">Choose…</option>${ds.map(d=>`<option value="${d.id}" ${d.id===c.deal_id?"selected":""}>${esc(K.side==="buyer"?`${d.client_name||"Buyer"} · ${short(d.address)}`:short(d.address))}</option>`).join("")}<option value="other" ${c.other||(c.id&&!c.deal_id)?"selected":""}>Another address</option></select></div>
+    <div class="rf"><div style="grid-column:span 2"><label for="r-deal">${K.side==="seller"?"Which home?":"Which customer?"}</label><select id="r-deal"><option value="">Choose…</option>${ds.map(d=>`<option value="${d.id}" ${d.id===c.deal_id?"selected":""}>${esc(K.side!=="seller"?`${d.client_name||(d.side==="buyer"?"Buyer":"Seller")} · ${short(d.address)}`:short(d.address))}</option>`).join("")}<option value="other" ${c.other||(c.id&&!c.deal_id)?"selected":""}>Another address</option></select></div>
       <div><label for="r-date">Date</label><input id="r-date" type="date" value="${esc(c.report_date)}"></div>
       <div class="w" id="r-addrbox" ${c.other||(c.id&&!c.deal_id)?"":"hidden"}><label for="r-addr">Address or name</label><input id="r-addr" value="${esc(c.deal_id?"":c.address)}"></div></div>
     <div class="rai"><b>Tell the AI what happened</b><p class="small muted" style="margin:4px 0 8px">Type or talk, in English or Spanish. The AI fills in the form for you.</p>
@@ -70,10 +72,10 @@ function draw(){ const el=$("#rep"); if(!el) return; const c=R.cur, K=KINDS[c.ki
 async function ai(body){ if(!LIVE) return demo(body);
   const {data,error}=await sb.functions.invoke("agent-ai",{body}); if(data&&!data.error) return data;
   let msg=data&&data.error; if(!msg&&error){ try{ msg=(await error.context.json()).error; }catch(e){} } throw new Error(msg||"The AI helper isn't available right now."); }
-const demo=b=>b.mode==="fill"?{fields:{visitors:12,groups:7,no_agent:3,interested:2,price:"Too high",liked:"Kitchen and lake view",concerns:"Age of the roof"}}:{text:"Thank you for having the home ready. This is a sample report in the preview."};
+const demo=b=>b.mode==="message"?{text:"Hi! This is a sample message in the preview."}:b.mode==="fill"?{fields:{visitors:12,groups:7,no_agent:3,interested:2,price:"Too high",liked:"Kitchen and lake view",concerns:"Age of the roof"}}:{text:"Thank you for having the home ready. This is a sample report in the preview."};
 
 function bind(){ const c=R.cur, K=KINDS[c.kind]; const busy=(b,on,t)=>{ b.disabled=on; if(on){ b.dataset.t=b.textContent; b.textContent=t; } else b.textContent=b.dataset.t; };
-  document.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{ read(); const o=R.cur, n=blank(b.dataset.rk); n.notes=o.notes; n.report_date=o.report_date; if(KINDS[n.kind].side===K.side){ n.deal_id=o.deal_id; n.address=o.address; n.other=o.other; } R.kind=n.kind; R.cur=n; draw(); });
+  document.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{ read(); const o=R.cur, n=blank(b.dataset.rk); n.notes=o.notes; n.report_date=o.report_date; if(!KINDS[n.kind].side||KINDS[n.kind].side===K.side||KINDS[n.kind].side===(S.data.deals.find(d=>d.id===o.deal_id)||{}).side){ n.deal_id=o.deal_id; n.address=o.address; n.other=o.other; } R.kind=n.kind; R.cur=n; draw(); });
   $("#r-deal").onchange=e=>{ $("#r-addrbox").hidden=e.target.value!=="other"; const d=S.data.deals.find(x=>x.id===e.target.value); if(d&&d.language==="es") $("#r-lang").value="es"; prefill(); };
   if($("#r-gadd")) $("#r-gadd").onclick=()=>{ $("#r-guests").insertAdjacentHTML("beforeend",guestRow({})); rm(); $("#r-guests .rg:last-child input").focus(); };
   const rm=()=>document.querySelectorAll("[data-gx]").forEach(b=>b.onclick=()=>b.closest(".rg").remove()); rm();
@@ -89,17 +91,17 @@ function bind(){ const c=R.cur, K=KINDS[c.kind]; const busy=(b,on,t)=>{ b.disabl
       draw(); toast(`Filled in ${n} field${n===1?"":"s"}. Please check them.`); }catch(err){ busy(b,false); $("#r-st1").textContent=err.message; } };
   $("#r-write").onclick=async e=>{ read(); const b=e.currentTarget; if(!K.f.some(f=>f.k!=="private_notes"&&f.k!=="buyer_agent"&&c.data[f.k]!=null)){ toast("Fill in the form first."); return; }
     if(c.report_text&&!confirm("Replace the report text with a new one?")) return;
-    busy(b,true,"Writing…"); try{ const {text}=await ai({mode:"write",kind:c.kind,address:short(c.address),date:c.report_date,lang:$("#r-lang").value,data:c.data}); $("#r-text").value=text; c.report_text=text; $("#r-st2").textContent="Read it before you share."; }catch(err){ $("#r-st2").textContent=err.message; } busy(b,false); };
+    busy(b,true,"Writing…"); try{ const {text}=await ai({mode:"write",kind:c.kind,address:short(c.address),date:c.report_date,side:(S.data.deals.find(d=>d.id===c.deal_id)||{}).side,lang:$("#r-lang").value,data:c.data}); $("#r-text").value=text; c.report_text=text; $("#r-st2").textContent="Read it before you share."; }catch(err){ $("#r-st2").textContent=err.message; } busy(b,false); };
   $("#r-save").onclick=async()=>{ if(await save()){ draw(); toast("Report saved"); } };
   $("#r-share").onclick=share;
   $("#r-copy").onclick=()=>{ const t=$("#r-text").value.trim(); if(!t) return toast("There's no report text yet."); navigator.clipboard.writeText(t).then(()=>toast("Copied"),()=>toast("Couldn't copy. Select the text and copy it.")); };
   if($("#r-new")) $("#r-new").onclick=()=>{ R.cur=blank(R.kind); draw(); };
   document.querySelectorAll("[data-ropen]").forEach(b=>b.onclick=()=>{ const r=R.rows.find(x=>x.id===b.dataset.ropen); R.cur={...r,deal_id:r.deal_id||"",data:JSON.parse(JSON.stringify(r.data||{}))}; draw(); $("#rep").scrollIntoView({behavior:"smooth"}); });
   document.querySelectorAll("[data-rdel]").forEach(b=>b.onclick=async()=>{ const r=R.rows.find(x=>x.id===b.dataset.rdel); if(!confirm(r.shared_at?"Delete this report? It will also disappear from the Customer Portal.":"Delete this report?")) return;
-    try{ if(LIVE){ const {error}=await sb.from("agent_reports").delete().eq("id",r.id); if(error) throw error; } R.rows=R.rows.filter(x=>x.id!==r.id); if(R.cur.id===r.id) R.cur=blank(R.kind); draw(); toast("Report deleted"); }catch(e){ toast(e.message); } }); }
+    try{ if(LIVE){ const {error}=await sb.from("agent_reports").delete().eq("id",r.id); if(error) throw error; } R.rows=R.rows.filter(x=>x.id!==r.id); S.data.shared_reports=(S.data.shared_reports||[]).filter(x=>x.id!==r.id); if(R.cur.id===r.id) R.cur=blank(R.kind); draw(); toast("Report deleted"); }catch(e){ toast(e.message); } }); }
 
 /* Weekly update: start from the numbers the portal already has. */
-function prefill(){ const c=R.cur; if(c.kind!=="weekly") return; const id=$("#r-deal").value; if(!id||id==="other") return; const wk=Date.now()-7*864e5, past=x=>+new Date(x)>wk&&+new Date(x)<Date.now();
+function prefill(){ const c=R.cur; if(c.kind!=="weekly"||!$("#r-deal")) return; const id=$("#r-deal").value; if(!id||id==="other") return; const wk=Date.now()-7*864e5, past=x=>+new Date(x)>wk&&+new Date(x)<Date.now();
   const s=showsOf(id).filter(x=>x.status==="Confirmed"&&past(x.start_at)).length, oh=ohOf(id).filter(o=>past(o.start_at)&&o.visitors!=null); if(!$("#rf-showings").value) $("#rf-showings").value=s; if(oh.length&&!$("#rf-visitors").value) $("#rf-visitors").value=oh.reduce((a,o)=>a+ +o.visitors,0); }
 
 async function save(extra={}){ read(); const c=R.cur; if(!c.deal_id&&!c.address){ toast("Choose the home first."); $("#r-deal").focus(); return false; } if(!c.report_date){ toast("Choose the date."); return false; }
@@ -116,10 +118,16 @@ async function share(){ read(); const c=R.cur, d=S.data.deals.find(x=>x.id===c.d
   if(!await save()){ b.disabled=false; return; }
   try{ if(LIVE){ const {error}=await sb.from("shared_reports").upsert({id:c.id,deal_id:c.deal_id,kind:c.kind,report_date:c.report_date,visitors:c.data.visitors??null,body:c.report_text,shared_at:new Date().toISOString()}); if(error) throw error; }
     if(c.kind==="open_house"){ const o=ohOf(d.id).find(x=>new Date(x.start_at).toLocaleDateString("en-CA",{timeZone:"America/New_York"})===c.report_date); if(o&&c.data.visitors!=null&&o.visitors==null){ await db.update("open_houses",o.id,{visitors:c.data.visitors}); o.visitors=c.data.visitors; } }
-    await save({shared_at:new Date().toISOString()}); draw(); toast("Shared in the Customer Portal"); }catch(e){ b.disabled=false; toast("Not shared: "+e.message); } }
+    const now=new Date().toISOString(); S.data.shared_reports=[...(S.data.shared_reports||[]).filter(x=>x.id!==c.id),{id:c.id,deal_id:c.deal_id,kind:c.kind,report_date:c.report_date,visitors:c.data.visitors??null,body:c.report_text,shared_at:now}];
+    await save({shared_at:now}); draw(); toast("Shared in the Customer Portal"); }catch(e){ b.disabled=false; toast("Not shared: "+e.message); } }
+
+/* Used by the Today page */
+window.agentReports={ ai, rows:async()=>{ if(!R.rows) await load(); return R.rows; },
+  start(kind,dealId,date){ R.kind=kind; R.cur=blank(kind); R.cur.deal_id=dealId||""; const d=S.data.deals.find(x=>x.id===dealId); if(d) R.cur.address=d.address; if(date) R.cur.report_date=date; S.tab="reports"; render(); setTimeout(()=>{ prefill(); window.scrollTo({top:0}); },400); },
+  async guestDone(id,i){ const r=R.rows.find(x=>x.id===id), data=JSON.parse(JSON.stringify(r.data)); data.guests[i].done=true; if(LIVE){ const {error}=await sb.from("agent_reports").update({data}).eq("id",id); if(error) throw error; } r.data=data; } };
 
 /* Customer Portal card */
 window.sharedReportsCard=function(d){ const rs=(S.data.shared_reports||[]).filter(r=>r.deal_id===d.id).sort((a,b)=>String(b.report_date).localeCompare(String(a.report_date))); if(!rs.length) return "";
-  const L={open_house:"Open house",showing:"Showing feedback",buyer_tour:"Home tour",weekly:"Weekly update"};
+  const L={open_house:"Open house",showing:"Showing feedback",buyer_tour:"Home tour",weekly:"Weekly update",progress:"Deal update"};
   return `<div class="card clear" style="margin-bottom:20px"><h2>Reports from your agent</h2>${rs.slice(0,12).map((r,i)=>`<details ${i?"":"open"} style="border-top:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer;font-weight:600">${L[r.kind]||"Report"} · ${fmt(r.report_date)}${r.visitors!=null&&r.kind==="open_house"?` · ${r.visitors} visitor${r.visitors===1?"":"s"}`:""}</summary><div style="white-space:pre-wrap;margin-top:10px">${esc(r.body)}</div></details>`).join("")}</div>`; };
 })();
