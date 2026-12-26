@@ -1317,6 +1317,13 @@ function portalCategories(){
   apply();
 }
 
+/* Buyers: every update we write for them (offers sent, tours, lender news). Sellers see theirs under "History of your listing". */
+function buyerUpdates(d){
+  const us = lhOf(d.id).filter(h=>h.title).sort((a,b)=>String(b.happened_at||b.created_at).localeCompare(String(a.happened_at||a.created_at)));
+  if(!us.length) return "";
+  const row = h=>`<li style="display:block"><b style="font-weight:600">${esc(h.title)}</b><div class="small muted">${dt(h.happened_at||h.created_at)}</div>${h.detail?`<div style="margin-top:4px">${esc(h.detail)}</div>`:""}</li>`;
+  return `<div class="card clear" style="margin-bottom:20px"><h2>Latest updates</h2><ul class="list">${us.slice(0,3).map(row).join("")}</ul>${us.length>3?`<details><summary style="cursor:pointer">Earlier updates (${us.length-3})</summary><ul class="list">${us.slice(3).map(row).join("")}</ul></details>`:""}</div>`;
+}
 function clientDeal(d){
   const ms = msOf(d.id), t = today();
   const nextIdx = ms.findIndex(m=>!m.done);
@@ -1443,6 +1450,7 @@ function clientDeal(d){
   return `${isPartner?`<div class="card" style="background:#f8f7f3"><b>Partner view</b> <span class="small muted">You are viewing this deal as the lender or title partner: dates, documents and signatures only.</span></div>`:""}
   <div class="hero-deal"><div><div class="eyebrow">${d.side==="buyer"?"Your purchase":"Your sale"} · ${esc(d.stage)}</div><h1 class="big">${esc(d.address)}</h1></div>
     ${days!==null && d.stage!=="Closed" ? `<div style="text-align:right"><div class="big">${days>0?days:0}</div><div class="small muted">days to closing · ${fmt(d.closing_date)}</div></div>`:""}</div>
+  ${isPartner||d.side!=="buyer"?"":buyerUpdates(d)}
   ${isPartner?"":sharedReportsCard(d)}
   ${listing}
   ${d.stage==="Closed"?`<div class="card clear" style="margin-bottom:20px;border-color:var(--gold);background:#f8f7f3"><h2>Congratulations, you're all set!</h2>
@@ -1462,7 +1470,7 @@ function clientDeal(d){
   ${d.side==="buyer"&&d.stage!=="Closed"?buyerBlock(d):""}
   ${d.side==="buyer"&&offers.length?`<div class="card clear" style="margin-bottom:20px"><h2>Your offers</h2><div style="overflow-x:auto"><table class="ctable"><tbody>
     <tr><td></td>${offers.map(o=>`<td><b>${esc(o.address||"Offer "+fmt(o.received_at))}</b></td>`).join("")}</tr>
-    ${[["Offer price",o=>money(o.price)],["Status",o=>esc(o.status)],["Deposit",o=>o.escrow_deposit?money(o.escrow_deposit):"—"],["Financing",o=>esc(o.financing||"—")],["Closing date",o=>o.closing_date?fmt(o.closing_date):"—"],["Conditions",o=>esc(o.contingencies||"—")],["Sent",o=>o.received_at?fmt(o.received_at):"—"]]
+    ${[["Offer price",o=>money(o.price)],["Status",o=>o.status==="Received"?"Sent to the seller, waiting for an answer":esc(o.status)],["Deposit",o=>o.escrow_deposit?money(o.escrow_deposit):"—"],["Financing",o=>esc(o.financing||"—")],["Closing date",o=>o.closing_date?fmt(o.closing_date):"—"],["Conditions",o=>esc(o.contingencies||"—")],["Sent",o=>o.received_at?fmt(o.received_at):"—"]]
       .map(([k,f])=>`<tr><td class="sub">${k}</td>${offers.map(o=>`<td>${f(o)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`:""}
   ${d.closing_date&&d.stage!=="Closed"&&days!==null&&days>=0?`<details class="card clear" style="margin-bottom:20px" ${days<=21?"open":""}><summary style="cursor:pointer;font-size:20px">Moving checklist <span class="sub">(${days} days to closing)</span></summary>
     <ul class="glance" style="margin-top:10px">${(d.side==="buyer"?[
