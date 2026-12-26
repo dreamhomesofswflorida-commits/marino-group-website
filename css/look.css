@@ -67,3 +67,4 @@ div.tabs button{font:500 15px var(--body);min-height:48px}div.tabs button.on{col
 @media(max-width:860px){.card{overflow-x:auto}.hero-deal{margin-inline:-16px}.stats{gap:10px}}
 header.top>#mg-lang-slot{display:inline-block!important}.login>*:not(.card){text-shadow:0 1px 10px rgba(10,34,70,.55)}
 @media(max-width:860px){.hero-deal>div{text-align:left!important}}
+.top:has(.nav){position:sticky!important;top:0;z-index:50!important}
