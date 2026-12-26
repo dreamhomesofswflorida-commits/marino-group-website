@@ -37,13 +37,14 @@ async function claude(system: string, messages: unknown[], maxTokens = 500) {
   const send = (auth: Record<string, string>) => fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { ...auth, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens, system, messages }),
+    body: JSON.stringify({ model: MODEL, max_tokens: maxTokens + 4000, system, messages }),
   });
   let r = await send({ "x-api-key": AI_KEY! });
   if (r.status === 401) r = await send({ "Authorization": `Bearer ${AI_KEY}` }); // newer key types
   if (r.status === 401) console.error(`Key check: starts with sk-ant: ${AI_KEY!.startsWith("sk-ant")}, length ${AI_KEY!.length}`);
   if (!r.ok) throw new Error(`AI ${r.status}: ${(await r.text()).slice(0, 300)}`);
   const j = await r.json();
+  if (j.stop_reason === "max_tokens") throw new Error("AI answer was cut off"); // callers fall back; never show half an answer
   return (j.content || []).filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("").trim();
 }
 
