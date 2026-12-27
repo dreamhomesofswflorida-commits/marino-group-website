@@ -113,6 +113,7 @@ body.agentview #mg-wa{display:none!important}
 <script src="/js/config.js?v=20261215"></script>
 <script src="/js/agent-reports.js?v=2"></script>
 <script src="/js/agent-today.js?v=2"></script>
+<script src="/js/tracker.js?v=1"></script>
 <script>
 const {SUPABASE_URL, SUPABASE_ANON_KEY, OFFICE} = window.MG_CONFIG;  // settings live in /js/config.js
 
@@ -232,10 +233,11 @@ async function loadAll(){
   const [team,deals,milestones,tasks,documents,homes] = await Promise.all(["team_members","deals","milestones","tasks","documents","homes"].map(t=>db.all(t)));
   // Upgrade-2 tables (schema-v2.sql). If not installed yet, they load as empty.
   const opt = t => db.all(t).catch(()=>[]);
-  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,seller_opps,shared_reports] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history","listing_history","seller_opps","shared_reports"].map(opt));
+  const [leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,seller_opps,shared_reports,deal_track,track_links] = await Promise.all(["leads","showings","offers","checklist","reviews","favorites","saved_searches","open_houses","price_history","listing_history","seller_opps","shared_reports","deal_track","track_links"].map(opt));
   let outbox = []; if(LIVE){ const r = await sb.from("outbox").select("*").order("created_at",{ascending:false}).limit(150); outbox = r.data||[]; }
+  if(LIVE){ const r = await sb.rpc("tracker_on"); S.trackerOn = r.data===true; }
   S.cma = {}; if(LIVE){ const r = await sb.from("cma_live").select("deal_id,published"); (r.data||[]).forEach(x=>S.cma[x.deal_id]=x.published); }  // interactive market analysis: drafts are visible to the admin only
-  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,outbox,seller_opps:seller_opps||[],shared_reports:shared_reports||[]};
+  S.data = {team,deals,milestones,tasks,documents,homes,leads,showings,offers,checklist,reviews,favorites,saved_searches,open_houses,price_history,listing_history,outbox,seller_opps:seller_opps||[],shared_reports:shared_reports||[],deal_track:deal_track||[],track_links:track_links||[]};
 }
 const showsOf = id => S.data.showings.filter(s=>s.deal_id===id).sort((a,b)=>String(b.start_at).localeCompare(String(a.start_at)));
 const ohOf = id => (S.data.open_houses||[]).filter(o=>o.deal_id===id).sort((a,b)=>String(a.start_at).localeCompare(String(b.start_at)));
@@ -570,6 +572,8 @@ function renderAgent(){
     setTimeout(loadBankProg,0);
     setTimeout(()=>{ const b=document.getElementById("reoLeads"); if(b) b.onclick=()=>{S.tab="leads";S.lg="investor";render();}; },0);
   }
+  if(trackerTabOn()){ const n=trackerLate(); tabs.splice(1,0,["tracker",`Tracker${n?` (${n})`:""}`]); }
+  if(S.tab==="tracker") body = trackerTab();
   if(S.tab==="today") body = todayTab();
   if(S.tab==="reports") body = reportsTab();
   if(S.tab==="help"){
@@ -1450,6 +1454,7 @@ function clientDeal(d){
   return `${isPartner?`<div class="card" style="background:#f8f7f3"><b>Partner view</b> <span class="small muted">You are viewing this deal as the lender or title partner: dates, documents and signatures only.</span></div>`:""}
   <div class="hero-deal"><div><div class="eyebrow">${d.side==="buyer"?"Your purchase":"Your sale"} · ${esc(d.stage)}</div><h1 class="big">${esc(d.address)}</h1></div>
     ${days!==null && d.stage!=="Closed" ? `<div style="text-align:right"><div class="big">${days>0?days:0}</div><div class="small muted">days to closing · ${fmt(d.closing_date)}</div></div>`:""}</div>
+  ${isPartner?"":trackerCard(d)}
   ${isPartner||d.side!=="buyer"?"":buyerUpdates(d)}
   ${isPartner?"":sharedReportsCard(d)}
   ${listing}
