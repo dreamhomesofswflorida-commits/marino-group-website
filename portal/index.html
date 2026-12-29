@@ -115,6 +115,7 @@ body.agentview #mg-wa{display:none!important}
 <script src="/js/agent-today.js?v=2"></script>
 <script src="/js/tracker.js?v=1"></script>
 <script src="/js/deadlines.js?v=1"></script>
+<script src="/js/agent-quote.js?v=1"></script>
 <script>
 const {SUPABASE_URL, SUPABASE_ANON_KEY, OFFICE} = window.MG_CONFIG;  // settings live in /js/config.js
 
@@ -578,6 +579,8 @@ function renderAgent(){
   if(S.tab==="tracker") body = trackerTab();
   { const n=deadlineCount(), i=tabs.findIndex(x=>x[0]==="board"); tabs.splice(i<0?1:i,0,["deadlines",`Deadlines${n?` (${n})`:""}`]); }
   if(S.tab==="deadlines") body = deadlinesTab();
+  { const i=tabs.findIndex(x=>x[0]==="leads"); tabs.splice(i<0?tabs.length:i,0,["quote","CMA & net sheet"]); }
+  if(S.tab==="quote") body = quoteTab();
   if(S.tab==="today") body = todayTab();
   if(S.tab==="reports") body = reportsTab();
   if(S.tab==="help"){
