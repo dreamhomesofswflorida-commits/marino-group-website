@@ -18,7 +18,7 @@
     const v = dd.body.innerText.replace(/\n\s*\n+/g, "\n");
     const addr = (v.match(/Listing Activity Report for ([^,\n]+)/) || [])[1]; if (!addr) continue;
     const key = addr.replace(/\b(BLVD|AVE|ST|DR|LN|CT|WAY|PL|RD|TER|CIR)\b.*$/i, "").trim();   // "4236 16th", "2728 Randall"
-    const o = { st: (v.match(/Status:\s*([A-Z ]+?)\n/) || [])[1], p: +(((v.match(/Price:\s*\$([\d,]+)/) || [])[1] || "").replace(/,/g, "")) || null, l: null, pc: [], sc: [], sh: [] };
+    const o = { st: (v.match(/Status:\s*([A-Z ]+?)\n/) || [])[1], p: +(((v.match(/Price:\s*\$([\d,]+)/) || [])[1] || "").replace(/,/g, "")) || null, l: null, pc: [], sc: [], sh: [], ins: [] };
     const L = v.slice(v.indexOf("Listing Activity Details")).split("\n").map(x => x.trim()).filter(Boolean);
     for (let i = 0; i < L.length; i++) { const l = L[i];
       if (l === "New Listing") o.l = toISO(L[i + 3] || "");
@@ -29,6 +29,11 @@
         const rng = L[j] || "", parts = rng.split(" - "), canc = l.startsWith("Canceled");
         o.sh.push({ s: toISO(rng), m: parts[1] ? mins(parts[0], parts[1]) : 15, a: L[j + 1] || "", b: L[j + 2] || "", k: canc ? "Cancelled" : "Confirmed",
           r: canc ? L.slice(i + 1, j).filter(x => !/^\(details\)$|^\d+$|^[A-Z][a-z]{2} \d+, \d{4}|^by /.test(x)).join(" ") : "" });
+      }
+      // inspections and appraisals: only the time and type are kept (never who comes, access notes or codes)
+      else if (/^(Past|Future|Canceled) (Inspection|Appraisal)\b/.test(l) && l.length < 60) {
+        let j = i + 1; while (j < L.length && !/^\d\d\/\d\d\/\d{4} \d/.test(L[j])) j++;
+        const s = toISO(L[j] || ""); if (s) o.ins.push({ s, t: /Appraisal/.test(l) ? "appraisal" : "inspection", k: l.startsWith("Canceled") ? "Cancelled" : "Confirmed" });
       } }
     const fs = v.indexOf("Feedback Responses"), fe = v.indexOf("Listing Activity Details");
     if (fs > -1) { const F = v.slice(fs, fe).split("\n").map(x => x.trim()).filter(Boolean);
@@ -48,6 +53,7 @@
     // only the last 21 days (the portal already has everything older); price/status history kept whole
     const cut = new Date(Date.now() - 21 * 864e5).toISOString().slice(0, 10);
     o.sh = o.sh.filter(x => (x.s || "") >= cut || (x.fb && (x.fb.at || "") >= cut));
+    o.ins = o.ins.filter(x => x.s >= cut);
     if (o.p && o.p < 10000) continue;   // rentals (monthly rent) are not seller portals
     if (data[key] && (data[key].p || 0) > (o.p || 0)) continue;
     data[key] = o;
