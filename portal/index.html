@@ -114,6 +114,7 @@ body.agentview #mg-wa{display:none!important}
 <script src="/js/agent-reports.js?v=2"></script>
 <script src="/js/agent-today.js?v=2"></script>
 <script src="/js/tracker.js?v=1"></script>
+<script src="/js/deadlines.js?v=1"></script>
 <script>
 const {SUPABASE_URL, SUPABASE_ANON_KEY, OFFICE} = window.MG_CONFIG;  // settings live in /js/config.js
 
@@ -494,6 +495,7 @@ function renderAgent(){
       <div class="stat"><b>${money(pending.reduce((s,d)=>s+(+d.price||0),0))}</b><span class="small muted">Pending volume</span></div>
       <div class="stat"><b>${closingSoon.length}</b><span class="small muted">Closing in 30 days</span></div>
     </div>
+    ${deadlineStrip()}
     <div class="board">${STAGES.map(st=>{
       const ds = S.data.deals.filter(d=>d.stage===st);
       return `<div class="col"><h3>${st}<span class="muted">${ds.length}</span></h3>${ds.map(dealCard).join("")}</div>`;
@@ -574,6 +576,8 @@ function renderAgent(){
   }
   if(trackerTabOn()){ const n=trackerLate(); tabs.splice(1,0,["tracker",`Tracker${n?` (${n})`:""}`]); }
   if(S.tab==="tracker") body = trackerTab();
+  { const n=deadlineCount(), i=tabs.findIndex(x=>x[0]==="board"); tabs.splice(i<0?1:i,0,["deadlines",`Deadlines${n?` (${n})`:""}`]); }
+  if(S.tab==="deadlines") body = deadlinesTab();
   if(S.tab==="today") body = todayTab();
   if(S.tab==="reports") body = reportsTab();
   if(S.tab==="help"){
@@ -698,7 +702,7 @@ function dealCard(d){
   const p = progress(d.id);
   return `<div class="deal" data-deal="${d.id}"><b>${esc(d.address.split(",")[0])}</b>
     <span class="tag ${d.side}">${d.side}</span><span class="small muted">${esc(d.client_name||"")}</span>
-    <div class="small muted" style="margin-top:4px">${money(d.price)}${d.closing_date?` · closes ${fmt(d.closing_date)}`:""}</div>
+    <div class="small muted" style="margin-top:4px">${money(d.price)}${d.closing_date?` · closes ${fmt(d.closing_date)}`:""}</div>${deadlineNext(d)}
     ${msOf(d.id).length?`<div class="bar"><i style="width:${p}%"></i></div>`:""}</div>`;
 }
 
